@@ -137,6 +137,9 @@ def main():
     engines = {}
     for name, fn, key in (("chatgpt", ask_chatgpt, "OPENAI_API_KEY"), ("gemini", ask_gemini, "GEMINI_API_KEY")):
         e = config["engines"][name]
+        if not e.get("enabled", True):
+            print(f"[꺼 둠] {name}: config.json enabled=false")
+            continue
         model = os.environ.get(e["model_env"]) or e["default_model"]
         if args.dry_run or os.environ.get(key):
             engines[name] = (fn, model)
