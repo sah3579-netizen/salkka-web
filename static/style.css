@@ -26,3 +26,4 @@ a{color:var(--accent)}
 .thumb{width:96px;height:96px;object-fit:contain;border:1px solid var(--line);border-radius:6px;background:#fff}
 .cta{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:2em 0}
 .lab table{font-size:15px}
+.lab td{white-space:normal}.lab td:first-child{white-space:nowrap}.lab td:nth-child(2){white-space:nowrap}
