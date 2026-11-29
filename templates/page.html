@@ -18,7 +18,7 @@
       {% for s in p.survivors %}
       <tr>
         <td>{{ s.type }}</td>
-        <td><strong>{{ s.name }}</strong>{% if s.model %}<br><span class="small">{{ s.model }}</span>{% endif %}</td>
+        <td>{% if s.image %}<img class="thumb" src="{{ s.image }}" alt="{{ s.name }} {{ s.model }}" loading="lazy" width="96" height="96"><br>{% endif %}<strong>{{ s.name }}</strong>{% if s.model %}<br><span class="small">{{ s.model }}</span>{% endif %}</td>
         <td>{{ s.price }}</td>
         <td>{{ s.bad_ratio }}</td>
         <td>{% if s.caution %}<strong class="caution">주의: {{ s.caution }}</strong><br>{% endif %}{{ s.note }}</td>

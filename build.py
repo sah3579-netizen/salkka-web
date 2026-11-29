@@ -27,6 +27,8 @@ def check(page, path):
     text = json.dumps(page, ensure_ascii=False)
     errs += [f"{path.name}: 금지 표현 '{w}'" for w in BANNED if w in text]
     for s in page.get("survivors", []):
+        if s.get("image") and not s["image"].startswith("https://"):
+            errs.append(f"{path.name}: 사진은 https 주소만 (쿠팡 파트너스 API productImage)")
         if s.get("link") and "coupang" not in s["link"]:
             errs.append(f"{path.name}: 쿠팡이 아닌 링크 {s['link']}")
     return errs
@@ -52,6 +54,7 @@ def jsonld_page(site, p, url):
         "itemListElement": [
             {"@type": "ListItem", "position": i + 1,
              "name": f"{s['name']} {s.get('model', '')}".strip(),
+             **({"image": s["image"]} if s.get("image") else {}),
              "description": f"{s['type']} · {s['price']} · 나쁜 리뷰 {s['bad_ratio']} · {s['note']}"}
             for i, s in enumerate(p["survivors"])
         ],
