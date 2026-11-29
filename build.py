@@ -73,11 +73,14 @@ def main():
     base = site["base_url"].rstrip("/") + "/"
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]))
 
+    live_links = site.get("partners_registered", False)
     pages, errs = [], []
     for path in sorted((ROOT / "data" / "pages").glob("*.json")):
         p = json.loads(path.read_text(encoding="utf-8"))
         errs += check(p, path)
         p.setdefault("updated", p["as_of"])
+        for sv in p["survivors"]:  # 파트너스 사이트 등록 전에는 링크를 걸지 않음
+            sv["link"] = f"https://link.coupang.com/a/{sv['link_code']}" if live_links and sv.get("link_code") else ""
         p["as_of_ko"], p["updated_ko"] = ko_date(p["as_of"]), ko_date(p["updated"])
         pages.append(p)
     if errs:
