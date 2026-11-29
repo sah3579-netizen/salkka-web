@@ -1,0 +1,41 @@
+﻿date,engine,model,group,keyword,page_slug,cited_us,mentioned_us,our_urls,n_citations,cited_domains,error
+2026-11-29 12:14,chatgpt,gpt-5-mini,가열식 가습기,가열식 가습기 추천,heated-humidifier,0,0,,7,ciss.go.kr colaydle.com etnews.com kca.go.kr pick.infottic.co.kr undongupdate.com,
+2026-11-29 12:14,gemini,gemini-3.6-flash,가열식 가습기,가열식 가습기 추천,heated-humidifier,0,0,,0,,"HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+2026-11-29 12:14,chatgpt,gpt-5-mini,가열식 가습기,스텐 가열식 가습기,heated-humidifier,0,0,,7,duplex.co.kr inoq.co.kr kca.go.kr store.ohou.se,
+2026-11-29 12:14,gemini,gemini-3.6-flash,가열식 가습기,스텐 가열식 가습기,heated-humidifier,0,0,,0,,"HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+2026-11-29 12:14,chatgpt,gpt-5-mini,골전도 이어폰,골전도 이어폰 추천,,0,0,,8,jeonjapick.com m.gmarket.co.kr sallaemallae.com search.11st.co.kr shokz.com techradar.com timing.im trustpilot.com,
+2026-11-29 12:14,gemini,gemini-3.6-flash,골전도 이어폰,골전도 이어폰 추천,,0,0,,0,,"HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+2026-11-29 12:14,chatgpt,gpt-5-mini,탄소매트,탄소매트 추천,,0,0,,0,,
+2026-11-29 12:14,gemini,gemini-3.6-flash,탄소매트,탄소매트 추천,,0,0,,0,,"HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+2026-11-29 12:14,chatgpt,gpt-5-mini,탄소매트,1인용 탄소매트,,0,0,,9,braindetox.kr compuzone.co.kr coupang.com health.chosun.com rankingbox.kr safetykorea.kr,
+2026-11-29 12:14,gemini,gemini-3.6-flash,탄소매트,1인용 탄소매트,,0,0,,0,,"HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+2026-11-29 12:14,chatgpt,gpt-5-mini,음식물처리기,음식물처리기 추천,food-waste-disposer,0,0,,0,,
+2026-11-29 12:14,gemini,gemini-3.6-flash,음식물처리기,음식물처리기 추천,food-waste-disposer,0,0,,0,,"HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+2026-11-29 12:14,chatgpt,gpt-5-mini,음식물처리기,음식물처리기 비교,food-waste-disposer,0,0,,0,,
+2026-11-29 12:14,gemini,gemini-3.6-flash,음식물처리기,음식물처리기 비교,food-waste-disposer,0,0,,0,,"HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+2026-11-29 12:14,chatgpt,gpt-5-mini,블루투스 스피커,블루투스 스피커 추천,,0,0,,13,arepeat.com bestbuy.com blog.bestbuy.ca cpsc.gov dudproof.com gizmochina.com theshortcut.com tomsguide.com,
+2026-11-29 12:14,gemini,gemini-3.6-flash,블루투스 스피커,블루투스 스피커 추천,,0,0,,0,,"HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
