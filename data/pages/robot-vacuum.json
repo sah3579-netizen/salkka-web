@@ -26,12 +26,12 @@
       "image": "https://ads-partners.coupang.com/image1/oFxAlGZIyXNzJgiooAceTpfX4xYQBfTFo4HbIuohHl3xJtIt00DauC9CdPofuq0sNrQhEIJuo1PYCoFv1u4viaZpzqJ_BdVk6e_dB2wU85sYLuaPFcbfCoZey5it5AWQcpt5A1vO4yG9s_YUrO-neBDGkwoKYwe_k-qm7VWhM6ii5FtoDhEv1YGmaZOasUwfw7bgXbOz1isoIAiSxWXt2QgFf8kcAVeHOnRQsq-aUekaDX8sGyxntkdfkAVqpFr4FMU8nEGQs_S1iZrN0TLkGFz-MO8YPHbRH5t9SkzRgyHqk_CDOPMXhPBmtdyeSbTlTI8voQVKIW1TZCeHQmXmC47rw4R53BYNbI67EgFHdJy9L7P2LcQdeAZh3rjqTJko9a0NRDzTLL6-swyA-WP3BaqbrzcwaBzaE-Czuqk41gZ_tGjtwK797Nzp1f2fs__760fPcgOusHHbUSlj9kI_EoMi2P444lsKlyC0kwEfFe_RbLb9H0PB5ajTz7lkrLG-CU9_iE33hmDyVwk1CSG9keFDlZhXvBkhpyypjtbOq0Z5i_E="
     }
   ],
-  "excluded_summary": "9개 중 1개가 남았고, 5개는 뺐고, 3개는 보류예요.",
+  "excluded_summary": "9개 중 1개가 남았고, 6개는 뺐고, 2개는 보류예요.",
   "excluded": [
     {
       "name": "에브리봇 엣지2 RS350 (물걸레 전용)",
       "bad_ratio": "1.6%",
-      "reason": "보류 — 새 기준으로 다시 세는 중 (빨간불 에러로 멈춤·AS 반복 후기 여러 건)"
+      "reason": "빨간불 에러·고장 후기가 읽은 나쁜 리뷰 34개 중 10건(29%)"
     },
     {
       "name": "프리티케어 C2",

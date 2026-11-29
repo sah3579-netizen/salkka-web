@@ -10,7 +10,7 @@
   ],
   "title": "에어프라이어 추천 — 많이 팔린 8개 중 낮은 별점으로 거르고 남은 제품",
   "h1": "에어프라이어 추천: 많이 팔린 8개를 낮은 별점 리뷰로 걸렀어요",
-  "summary": "쿠팡에서 많이 팔린 에어프라이어 8개(바스켓형 4·오븐형 4)의 낮은 별점 리뷰를 읽고 걸렀어요. 바스켓형은 쿠첸 5L COV-D050(6만 원대, 나쁜 리뷰 1.0%)이 남았어요. 불꽃·스파크·녹음 후기는 0건이고, 처음에 탄내·화학 냄새가 났다는 후기가 2건 있어요. 오븐형은 새 기준으로 다시 세는 중이에요.",
+  "summary": "쿠팡에서 많이 팔린 에어프라이어 8개(바스켓형 4·오븐형 4)의 낮은 별점 리뷰를 읽고 걸렀어요. 바스켓형은 쿠첸 5L COV-D050(6만 원대, 나쁜 리뷰 1.0%), 오븐형은 쿠진아트 TOA-70KR(14만 원대, 1.7%)이 남았어요. 쿠진아트는 '굽다가 유리가 깨졌다'는 후기가 1건 있어 주의로 표시했어요.",
   "as_of": "2026-11-25",
   "sample_size": 8,
   "survivors": [
@@ -24,9 +24,20 @@
       "link": "",
       "link_code": "i4bqVTpVv2",
       "image": "https://ads-partners.coupang.com/image1/MXSpLyuhstZNvqdAMRJHta3uHkJj_NQic1arHpU3ix1u_2F-SxhzqyywAqHXel87UprTnT94kURGTrltfBK11GsEh-G8I7sWSU2_iTv0SgoRZHprlVs6zw-GAlwndbnOXmZuDS4wyiRiuvTt-xCNtcD41oZ6huu0rRUYInbrrsAkvXB_Vjdle0pyfuLowfqO2qTdm4GhPL__Wu7Ad1a-dDrj1JztiWh87dHVI3xwVHdsSNvVktBwe0Ay1kcIwtrlC9XRyi4E4KVyaN7SRWJrwZnmJLfoxxt-Y-GjKLlhHICDbgMwT0dYOBYFrzkwnoeVldAKvelZqhveYKw_SBckFbA_nTrj6t6uGfMtjOd_2i2N5r99v0VPxwezWhz83L5BXKQxm7Q7fZLxw5CNgHxsVBlXSDD3WSUwCKRRfbrh4HME6y1TcvlYZsj77LFqFc7Axkh_sR7qa28slWGWUW_265OwmXORUigmunucTBrhMi9iI631BFToZYrhVnP_d5KZuMeqJk-neTj8VdhrcOTDeEUv"
+    },
+    {
+      "type": "오븐형 17L",
+      "name": "쿠진아트 에어프라이어 오븐",
+      "model": "TOA-70KR",
+      "price": "14만 원대",
+      "bad_ratio": "1.7% (1,491개 중 25개)",
+      "caution": "'굽다가 펑 소리에 유리가 깨짐' 1건(2024년)",
+      "note": "문이 들떠 김이 샌다 1건(4%)",
+      "image": "",
+      "link_code": ""
     }
   ],
-  "excluded_summary": "8개 중 1개가 남았고, 4개는 뺐고, 3개는 새 기준으로 다시 세는 중이에요.",
+  "excluded_summary": "8개 중 2개가 남았고, 5개는 뺐고, 1개는 보류예요.",
   "excluded": [
     {
       "name": "OYEAH 4.5L AF-4501 (바스켓)",
@@ -51,24 +62,19 @@
     {
       "name": "홈플래닛 3.5L AF-611 (바스켓)",
       "bad_ratio": "1.0%",
-      "reason": "보류 — 새 기준으로 다시 세는 중 ('종이호일 깔았는데 불날 뻔' 1건)"
-    },
-    {
-      "name": "쿠진아트 17L TOA-70KR (오븐)",
-      "bad_ratio": "1.7%",
-      "reason": "보류 — 새 기준으로 다시 세는 중 ('펑 소리에 유리 깨짐' 1건)"
+      "reason": "'불이 났다', '새 제품에 탄 자국' 등 심각 안전 2건"
     },
     {
       "name": "Munjjing 18L (오븐)",
       "bad_ratio": "0.7%",
-      "reason": "보류 — 새 기준으로 다시 세는 중 ('누전차단기가 내려감' 2건)"
+      "reason": "보류 — 최고 별점이 95%로 몰려 있음('누전차단기가 내려감' 1건)"
     }
   ],
-  "picking_tip": "고르는 기준 (구매자 평가로 보면): 바스켓형 쿠첸은 처음 쓸 때 탄내가 났다는 후기가 있으니 빈 채로 몇 번 돌린 뒤 쓰는 편이 좋아요. 오븐형은 다시 센 결과가 나오면 이 페이지에 추가할게요.",
+  "picking_tip": "고르는 기준 (구매자 평가로 보면): 작고 싼 쪽이면 바스켓형 쿠첸 5L, 여러 단에 나눠 굽고 싶으면 오븐형 쿠진아트예요. 쿠첸은 처음 쓸 때 탄내가 났다는 후기가 있으니 빈 채로 몇 번 돌린 뒤 쓰는 편이 좋아요.",
   "faq": [
     {
       "q": "에어프라이어 바스켓형과 오븐형 중 뭐가 나아요?",
-      "a": "바스켓형은 통을 빼서 흔드는 방식이라 작고 싸고, 오븐형은 문이 달린 상자형이라 여러 단에 나눠 굽기 좋아요. 이번에 바스켓형은 쿠첸 5L가 남았고, 오븐형은 다시 세는 중이에요."
+      "a": "바스켓형은 통을 빼서 흔드는 방식이라 작고 싸고, 오븐형은 문이 달린 상자형이라 여러 단에 나눠 굽기 좋아요. 이번에 바스켓형은 쿠첸 5L, 오븐형은 쿠진아트 TOA-70KR이 남았어요."
     },
     {
       "q": "에어프라이어에서 피해야 할 후기는 뭐예요?",

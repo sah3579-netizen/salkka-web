@@ -9,7 +9,7 @@
   ],
   "title": "전기밥솥 추천 6인용 — 많이 팔린 8개 중 낮은 별점으로 거르고 남은 제품",
   "h1": "6인용 전기밥솥 추천: 많이 팔린 8개를 낮은 별점 리뷰로 걸렀어요",
-  "summary": "쿠팡에서 많이 팔린 6인용 전기밥솥 8개(압력 4·일반 4)의 낮은 별점 리뷰를 읽고 걸렀어요. 일반형은 쿠쿠 에그밥솥 CR-0675FW(6만 원대, 나쁜 리뷰 2.4%), 압력형은 쿠첸 더핏 슬림 CRS-FSWD0640(11만 원대, 2.0%)이 남았어요. 쿠첸 더핏 슬림은 보온 고장 후기가 3건 있어요.",
+  "summary": "쿠팡에서 많이 팔린 6인용 전기밥솥 8개(압력 4·일반 4)의 낮은 별점 리뷰를 읽고 걸렀어요. 일반형은 쿠쿠 에그밥솥 CR-0675FW(6만 원대, 나쁜 리뷰 2.4%), 압력형은 쿠첸 브레인 IH CRH-TWK0670(17만 원대, 1.7%)과 쿠첸 더핏 슬림 CRS-FSWD0640(11만 원대, 2.0%)이 남았어요. 셋 다 불·연기 후기는 0건이에요.",
   "as_of": "2026-11-25",
   "sample_size": 8,
   "survivors": [
@@ -25,6 +25,16 @@
       "image": "https://ads-partners.coupang.com/image1/La8Z2MOR1-X1IT2GLaLrVsu9YJ7bQBUvqJ-Rmhf9SJXaFUDz1sFs3utGfZZEGj8BbHGDgOn4AhtMR-LtYSIhAqVcdcf6QelGGmcQQYU3iBecJ1OZKYxbb-lCtzusto_-5Zq5G4-USmtjH7PVPXIWXoC21RNMKoo5mLnp7Xbx3fxcKsY_eSHjKnRZ__wre7SLA-GGrMChH2m7U18gsRZTxWr55IeOhq_6b4DxeSZS9Xmqp5DRjRA4x3joP6EukNYhd2Iz-HZvYw6N0ICM0lFzF6fhJXJQ5CcHx3Nc3W4BkXLkAFdjJeOlW5m-fpClboHyGVuRZZm8LslXJNvQ8fk-LSl7nVgr-CG0egzR8kGSMLV-BjtPf-I1UTcL6E0hnjw-xVAA_CzuPc0qWLnFsZ1Jbbrg4ZCHvq3JS8-NfVcrOw8o7SgtOmZu-CMNLWDXCWK89LTi8UfdQT1Qs45_gO5-_tB7m5bQCmLhVOyUZT2dy_RPTeRz6xQzGzeFrvr69-YbvOE3cU9c7bjm-Qv59Hpku_K5oMS-rZyJajSf18_pR7Llrto="
     },
     {
+      "type": "압력 IH",
+      "name": "쿠첸 브레인 IH 압력밥솥 6인용",
+      "model": "CRH-TWK0670",
+      "price": "17만 원대",
+      "bad_ratio": "1.7% (3,508개 중 59개)",
+      "note": "내솥 코팅 벗겨짐·부풂 3건, 32일 만에 에러 1건(나쁜 리뷰 중 7%). 소음·음성 안내 없음 불만. 심각 안전 0건",
+      "image": "",
+      "link_code": ""
+    },
+    {
       "type": "압력",
       "name": "쿠첸 더핏 슬림 압력밥솥 6인용",
       "model": "CRS-FSWD0640",
@@ -35,13 +45,8 @@
       "link_code": "i4bqWmGGQu"
     }
   ],
-  "excluded_summary": "8개 중 2개가 남았고, 5개는 뺐고, 1개는 새 기준으로 다시 세는 중이에요.",
+  "excluded_summary": "8개 중 3개가 남았고 5개는 뺐어요.",
   "excluded": [
-    {
-      "name": "쿠첸 브레인 IH CRH-TWK0670 (압력)",
-      "bad_ratio": "1.7%",
-      "reason": "보류 — 새 기준으로 다시 세는 중 (코팅 벗겨짐 2건, 30일 만에 에러 1건, 뚜껑 문제 2건)"
-    },
     {
       "name": "쿠쿠 트윈프레셔 더 라이트 (압력)",
       "bad_ratio": "4.0%",
@@ -68,11 +73,11 @@
       "reason": "나쁜 리뷰 3% 초과"
     }
   ],
-  "picking_tip": "고르는 기준 (구매자 평가로 보면): 값이 먼저면 일반형 쿠쿠 에그밥솥, 찰기가 중요하면 압력형 쿠첸 더핏 슬림이에요. 더핏 슬림은 보온 고장 후기가 있으니 보온은 하루를 넘기지 않는 게 좋아요. 1인용 밥솥은 따로 조사할 예정이에요.",
+  "picking_tip": "고르는 기준 (구매자 평가로 보면): 값이 먼저면 일반형 쿠쿠 에그밥솥, 압력형 중 나쁜 리뷰가 가장 적은 건 쿠첸 브레인 IH(1.7%), 압력형을 11만 원대로 사려면 쿠첸 더핏 슬림이에요. 브레인 IH는 내솥 코팅, 더핏 슬림은 보온 고장 후기가 있어요.",
   "faq": [
     {
       "q": "압력밥솥과 일반 밥솥 차이가 뭐예요?",
-      "a": "압력밥솥은 솥 안 압력을 높여 밥을 짓기 때문에 찰기가 더 있고, 일반 밥솥은 싸고 구조가 단순해요. 이번에 압력형은 쿠첸 더핏 슬림, 일반형은 쿠쿠 에그밥솥이 남았어요."
+      "a": "압력밥솥은 솥 안 압력을 높여 밥을 짓기 때문에 찰기가 더 있고, 일반 밥솥은 싸고 구조가 단순해요. 이번에 압력형은 쿠첸 브레인 IH와 더핏 슬림, 일반형은 쿠쿠 에그밥솥이 남았어요."
     },
     {
       "q": "쿠쿠 밥솥이 왜 많이 빠졌어요?",
