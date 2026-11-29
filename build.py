@@ -9,6 +9,8 @@ import pathlib
 import shutil
 import sys
 
+import markdown
+
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 ROOT = pathlib.Path(__file__).parent
@@ -111,8 +113,42 @@ def main():
     render("method.html", OUT / "method" / "index.html", root="../", title=f"거르는 방법 — {site['name']}",
            description="많이 팔린 제품을 낮은 별점 리뷰로 거르는 방법", canonical=f"{base}method/", jsonld=[])
 
+    # 실험실 글 (data/lab/*.md, 맨 위 --- 사이 key: value)
+    posts = []
+    for path in sorted((ROOT / "data" / "lab").glob("*.md")):
+        raw = path.read_text(encoding="utf-8")
+        _, head, body = raw.split("---", 2)
+        meta = {}
+        for line in head.strip().splitlines():
+            k, v = line.split(":", 1)
+            meta[k.strip()] = v.strip().strip('"')
+        text = json.dumps(meta, ensure_ascii=False) + body
+        bad = [w for w in BANNED if w in text]
+        if bad:
+            sys.exit(f"{path.name}: 금지 표현 {bad}")
+        meta["html"] = markdown.markdown(body, extensions=["tables"])
+        meta["date_ko"] = ko_date(meta["date"])
+        posts.append(meta)
+    posts.sort(key=lambda p: p["date"], reverse=True)
+    for p in posts:
+        url = f"{base}lab/{p['slug']}/"
+        art = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": p["title"],
+                          "description": p["summary"], "datePublished": p["date"], "inLanguage": "ko-KR",
+                          "author": {"@type": "Organization", "name": site["name"]}, "mainEntityOfPage": url},
+                         ensure_ascii=False)
+        render("lab_post.html", OUT / "lab" / p["slug"] / "index.html", post=p, root="../../", title=p["title"],
+               description=p["summary"][:150], canonical=url, jsonld=[art])
+    render("lab_index.html", OUT / "lab" / "index.html", posts=posts, root="../",
+           title=f"살까말까 실험실 — AI 검색 인용 실험 기록", description="상품 비교 사이트가 AI 답변에 인용되기까지의 과정을 숫자로 기록",
+           canonical=f"{base}lab/", jsonld=[])
+    render("ai_check.html", OUT / "ai-check" / "index.html", root="../", form_url=site["ai_check_form"],
+           title="무료 AI 노출 진단 (셀러 베타) — 살까말까", description="내 상품이 ChatGPT 답변에 나오는지 무료로 확인해 드려요",
+           canonical=f"{base}ai-check/", jsonld=[])
+
     today = dt.date.today().isoformat()
-    urls = [(base, today), (f"{base}method/", today)] + [(f"{base}{p['slug']}/", p["updated"]) for p in pages]
+    urls = ([(base, today), (f"{base}method/", today), (f"{base}lab/", today), (f"{base}ai-check/", today)]
+            + [(f"{base}{p['slug']}/", p["updated"]) for p in pages]
+            + [(f"{base}lab/{p['slug']}/", p["date"]) for p in posts])
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
@@ -126,9 +162,11 @@ def main():
         f"# {site['name']}\n\n> {site['tagline']}. 직접 써 보지 않고, 쿠팡 판매 상위 제품의 낮은 별점 리뷰를 읽어 "
         "안전 문제·잦은 고장 후기가 있는 제품을 뺀 뒤 남은 제품을 비교합니다.\n\n## 비교 페이지\n\n"
         + "".join(f"- [{p['keyword']}]({base}{p['slug']}/): {p['summary'][:120]}\n" for p in pages)
-        + f"\n## 방법\n\n- [거르는 방법]({base}method/)\n", encoding="utf-8")
+        + f"\n## 방법\n\n- [거르는 방법]({base}method/)\n"
+        + "\n## 실험실 (AI 검색 인용 실험 기록)\n\n" + "".join(f"- [{p['title']}]({base}lab/{p['slug']}/)\n" for p in posts),
+        encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
-    print(f"built {len(pages)} pages → {OUT}")
+    print(f"built {len(pages)} pages, {len(posts)} lab posts → {OUT}")
 
 
 if __name__ == "__main__":

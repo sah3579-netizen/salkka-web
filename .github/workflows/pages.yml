@@ -19,7 +19,7 @@ jobs:
         with: {fetch-depth: 2}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install jinja2
+      - run: pip install jinja2 markdown
       - run: python build.py
       - uses: actions/upload-pages-artifact@v3
         with: {path: _site}
@@ -41,5 +41,5 @@ jobs:
       - name: 바뀐 페이지를 Bing·네이버에 알림
         run: |
           sleep 30
-          SLUGS=$(git diff --name-only HEAD~1 HEAD -- data/pages | sed -n 's#data/pages/\(.*\)\.json#\1#p' | tr '\n' ' ')
+          SLUGS=$(git diff --name-only HEAD~1 HEAD -- data/pages data/lab | sed -n -e 's#data/pages/\(.*\)\.json#\1#p' -e 's#data/lab/\(.*\)\.md#lab/\1#p' | tr '\n' ' ')
           python scripts/indexnow.py $SLUGS

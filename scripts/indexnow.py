@@ -9,6 +9,8 @@ site = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 base = site["base_url"].rstrip("/") + "/"
 key = (ROOT / ".indexnow-key").read_text().strip()
 urls = [base] + [f"{base}{s}/" for s in sys.argv[1:] if s]
+if any(s.startswith("lab/") for s in sys.argv[1:]):
+    urls += [f"{base}lab/", f"{base}ai-check/"]
 body = {"host": "sah3579-netizen.github.io", "key": key, "keyLocation": f"https://sah3579-netizen.github.io/{key}.txt", "urlList": urls}
 for ep in ["https://api.indexnow.org/indexnow", "https://searchadvisor.naver.com/indexnow"]:
     req = urllib.request.Request(ep, data=json.dumps(body).encode(), method="POST",

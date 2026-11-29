@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block main %}
+<article class="lab">
+  <p class="meta"><a href="{{ root }}lab/">살까말까 실험실</a> · <time datetime="{{ post.date }}">{{ post.date_ko }}</time></p>
+  <h1>{{ post.title }}</h1>
+  <p class="answer">{{ post.summary }}</p>
+  {{ post.html|safe }}
+  <div class="cta">
+    <strong>내 상품도 AI 답변에 나오는지 궁금하다면</strong>
+    <p>스토어 이름과 상품 주소, 키워드만 알려 주시면 ChatGPT 답변에 나오는지 확인해 이메일로 보내드려요. 베타 기간 무료예요.</p>
+    <a class="buy" href="{{ root }}ai-check/">무료 AI 노출 진단 신청</a>
+  </div>
+</article>
+{% endblock %}

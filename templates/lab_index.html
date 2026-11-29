@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>살까말까 실험실</h1>
+<p>새로 만든 상품 비교 사이트가 ChatGPT·제미나이 같은 AI 답변에 인용되기까지의 과정을 숫자로 기록해요. 스마트스토어·쇼핑몰 셀러분들이 참고할 수 있게, 잘 된 것과 안 된 것을 모두 적어요.</p>
+<ul class="list">
+{% for p in posts %}
+  <li><a href="{{ root }}lab/{{ p.slug }}/">{{ p.title }}</a><br><span class="small">{{ p.date_ko }} · {{ p.summary[:90] }}…</span></li>
+{% endfor %}
+</ul>
+<div class="cta">
+  <strong>내 상품도 확인해 보고 싶다면</strong>
+  <p><a class="buy" href="{{ root }}ai-check/">무료 AI 노출 진단 신청</a></p>
+</div>
+{% endblock %}

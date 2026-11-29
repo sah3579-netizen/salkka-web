@@ -150,7 +150,7 @@ def main():
         return
 
     now = dt.datetime.now(KST)
-    day = now.date().isoformat() + ("-dryrun" if args.dry_run else "")
+    day = now.strftime("%Y-%m-%d_%H%M") + ("-dryrun" if args.dry_run else "")
     (RESULTS / "raw").mkdir(parents=True, exist_ok=True)
     rows = []
     with open(RESULTS / "raw" / f"{day}.jsonl", "w", encoding="utf-8") as raw:
