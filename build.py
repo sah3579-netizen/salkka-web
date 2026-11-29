@@ -100,9 +100,12 @@ def main():
     for f in (ROOT / "static" / "root").glob("*"):  # 검색엔진 소유권 확인 파일 등은 사이트 맨 위에
         shutil.copy(f, OUT / f.name)
 
+    import hashlib
+    css_v = hashlib.md5((ROOT / "static" / "style.css").read_bytes()).hexdigest()[:8]  # 캐시 무효화
+
     def render(tpl, dest, **ctx):
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(env.get_template(tpl).render(site=site, **ctx), encoding="utf-8")
+        dest.write_text(env.get_template(tpl).render(site=site, css_v=css_v, **ctx), encoding="utf-8")
 
     for p in pages:
         url = f"{base}{p['slug']}/"

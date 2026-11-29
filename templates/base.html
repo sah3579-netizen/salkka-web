@@ -11,7 +11,7 @@
 <meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ canonical }}">
 <meta property="og:locale" content="ko_KR">
-<link rel="stylesheet" href="{{ root }}static/style.css">
+<link rel="stylesheet" href="{{ root }}static/style.css?v={{ css_v }}">
 {% for ld in jsonld %}<script type="application/ld+json">{{ ld }}</script>
 {% endfor %}</head>
 <body>
