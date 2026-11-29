@@ -92,6 +92,8 @@ def main():
         shutil.rmtree(OUT)
     (OUT / "static").mkdir(parents=True)
     shutil.copy(ROOT / "static" / "style.css", OUT / "static" / "style.css")
+    for f in (ROOT / "static" / "root").glob("*"):  # 검색엔진 소유권 확인 파일 등은 사이트 맨 위에
+        shutil.copy(f, OUT / f.name)
 
     def render(tpl, dest, **ctx):
         dest.parent.mkdir(parents=True, exist_ok=True)
