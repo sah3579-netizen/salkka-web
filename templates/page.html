@@ -21,7 +21,7 @@
         <td><strong>{{ s.name }}</strong>{% if s.model %}<br><span class="small">{{ s.model }}</span>{% endif %}</td>
         <td>{{ s.price }}</td>
         <td>{{ s.bad_ratio }}</td>
-        <td>{{ s.note }}</td>
+        <td>{% if s.caution %}<strong class="caution">주의: {{ s.caution }}</strong><br>{% endif %}{{ s.note }}</td>
         <td>{% if s.link %}<a class="buy" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">쿠팡에서 보기</a>{% else %}<span class="small">링크 준비 중</span>{% endif %}</td>
       </tr>
       {% endfor %}
