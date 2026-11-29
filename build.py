@@ -1,0 +1,127 @@
+"""salkka-web 정적 사이트 생성기.
+
+data/pages/*.json → _site/<slug>/index.html, 홈, 방법 페이지, sitemap.xml, robots.txt, llms.txt
+실행: python build.py  (필요: jinja2)
+"""
+import datetime as dt
+import json
+import pathlib
+import shutil
+import sys
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+ROOT = pathlib.Path(__file__).parent
+OUT = ROOT / "_site"
+BANNED = ["써보니", "써봤다", "써 봤", "써본", "내 기준", "우리 집 기준"]
+REQUIRED = ["slug", "keyword", "title", "h1", "summary", "as_of", "sample_size", "criteria", "survivors", "faq"]
+
+
+def ko_date(s):
+    d = dt.date.fromisoformat(s)
+    return f"{d.year}년 {d.month}월 {d.day}일"
+
+
+def check(page, path):
+    errs = [f"{path.name}: '{k}' 없음" for k in REQUIRED if k not in page]
+    text = json.dumps(page, ensure_ascii=False)
+    errs += [f"{path.name}: 금지 표현 '{w}'" for w in BANNED if w in text]
+    for s in page.get("survivors", []):
+        if s.get("link") and "coupang" not in s["link"]:
+            errs.append(f"{path.name}: 쿠팡이 아닌 링크 {s['link']}")
+    return errs
+
+
+def jsonld_page(site, p, url):
+    article = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": p["h1"],
+        "description": p["summary"],
+        "inLanguage": "ko-KR",
+        "datePublished": p.get("published", p["as_of"]),
+        "dateModified": p["updated"],
+        "mainEntityOfPage": url,
+        "author": {"@type": "Organization", "name": site["name"]},
+        "publisher": {"@type": "Organization", "name": site["name"]},
+    }
+    items = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": f"{p['keyword']} — 낮은 별점으로 거르고 남은 제품",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1,
+             "name": f"{s['name']} {s.get('model', '')}".strip(),
+             "description": f"{s['type']} · {s['price']} · 나쁜 리뷰 {s['bad_ratio']} · {s['note']}"}
+            for i, s in enumerate(p["survivors"])
+        ],
+    }
+    faq = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": f["q"],
+             "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
+            for f in p["faq"]
+        ],
+    }
+    return [json.dumps(x, ensure_ascii=False) for x in (article, items, faq)]
+
+
+def main():
+    site = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
+    base = site["base_url"].rstrip("/") + "/"
+    env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]))
+
+    pages, errs = [], []
+    for path in sorted((ROOT / "data" / "pages").glob("*.json")):
+        p = json.loads(path.read_text(encoding="utf-8"))
+        errs += check(p, path)
+        p.setdefault("updated", p["as_of"])
+        p["as_of_ko"], p["updated_ko"] = ko_date(p["as_of"]), ko_date(p["updated"])
+        pages.append(p)
+    if errs:
+        print("\n".join(errs))
+        sys.exit(1)
+    pages.sort(key=lambda p: p["updated"], reverse=True)
+
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    (OUT / "static").mkdir(parents=True)
+    shutil.copy(ROOT / "static" / "style.css", OUT / "static" / "style.css")
+
+    def render(tpl, dest, **ctx):
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(env.get_template(tpl).render(site=site, **ctx), encoding="utf-8")
+
+    for p in pages:
+        url = f"{base}{p['slug']}/"
+        render("page.html", OUT / p["slug"] / "index.html", p=p, root="../", title=p["title"],
+               description=p["summary"][:150], canonical=url, jsonld=jsonld_page(site, p, url))
+    render("index.html", OUT / "index.html", pages=pages, root="", title=f"{site['name']} — {site['tagline']}",
+           description=site["tagline"], canonical=base, jsonld=[])
+    render("method.html", OUT / "method" / "index.html", root="../", title=f"거르는 방법 — {site['name']}",
+           description="많이 팔린 제품을 낮은 별점 리뷰로 거르는 방법", canonical=f"{base}method/", jsonld=[])
+
+    today = dt.date.today().isoformat()
+    urls = [(base, today), (f"{base}method/", today)] + [(f"{base}{p['slug']}/", p["updated"]) for p in pages]
+    (OUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
+        + "</urlset>\n", encoding="utf-8")
+    # AI 검색·답변용 크롤러를 명시적으로 허용
+    bots = ["*", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "Google-Extended", "Googlebot",
+            "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Bingbot", "Yeti"]
+    (OUT / "robots.txt").write_text(
+        "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {base}sitemap.xml\n", encoding="utf-8")
+    (OUT / "llms.txt").write_text(
+        f"# {site['name']}\n\n> {site['tagline']}. 직접 써 보지 않고, 쿠팡 판매 상위 제품의 낮은 별점 리뷰를 읽어 "
+        "안전 문제·잦은 고장 후기가 있는 제품을 뺀 뒤 남은 제품을 비교합니다.\n\n## 비교 페이지\n\n"
+        + "".join(f"- [{p['keyword']}]({base}{p['slug']}/): {p['summary'][:120]}\n" for p in pages)
+        + f"\n## 방법\n\n- [거르는 방법]({base}method/)\n", encoding="utf-8")
+    (OUT / ".nojekyll").write_text("")
+    print(f"built {len(pages)} pages → {OUT}")
+
+
+if __name__ == "__main__":
+    main()

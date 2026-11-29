@@ -1,0 +1,32 @@
+name: AI 노출 모니터 (주 1회)
+on:
+  schedule:
+    - cron: "17 0 * * 1"   # 매주 월요일 09:17 KST
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "질문 수 제한 (0 = 전부)"
+        default: "0"
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: 조회
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: python monitor/ai_monitor.py --limit "${{ github.event.inputs.limit || 0 }}"
+      - name: 결과 커밋
+        run: |
+          git config user.name "ai-monitor-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add monitor/results
+          git diff --cached --quiet || git commit -m "monitor: AI 노출 결과 $(date +%F)"
+          git push

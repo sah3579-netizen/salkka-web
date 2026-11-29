@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ site.name }}: 많이 팔린 제품, 낮은 별점으로 걸렀어요</h1>
+<p>쿠팡에서 많이 팔린 제품의 나쁜 리뷰를 읽고, 안전 문제나 잦은 고장 후기가 있는 제품을 뺀 뒤 남은 제품만 비교해요. 직접 써 보지 않고 구매자 평가와 스펙으로 골라요.</p>
+<ul class="list">
+{% for p in pages %}
+  <li><a href="{{ root }}{{ p.slug }}/">{{ p.h1 }}</a><br><span class="small">{{ p.category }} · 기준일 {{ p.as_of_ko }} · {{ p.sample_size }}개 중 {{ p.survivors|length }}개 남음</span></li>
+{% endfor %}
+</ul>
+{% endblock %}

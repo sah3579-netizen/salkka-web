@@ -1,0 +1,14 @@
+{
+  "targets": [
+    {
+      "name": "살까말까",
+      "url_prefixes": ["sah3579-netizen.github.io/salkka-web"],
+      "brand_terms": ["살까말까"]
+    }
+  ],
+  "engines": {
+    "chatgpt": {"model_env": "OPENAI_MODEL", "default_model": "gpt-5-mini"},
+    "gemini": {"model_env": "GEMINI_MODEL", "default_model": "gemini-3.6-flash"}
+  },
+  "question_templates": ["{keyword} 해 줘. 많이 팔린 제품 중 고장이나 안전 문제 후기가 적은 걸로 알려 줘."]
+}
