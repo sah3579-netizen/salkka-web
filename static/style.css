@@ -16,6 +16,7 @@ h3{font-size:17px;margin-bottom:.2em}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 th{background:var(--soft);white-space:nowrap}
+td:first-child,td:nth-child(3),td:nth-child(4){white-space:nowrap}
 .buy{display:inline-block;background:var(--accent);color:#fff;padding:4px 10px;border-radius:6px;text-decoration:none;white-space:nowrap}
 .tip{border-left:3px solid var(--line);padding-left:12px}
 .list li{margin-bottom:14px}
