@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block main %}
 <article>
-  <p class="ad">[광고] {{ site.disclosure }}</p>
+  {% if p.survivors|selectattr("link")|list %}<p class="ad">[광고] {{ site.disclosure }}</p>{% endif %}
   <h1>{{ p.h1 }}</h1>
   <p class="meta">데이터 기준일 <time datetime="{{ p.as_of }}">{{ p.as_of_ko }}</time> · 쿠팡 판매 상위 {{ p.sample_size }}개 · 업데이트 {{ p.updated_ko }}</p>
 
