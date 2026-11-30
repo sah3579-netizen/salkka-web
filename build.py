@@ -70,7 +70,7 @@ def jsonld_page(site, p, url):
             for f in p["faq"]
         ],
     }
-    return [json.dumps(x, ensure_ascii=False) for x in (article, items, faq)]
+    return [json.dumps(x, ensure_ascii=False) for x in ((article, items, faq) if p["survivors"] else (article, faq))]
 
 
 def main():

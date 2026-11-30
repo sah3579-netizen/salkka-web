@@ -14,7 +14,8 @@
     "chatgpt": {
       "model_env": "OPENAI_MODEL",
       "default_model": "gpt-5-mini",
-      "enabled": true
+      "enabled": false,
+      "note": "11/30 OpenAI 크레딧 없음 → 사용자 결정으로 2주 멈춤(12/14쯤 충전 후 다시 켬)"
     },
     "gemini": {
       "model_env": "GEMINI_MODEL",
