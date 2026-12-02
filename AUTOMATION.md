@@ -4,6 +4,7 @@
 이 절차는 그 뒤에 돌면서 새 리뷰거름을 사이트 페이지로 만들고, 사진·링크가 오면 채워 넣어요.
 
 ## 0. 준비
+- 시작하면 먼저 Claude Docs 「전체 지시」(https://claude.ai/artifact/PoLYQHr2f9sg9qxf7Empu5)를 읽고, 이 작업에 해당하는 지시 중 아직 반영 안 한 것을 반영한 뒤 「결정 기록」(https://claude.ai/artifact/HBUZfE2uMCRJTeRgwHrVFH) 맨 아래에 "MM/DD HH:MM [비교 사이트 자동 갱신] 반영: 지시 #N"(해당 없으면 "해당 없음: 지시 #N") 한 줄을 남겨요. 「전체 지시」는 읽기만 해요.
 - `gh repo clone sah3579-netizen/salkka-web` 와 `gh repo clone sah3579-netizen/salkka-data` (이미 있으면 `git pull --rebase`).
 - `pip install --break-system-packages jinja2 markdown` (없을 때만).
 
@@ -46,7 +47,7 @@
 
 ## 5. 하지 말 것
 - 쿠팡·네이버 페이지를 직접 열거나 긁지 않아요(차단 위험). 데이터는 리뷰거름.md와 site-images.csv만.
-- 키·비밀번호를 파일이나 메시지에 쓰지 않아요. 두 저장소 중 salkka-web은 공개예요.
+- 토큰·API 키·비밀번호·이메일 주소를 저장소·문서·메시지에 쓰지 않아요(전체 지시 #4). 두 저장소 중 salkka-web은 공개예요.
 - 리뷰거름에 없는 제품을 추가하거나, 기준을 바꾸지 않아요. 기준 변경은 사용자 결정.
 - backlog/skip 프로젝트는 손대지 않아요.
 
