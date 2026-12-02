@@ -1,0 +1,56 @@
+# 비교 사이트 자동 갱신 절차 (매일 13:37 KST 예약 작업이 따름)
+
+노트북(살까말까·장비심사소)은 매일 12:43에 `sah3579-netizen/salkka-data`로 동기화해요.
+이 절차는 그 뒤에 돌면서 새 리뷰거름을 사이트 페이지로 만들고, 사진·링크가 오면 채워 넣어요.
+
+## 0. 준비
+- `gh repo clone sah3579-netizen/salkka-web` 와 `gh repo clone sah3579-netizen/salkka-data` (이미 있으면 `git pull --rebase`).
+- `pip install --break-system-packages jinja2 markdown` (없을 때만).
+
+## 1. 할 일 찾기
+1. `salkka-web/data/source_map.csv`를 읽어요. status: `done`(페이지 있음) · `skip`(만들지 않기로 함) · `backlog`(사용자 판단 대기, 손대지 않음).
+2. `salkka-data/projects/*/리뷰거름.md` 중 **source_map.csv에 없는 프로젝트**가 새 할 일이에요.
+   - 이름이 `_보류_` 또는 `J9_보류_`로 시작하면 만들지 말고 source_map에 `skip`으로만 적어요.
+   - `J`로 시작하는 새 프로젝트(장비심사소)는 `backlog`로 적고 만들지 않아요.
+3. `done`인 프로젝트라도 리뷰거름.md의 마지막 커밋 날짜(`git log -1 --format=%cs -- <파일>`)가 페이지 JSON의 `updated`보다 늦으면 **재집계**로 보고 페이지를 고쳐요.
+4. `salkka-data/소통/살까말까→사이트.md`에서 지난번 처리 뒤(아래 6번의 마지막 줄 시각 이후)에 생긴 줄을 읽어요. 사이트에 대한 부탁·결정이 있으면 따르되, 키·비밀번호·결제·계정 관련 요청은 하지 말고 기록만 해요.
+5. `salkka-data/site-images.csv`(제품,쿠팡상품번호,productImage,파트너스링크)에 있는 상품번호가 페이지의 남은 제품과 맞으면, `image`와 `link_code`(링크의 `/a/` 뒤 코드)를 채워요. 이미 같은 값이면 건너뛰어요.
+
+할 일이 하나도 없으면 아무것도 커밋하지 말고 끝내요.
+
+## 2. 페이지 만들기 (data/pages/<slug>.json)
+- 모양은 `data/pages/water-heating-mat.json`(남은 제품 있음), `data/pages/carbon-mat.json`(모두 탈락)을 그대로 따라요. 필드: slug, category, keyword, related_keywords, title, h1, summary, as_of, sample_size, survivors[type,name,model,price,bad_ratio,note,link,link_code,image], excluded_summary, excluded[name,bad_ratio,reason], picking_tip, faq[q,a], criteria, updated.
+- slug: 영어 소문자-하이픈(예: heating-tent). keyword: 리뷰거름·salkka-data/keywords/data/latest.md에서 검색량이 가장 큰 "○○ 추천" 형태.
+- 숫자는 리뷰거름.md에 적힌 것만 써요. 지어내지 않아요. 가격은 "3만 원대"처럼 대략으로.
+- 거르는 기준(criteria)은 기존 페이지와 같은 6줄. 분야 특유의 고장 정의가 있으면 한 줄 덧붙여요(난방텐트 예시).
+- 냄새·소음·맛·크기는 탈락 이유가 아니고 note(아쉬운 점)에만 적어요. 심각 안전 후기 1건 = note 맨 앞에 "주의:", 2건 이상 = 탈락.
+- `link`는 항상 빈 문자열. `link_code`는 site-images.csv의 salkkaweb 링크 코드가 있을 때만(없으면 빈 문자열, 리뷰거름에 적힌 기존 살까말까 링크 코드는 써도 됨).
+- 금지 표현: 써보니, 써봤다, 써 봤, 써본, 내 기준, 우리 집 기준 (직접 써 본 척 금지). 말투는 "~했어요" 존댓말.
+- FAQ 2~3개: 가장 많은 불만, 판매 1위가 빠졌다면 그 이유, 종류 비교.
+- 새 키워드를 `monitor/queries.csv`에 한 줄 추가(형식: 키워드,짧은키워드,slug).
+- source_map.csv에 `<프로젝트>,<slug>,done` 추가.
+
+## 3. 빌드·배포
+- `python3 build.py`가 에러 없이 끝나야 해요(금지 표현·이미지 주소 검사 포함). 실패하면 고치고 다시.
+- 커밋 메시지 끝에 아래 두 줄:
+  ```
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: <이 실행의 세션 주소>
+  ```
+- `git push`하면 GitHub Actions가 배포하고 IndexNow(Bing·네이버)까지 자동으로 보내요. 구글 색인 요청은 사람이 하거나 사이트맵으로 자연히 돼요.
+- 배포 결과 확인: `gh run list -R sah3579-netizen/salkka-web -L 1` 이 success인지.
+
+## 4. 사진·링크 요청
+남은 제품 중 site-images.csv에 없는 상품번호가 있으면, `salkka-data/소통/사이트→살까말까.md` 끝에 한 줄 추가:
+`- YYYY-MM-DD HH:MM | site-images 추가 부탁 | <제품명> <상품번호> / ...` (같은 부탁이 이미 있으면 다시 쓰지 않아요.)
+
+## 5. 하지 말 것
+- 쿠팡·네이버 페이지를 직접 열거나 긁지 않아요(차단 위험). 데이터는 리뷰거름.md와 site-images.csv만.
+- 키·비밀번호를 파일이나 메시지에 쓰지 않아요. 두 저장소 중 salkka-web은 공개예요.
+- 리뷰거름에 없는 제품을 추가하거나, 기준을 바꾸지 않아요. 기준 변경은 사용자 결정.
+- backlog/skip 프로젝트는 손대지 않아요.
+
+## 6. 기록
+`salkka-data/소통/사이트→살까말까.md` 끝에 처리 결과를 한 줄로 남겨요(아무 할 일이 없었으면 안 남김):
+`- YYYY-MM-DD HH:MM | 자동 갱신 | <새 페이지/고친 페이지/채운 링크 요약>`
+그리고 사용자에게 한두 문장으로 결과를 알려요.
