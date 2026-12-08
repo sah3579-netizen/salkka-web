@@ -3,7 +3,7 @@
 <article>
   {% if p.survivors|selectattr("link")|list %}<p class="ad">[광고] {{ site.disclosure }}</p>{% endif %}
   <h1>{{ p.h1 }}</h1>
-  <p class="meta">데이터 기준일 <time datetime="{{ p.as_of }}">{{ p.as_of_ko }}</time> · 쿠팡 판매 상위 {{ p.sample_size }}개 · 업데이트 {{ p.updated_ko }}</p>
+  <p class="meta">데이터 기준일 <time datetime="{{ p.as_of }}">{{ p.as_of_ko }}</time> · {{ p.source_label or '쿠팡 판매 상위' }} {{ p.sample_size }}개 · 업데이트 {{ p.updated_ko }}</p>
 
   <section class="answer" id="answer">
     <h2>결론</h2>
