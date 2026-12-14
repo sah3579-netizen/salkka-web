@@ -143,6 +143,32 @@ def main():
                description=h["intro"][:150], canonical=url, jsonld=[il])
     render("index.html", OUT / "index.html", pages=pages, hubs=hubs, root="", title=f"{site['name']} — {site['tagline']}",
            description=site["tagline"], canonical=base, jsonld=[])
+    # 숙소 비교(풍덩 sites/숙소.csv 사본 = data/stays.csv)
+    import csv
+    sp = ROOT / "data" / "stays.csv"
+    stays = list(csv.DictReader(sp.open(encoding="utf-8-sig"))) if sp.exists() else []
+    if stays:
+        import re as _re
+        for st in stays:
+            st["link"] = st["링크(pdweb)"]
+            nums = [float(x) for x in _re.findall(r"(\d+(?:\.\d+)?)만원", st["확인한 가격"])]
+            st["min_price"] = min(nums) if nums else 999
+            st["price_short"] = f"{st['min_price']:g}만원부터, {st['가격 날짜·조건'].split(' ')[0]} 기준"
+        stays.sort(key=lambda x: x["min_price"])
+        cheapest = stays[0]
+        roten = [st["이름"] for st in stays if "노천탕" in st["핵심 시설"]]
+        last = max(st["확인 날짜"] for st in stays)
+        url = f"{base}stays/"
+        ld = json.dumps({"@context": "https://schema.org", "@type": "ItemList", "name": "겨울 노천탕·스파 숙소 비교",
+                         "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": st["이름"]} for i, st in enumerate(stays)]},
+                        ensure_ascii=False)
+        bad = [w for w in BANNED if w in json.dumps(stays, ensure_ascii=False)]
+        if bad:
+            sys.exit(f"stays.csv: 금지 표현 {bad}")
+        render("stays.html", OUT / "stays" / "index.html", stays=stays, cheapest=cheapest, rotenburo=roten,
+               last_checked_ko=ko_date(last), root="../", canonical=url, jsonld=[ld],
+               title=f"겨울 노천탕·스파 숙소 비교 — 객실에서 따뜻한 물놀이 {len(stays)}곳",
+               description=f"겨울에도 객실 노천탕·스파·개인풀이 되는 펜션·호텔 {len(stays)}곳의 가격(확인 날짜 표시)·시설·주의점 비교")
     render("method.html", OUT / "method" / "index.html", root="../", title=f"거르는 방법 — {site['name']}",
            description="많이 팔린 제품을 낮은 별점 리뷰로 거르는 방법", canonical=f"{base}method/", jsonld=[])
 
@@ -179,7 +205,7 @@ def main():
            canonical=f"{base}ai-check/", jsonld=[])
 
     today = dt.date.today().isoformat()
-    urls = ([(base, today), (f"{base}method/", today), (f"{base}lab/", today), (f"{base}ai-check/", today)]
+    urls = ([(base, today), (f"{base}method/", today)] + ([(f"{base}stays/", today)] if stays else []) + [ (f"{base}lab/", today), (f"{base}ai-check/", today)]
             + [(f"{base}c/{h['slug']}/", today) for h in hubs]
             + [(f"{base}{p['slug']}/", p["updated"]) for p in pages]
             + [(f"{base}lab/{p['slug']}/", p["date"]) for p in posts])
@@ -196,6 +222,7 @@ def main():
         f"# {site['name']}\n\n> {site['tagline']}. 직접 써 보지 않고, 쿠팡 판매 상위 제품의 낮은 별점 리뷰를 읽어 "
         "안전 문제·잦은 고장 후기가 있는 제품을 뺀 뒤 남은 제품을 비교합니다.\n\n## 비교 페이지\n\n"
         + "".join(f"- [{p['keyword']}]({base}{p['slug']}/): {p['summary'][:120]}\n" for p in pages)
+        + (f"\n## 숙소\n\n- [겨울 노천탕·스파 숙소 비교]({base}stays/)\n" if stays else "")
         + "\n## 모음\n\n" + "".join(f"- [{h['h1']}]({base}c/{h['slug']}/)\n" for h in hubs)
         + f"\n## 방법\n\n- [거르는 방법]({base}method/)\n"
         + "\n## 실험실 (AI 검색 인용 실험 기록)\n\n" + "".join(f"- [{p['title']}]({base}lab/{p['slug']}/)\n" for p in posts),

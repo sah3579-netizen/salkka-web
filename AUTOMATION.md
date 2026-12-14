@@ -19,6 +19,9 @@
 
 할 일이 하나도 없으면 아무것도 커밋하지 말고 끝내요.
 
+## 1-1. 숙소 비교 갱신
+- `git clone --depth 1 --filter=blob:none --sparse https://github.com/sah3579-netizen/pungdeong-reels` → `git sparse-checkout set sites` (영상이 커서 sites만). `sites/숙소.csv`가 `data/stays.csv`와 다르면 그대로 복사해요(내용은 고치지 않음, 풍덩이 관리). 빌드가 /stays/ 페이지를 만들어요.
+
 ## 2. 페이지 만들기 (data/pages/<slug>.json)
 - 모양은 `data/pages/water-heating-mat.json`(남은 제품 있음), `data/pages/carbon-mat.json`(모두 탈락)을 그대로 따라요. 필드: slug, category, keyword, related_keywords, title, h1, summary, as_of, sample_size, survivors[type,name,model,price,bad_ratio,note,link,link_code,image], excluded_summary, excluded[name,bad_ratio,reason], picking_tip, faq[q,a], criteria, updated.
 - slug: 영어 소문자-하이픈(예: heating-tent). keyword: 리뷰거름·salkka-data/keywords/data/latest.md에서 검색량이 가장 큰 "○○ 추천" 형태.

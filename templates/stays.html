@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block main %}
+<article>
+  <p class="ad">[광고] {{ site.disclosure }}</p>
+  <h1>겨울 노천탕·스파 숙소 비교: 객실에서 따뜻한 물놀이 되는 곳 {{ stays|length }}곳</h1>
+  <p class="meta">가격은 숙소마다 적힌 날짜·조건(1박·성인 2명)으로 쿠팡에서 확인한 값이에요 · 마지막 확인 {{ last_checked_ko }}</p>
+  <section class="answer" id="answer">
+    <h2>결론</h2>
+    <p>겨울에도 객실에서 따뜻한 물놀이를 할 수 있는 펜션·호텔 {{ stays|length }}곳을 모았어요. 가장 싼 곳은 {{ cheapest.이름 }}({{ cheapest.price_short }}), 객실 노천탕이 있는 곳은 {{ rotenburo|join(", ") }}이에요. 바깥 수영장은 대부분 여름에만 열고, 노천탕은 온수 요금이 따로 붙는 곳이 많으니 '주의' 칸을 꼭 보세요.</p>
+    <p class="buyrow">{% for s in stays[:3] %}<a class="buy" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">{{ s.이름 }} — 남은 방 보기</a>{% endfor %}</p>
+  </section>
+  <section id="compare">
+    <h2>숙소 비교</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>숙소</th><th>지역</th><th>따뜻한 물놀이 시설</th><th>확인한 가격</th><th>가격 기준</th><th>알아 둘 점</th><th>예약</th></tr></thead>
+      <tbody>{% for s in stays %}<tr>
+        <td><strong>{{ s.이름 }}</strong></td><td>{{ s.지역 }}</td><td>{{ s['핵심 시설'] }}</td><td>{{ s['확인한 가격'] }}</td>
+        <td class="small">{{ s['가격 날짜·조건'] }}<br>확인 {{ s['확인 날짜'] }}</td><td>{{ s['단점·주의'] }}</td>
+        <td><a class="buy" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">남은 방 보기</a></td></tr>{% endfor %}</tbody>
+    </table></div>
+    <p class="small">가격과 남은 방은 날짜·인원에 따라 자주 바뀌어요. 예약 전에 꼭 다시 확인하세요. 직접 묵어 보지 않고 숙소 상세 정보와 후기로 정리했어요.</p>
+  </section>
+  <section id="faq">
+    <h2>자주 묻는 질문</h2>
+    <h3>겨울에 객실 노천탕 있는 펜션 어디가 있어요?</h3>
+    <p>이 표에서는 {{ rotenburo|join(", ") }}에 객실 노천탕이 있어요. 노천탕 온수는 1회 2~3만 원을 따로 받는 곳이 있고, 영하 10도 아래에선 운영하지 않는 곳도 있어요.</p>
+    <h3>겨울에도 수영장 되는 숙소가 있어요?</h3>
+    <p>바깥 수영장은 대부분 여름(7~8월 또는 5~9월)에만 열어요. 이 표에서 겨울에도 물놀이가 되는 곳은 객실 스파·노천탕이나 미온수 개인풀(아르떼리조트, 28~30도)이 있는 곳이에요.</p>
+    <h3>온천물이 나오는 숙소는요?</h3>
+    <p>부산 녹천 온천호텔은 객실 욕조에 동래온천 온천수가 나와요. 다른 곳의 스파·개인풀은 온천이 아니라 데운 물이에요.</p>
+  </section>
+</article>
+{% endblock %}
