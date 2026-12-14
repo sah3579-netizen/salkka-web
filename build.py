@@ -117,11 +117,31 @@ def main():
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(env.get_template(tpl).render(site=site, css_v=css_v, **ctx), encoding="utf-8")
 
+    # 모음(허브) 페이지: data/hubs.json — slugs(직접 고름) 또는 categories(분류로 자동)
+    hubs = json.loads((ROOT / "data" / "hubs.json").read_text(encoding="utf-8"))
+    by_slug = {p["slug"]: p for p in pages}
+    for h in hubs:
+        h["pages"] = [by_slug[s] for s in h.get("slugs", []) if s in by_slug] + \
+                     [p for p in pages if p.get("category") in h.get("categories", []) and p["slug"] not in h.get("slugs", [])]
+        for p in h["pages"]:
+            p.setdefault("hubs", []).append(h)
+    for p in pages:
+        rel = []
+        for h in p.get("hubs", []):
+            rel += [q for q in h["pages"] if q is not p and q not in rel]
+        p["related"] = rel[:6]
     for p in pages:
         url = f"{base}{p['slug']}/"
         render("page.html", OUT / p["slug"] / "index.html", p=p, root="../", title=p["title"],
                description=p["summary"][:150], canonical=url, jsonld=jsonld_page(site, p, url))
-    render("index.html", OUT / "index.html", pages=pages, root="", title=f"{site['name']} — {site['tagline']}",
+    for h in hubs:
+        url = f"{base}c/{h['slug']}/"
+        il = json.dumps({"@context": "https://schema.org", "@type": "ItemList", "name": h["h1"],
+                         "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{base}{p['slug']}/", "name": p["keyword"]}
+                                             for i, p in enumerate(h["pages"])]}, ensure_ascii=False)
+        render("hub.html", OUT / "c" / h["slug"] / "index.html", hub=h, root="../../", title=h["title"],
+               description=h["intro"][:150], canonical=url, jsonld=[il])
+    render("index.html", OUT / "index.html", pages=pages, hubs=hubs, root="", title=f"{site['name']} — {site['tagline']}",
            description=site["tagline"], canonical=base, jsonld=[])
     render("method.html", OUT / "method" / "index.html", root="../", title=f"거르는 방법 — {site['name']}",
            description="많이 팔린 제품을 낮은 별점 리뷰로 거르는 방법", canonical=f"{base}method/", jsonld=[])
@@ -160,6 +180,7 @@ def main():
 
     today = dt.date.today().isoformat()
     urls = ([(base, today), (f"{base}method/", today), (f"{base}lab/", today), (f"{base}ai-check/", today)]
+            + [(f"{base}c/{h['slug']}/", today) for h in hubs]
             + [(f"{base}{p['slug']}/", p["updated"]) for p in pages]
             + [(f"{base}lab/{p['slug']}/", p["date"]) for p in posts])
     (OUT / "sitemap.xml").write_text(
@@ -175,6 +196,7 @@ def main():
         f"# {site['name']}\n\n> {site['tagline']}. 직접 써 보지 않고, 쿠팡 판매 상위 제품의 낮은 별점 리뷰를 읽어 "
         "안전 문제·잦은 고장 후기가 있는 제품을 뺀 뒤 남은 제품을 비교합니다.\n\n## 비교 페이지\n\n"
         + "".join(f"- [{p['keyword']}]({base}{p['slug']}/): {p['summary'][:120]}\n" for p in pages)
+        + "\n## 모음\n\n" + "".join(f"- [{h['h1']}]({base}c/{h['slug']}/)\n" for h in hubs)
         + f"\n## 방법\n\n- [거르는 방법]({base}method/)\n"
         + "\n## 실험실 (AI 검색 인용 실험 기록)\n\n" + "".join(f"- [{p['title']}]({base}lab/{p['slug']}/)\n" for p in posts),
         encoding="utf-8")

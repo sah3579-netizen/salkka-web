@@ -61,6 +61,13 @@
     {% endfor %}
   </section>
 
+  {% if p.related %}
+  <section id="related">
+    <h2>같이 보면 좋은 비교</h2>
+    <ul>{% for q in p.related %}<li><a href="{{ root }}{{ q.slug }}/">{{ q.keyword }}</a></li>{% endfor %}</ul>
+    <p class="small">{% for hb in p.hubs %}<a href="{{ root }}c/{{ hb.slug }}/">{{ hb.h1 }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  </section>
+  {% endif %}
   {% if p.related_keywords %}<p class="small">함께 찾는 말: {{ p.related_keywords|join(", ") }}</p>{% endif %}
 </article>
 {% endblock %}

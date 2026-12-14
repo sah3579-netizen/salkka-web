@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block main %}
+<article>
+  <h1>{{ hub.h1 }}</h1>
+  <p>{{ hub.intro }}</p>
+  <ul class="list">
+  {% for p in hub.pages %}
+    <li><a href="{{ root }}{{ p.slug }}/"><strong>{{ p.keyword }}</strong></a> — {{ p.summary.split('. ')[0] }}.<br>
+      <span class="small">{% if p.survivors %}남은 제품: {{ p.survivors|map(attribute="name")|join(", ") }}{% else %}이번엔 남은 제품 없음{% endif %} · 기준일 {{ p.as_of_ko }}</span></li>
+  {% endfor %}
+  </ul>
+  <p class="small"><a href="{{ root }}method/">어떻게 걸렀나요</a></p>
+</article>
+{% endblock %}

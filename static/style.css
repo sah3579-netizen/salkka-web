@@ -31,3 +31,4 @@ a{color:var(--accent)}
 .buyrow{display:flex;flex-wrap:wrap;gap:8px;margin:.8em 0}
 .buyrow .buy{display:inline-block;white-space:normal}
 .buy.alt{background:#03a94d}
+.hubs{display:flex;flex-wrap:wrap;gap:8px;margin:1em 0}.chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-decoration:none}
