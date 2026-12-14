@@ -1,7 +1,7 @@
 # salkka-web
 
 살까말까 비교 사이트(1번 사업)와 AI 노출 모니터(2번 사업 v0)를 담은 저장소예요.
-사이트 주소: https://sah3579-netizen.github.io/salkka-web/
+사이트 주소: https://salkkamalkka.kr/ (옛 주소 https://sah3579-netizen.github.io/salkka-web/ 는 자동으로 넘어감)
 
 ## 일하는 순서
 1. **키워드 고르기**: 피클 키워드 CSV(`gajeon-clips/keywords/`)에서 검색량·경쟁·추이로 고름
