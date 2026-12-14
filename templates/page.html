@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 {% block main %}
 <article>
-  {% set shops = p.survivors|map(attribute="shop")|select|unique|list %}{% if shops %}<p class="ad">[광고] {% if "coupang" in shops %}{{ site.disclosure }} {% endif %}{% if "naver" in shops %}{{ site.naver_disclosure }}{% endif %}</p>{% endif %}
+  {% set shops = (p.survivors|map(attribute="shop")|select|list) + (p.survivors|map(attribute="shop2")|select|list) %}{% if shops %}<p class="ad">[광고] {% if "coupang" in shops %}{{ site.disclosure }} {% endif %}{% if "naver" in shops %}{{ site.naver_disclosure }}{% endif %}</p>{% endif %}
   <h1>{{ p.h1 }}</h1>
   <p class="meta">데이터 기준일 <time datetime="{{ p.as_of }}">{{ p.as_of_ko }}</time> · {{ p.source_label or '쿠팡 판매 상위' }} {{ p.sample_size }}개 · 업데이트 {{ p.updated_ko }}</p>
 
   <section class="answer" id="answer">
     <h2>결론</h2>
     <p>{{ p.summary }}</p>
-    {% set linked = p.survivors|selectattr("link")|list %}{% if linked %}<p class="buyrow">{% for s in linked %}<a class="buy" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">{{ s.name }} — {{ s.link_label or '쿠팡에서 보기' }}</a>{% endfor %}</p>{% endif %}
+    {% set linked = p.survivors|selectattr("link")|list %}{% if linked %}<p class="buyrow">{% for s in linked %}<a class="buy" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">{{ s.name }} — {{ s.link_label or '쿠팡에서 보기' }}</a>{% if s.link2 %}<a class="buy alt" href="{{ s.link2 }}" rel="sponsored nofollow noopener" target="_blank">{{ s.name }} — 네이버에서 보기</a>{% endif %}{% endfor %}</p>{% endif %}
   </section>
 
   <section id="compare">
@@ -26,12 +26,12 @@
         <td>{{ s.price }}</td>
         <td>{{ s.bad_ratio }}</td>
         <td>{% if s.caution %}<strong class="caution">주의: {{ s.caution }}</strong><br>{% endif %}{{ s.note }}</td>
-        <td>{% if s.link %}<a class="buy" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">{{ s.link_label or '쿠팡에서 보기' }}</a>{% else %}<span class="small">링크 준비 중</span>{% endif %}</td>
+        <td>{% if s.link %}<a class="buy" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">{{ s.link_label or '쿠팡에서 보기' }}</a>{% if s.link2 %}<br><a class="buy alt" href="{{ s.link2 }}" rel="sponsored nofollow noopener" target="_blank">네이버에서 보기</a>{% endif %}{% else %}<span class="small">링크 준비 중</span>{% endif %}</td>
       </tr>
       {% endfor %}
       </tbody>
     </table></div>
-    {% set linked = p.survivors|selectattr("link")|list %}{% if linked %}<p class="buyrow">{% for s in linked %}<a class="buy" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">{{ s.name }} — {{ s.link_label or '쿠팡에서 보기' }}</a>{% endfor %}</p>{% endif %}
+    {% set linked = p.survivors|selectattr("link")|list %}{% if linked %}<p class="buyrow">{% for s in linked %}<a class="buy" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">{{ s.name }} — {{ s.link_label or '쿠팡에서 보기' }}</a>{% if s.link2 %}<a class="buy alt" href="{{ s.link2 }}" rel="sponsored nofollow noopener" target="_blank">{{ s.name }} — 네이버에서 보기</a>{% endif %}{% endfor %}</p>{% endif %}
     {% endif %}
     <p class="small">가격은 {{ p.as_of_ko }} 기준이라 지금과 다를 수 있어요.</p>
     <p class="tip">{{ p.picking_tip }}</p>

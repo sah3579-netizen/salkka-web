@@ -30,3 +30,4 @@ a{color:var(--accent)}
 
 .buyrow{display:flex;flex-wrap:wrap;gap:8px;margin:.8em 0}
 .buyrow .buy{display:inline-block;white-space:normal}
+.buy.alt{background:#03a94d}

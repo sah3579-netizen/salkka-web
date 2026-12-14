@@ -87,6 +87,10 @@ def main():
         for sv in p["survivors"]:  # 파트너스 사이트 등록 전에는 링크를 걸지 않음
             sv["link"] = f"https://link.coupang.com/a/{sv['link_code']}" if live_links and sv.get("link_code") else ""
             sv["shop"] = "coupang" if sv["link"] else ""
+            if sv["link"] and sv.get("naver_link"):  # 둘 다 있으면 두 번째 버튼으로 네이버도
+                nl = sv["naver_link"]
+                sv["link2"] = nl if nl.startswith("https://") else "https://" + nl.removeprefix("http://")
+                sv["shop2"] = "naver"
             if not sv["link"] and sv.get("naver_link"):  # 쿠팡에 없는 상품 = 네이버 쇼핑 커넥트(보이는 버튼만, 페이지에 수수료 고지)
                 nl = sv["naver_link"]
                 sv["link"] = nl if nl.startswith("https://") else "https://" + nl.removeprefix("http://")
