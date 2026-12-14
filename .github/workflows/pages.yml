@@ -41,5 +41,9 @@ jobs:
       - name: 바뀐 페이지를 Bing·네이버에 알림
         run: |
           sleep 30
-          SLUGS=$(git diff --name-only HEAD~1 HEAD -- data/pages data/lab | sed -n -e 's#data/pages/\(.*\)\.json#\1#p' -e 's#data/lab/\(.*\)\.md#lab/\1#p' | tr '\n' ' ')
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            SLUGS=$(python -c "import json,glob; s=[json.load(open(f))['slug'] for f in glob.glob('data/pages/*.json')]; s+=['c/'+h['slug'] for h in json.load(open('data/hubs.json'))]+[v['slug'] for v in json.load(open('data/vs.json'))]+['stays','stats','method','lab']; print(' '.join(s))")
+          else
+            SLUGS=$(git diff --name-only HEAD~1 HEAD -- data/pages data/lab | sed -n -e 's#data/pages/\(.*\)\.json#\1#p' -e 's#data/lab/\(.*\)\.md#lab/\1#p' | tr '\n' ' ')
+          fi
           python scripts/indexnow.py $SLUGS
