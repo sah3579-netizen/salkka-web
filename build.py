@@ -36,6 +36,16 @@ def check(page, path):
     return errs
 
 
+def _item(s):
+    it = {"@type": "Product", "name": f"{s['name']} {s.get('model', '')}".strip()}
+    if s.get("image"):
+        it["image"] = s["image"]
+    if s.get("price_won") and s.get("link"):
+        it["offers"] = {"@type": "Offer", "price": s["price_won"], "priceCurrency": "KRW", "url": s["link"],
+                        "availability": "https://schema.org/InStock"}
+    return it
+
+
 def jsonld_page(site, p, url):
     article = {
         "@context": "https://schema.org",
@@ -57,7 +67,8 @@ def jsonld_page(site, p, url):
             {"@type": "ListItem", "position": i + 1,
              "name": f"{s['name']} {s.get('model', '')}".strip(),
              **({"image": s["image"]} if s.get("image") else {}),
-             "description": f"{s['type']} · {s['price']} · 나쁜 리뷰 {s['bad_ratio']} · {s['note']}"}
+             "description": f"{s['type']} · {s['price']} · 나쁜 리뷰 {s['bad_ratio']} · {s['note']}",
+             **({"item": _item(s)} if s.get("price_won") else {})}
             for i, s in enumerate(p["survivors"])
         ],
     }
@@ -79,6 +90,14 @@ def main():
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]))
 
     live_links = site.get("partners_registered", False)
+    # 가격 최신화: data/prices.csv (link_code,price_won,date) — 노트북 파트너스 API가 만든 값을 13:37 작업이 복사
+    import csv as _csv
+    prices = {}
+    pp = ROOT / "data" / "prices.csv"
+    if pp.exists():
+        for r in _csv.DictReader(pp.open(encoding="utf-8-sig")):
+            if r.get("link_code") and r.get("price_won"):
+                prices[r["link_code"]] = r
     pages, errs = [], []
     for path in sorted((ROOT / "data" / "pages").glob("*.json")):
         p = json.loads(path.read_text(encoding="utf-8"))
@@ -87,6 +106,11 @@ def main():
         for sv in p["survivors"]:  # 파트너스 사이트 등록 전에는 링크를 걸지 않음
             sv["link"] = f"https://link.coupang.com/a/{sv['link_code']}" if live_links and sv.get("link_code") else ""
             sv["shop"] = "coupang" if sv["link"] else ""
+            pr = prices.get(sv.get("link_code", ""))
+            if pr and sv["link"]:
+                won = int(float(pr["price_won"]))
+                sv["price_won"] = won
+                sv["price"] = f"{won:,}원 ({ko_date(pr['date'])} 쿠팡)"
             if sv["link"] and sv.get("naver_link"):  # 둘 다 있으면 두 번째 버튼으로 네이버도
                 nl = sv["naver_link"]
                 sv["link2"] = nl if nl.startswith("https://") else "https://" + nl.removeprefix("http://")
@@ -141,7 +165,47 @@ def main():
                                              for i, p in enumerate(h["pages"])]}, ensure_ascii=False)
         render("hub.html", OUT / "c" / h["slug"] / "index.html", hub=h, root="../../", title=h["title"],
                description=h["intro"][:150], canonical=url, jsonld=[il])
-    render("index.html", OUT / "index.html", pages=pages, hubs=hubs, root="", title=f"{site['name']} — {site['tagline']}",
+    # A vs B 페이지 (data/vs.json — 이미 있는 비교 페이지의 남은 두 제품만 씀)
+    vss = []
+    vp = ROOT / "data" / "vs.json"
+    for v in (json.loads(vp.read_text(encoding="utf-8")) if vp.exists() else []):
+        pg = by_slug.get(v["page"])
+        if not pg or len(pg["survivors"]) <= max(v["a"], v["b"]):
+            continue
+        v["p"], v["A"], v["B"] = pg, pg["survivors"][v["a"]], pg["survivors"][v["b"]]
+        v["shops"] = [x for x in (v["A"].get("shop"), v["B"].get("shop"), v["A"].get("shop2"), v["B"].get("shop2")) if x]
+        url = f"{base}{v['slug']}/"
+        faq = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": v["q"], "acceptedAnswer": {"@type": "Answer",
+             "text": pg["picking_tip"].replace("고르는 기준 (구매자 평가로 보면): ", "")}}]}, ensure_ascii=False)
+        render("vs.html", OUT / v["slug"] / "index.html", v=v, root="../", title=f"{v['q']} — 낮은 별점으로 거르고 남은 두 제품 비교",
+               description=pg["picking_tip"][:150], canonical=url, jsonld=[faq])
+        vss.append(v)
+    # 통계 페이지 (/stats/): 비교 페이지 숫자를 자동 집계
+    import re as _re2
+    SAFE = _re2.compile("불꽃|스파크|감전|화재|불이 났|불탔|불붙|불 붙|그을림|타버림|탔다|타 있|녹음|녹아|녹았|누전|차단기|연기|터짐|전기가 (통|흐)|찌릿|따끔")
+    NOT_SAFE = _re2.compile("초코|만에 녹\\)")
+    def _is_safe(r):
+        return bool(SAFE.search(r)) and not NOT_SAFE.search(r)
+    cats = {}
+    for pg in pages:
+        n = pg.get("sample_size") or 0
+        sf = sum(1 for e in pg["excluded"] if _is_safe(e["reason"]))
+        pg["_safety"] = sf
+        c = cats.setdefault(pg["category"], {"name": pg["category"], "total": 0, "survived": 0, "safety": 0})
+        c["total"] += n; c["survived"] += len(pg["survivors"]); c["safety"] += sf
+    for c in cats.values():
+        c["rate"] = round(c["survived"] * 100 / c["total"]) if c["total"] else 0
+    tot = sum(c["total"] for c in cats.values()); sv_ = sum(c["survived"] for c in cats.values())
+    st = {"pages": len(pages), "total": tot, "survived": sv_, "rate": round(sv_ * 100 / tot) if tot else 0,
+          "excluded": sum(len(p["excluded"]) for p in pages), "safety": sum(p["_safety"] for p in pages),
+          "by_cat": sorted(cats.values(), key=lambda c: -c["total"]),
+          "top_safety": sorted([{"slug": p["slug"], "keyword": p["keyword"], "excl": len(p["excluded"]), "safety": p["_safety"]}
+                                for p in pages if p["_safety"]], key=lambda x: -x["safety"])[:8]}
+    render("stats.html", OUT / "stats" / "index.html", st=st, today_ko=ko_date(dt.date.today().isoformat()), root="../",
+           title=f"많이 팔린 제품 {tot}개, 낮은 별점으로 거르면 몇 개가 남을까 — 살까말까 통계",
+           description=f"판매 상위 {tot}개 중 {sv_}개만 남았어요. 분야별 남은 비율과 안전 후기로 뺀 제품 수", canonical=f"{base}stats/", jsonld=[])
+    render("index.html", OUT / "index.html", pages=pages, hubs=hubs, vss=vss, st=st, root="", title=f"{site['name']} — {site['tagline']}",
            description=site["tagline"], canonical=base, jsonld=[])
     # 숙소 비교(풍덩 sites/숙소.csv 사본 = data/stays.csv)
     import csv
@@ -206,7 +270,8 @@ def main():
 
     today = dt.date.today().isoformat()
     urls = ([(base, today), (f"{base}method/", today)] + ([(f"{base}stays/", today)] if stays else []) + [ (f"{base}lab/", today), (f"{base}ai-check/", today)]
-            + [(f"{base}c/{h['slug']}/", today) for h in hubs]
+            + [(f"{base}c/{h['slug']}/", today) for h in hubs] + [(f"{base}stats/", today)]
+            + [(f"{base}{v['slug']}/", today) for v in vss]
             + [(f"{base}{p['slug']}/", p["updated"]) for p in pages]
             + [(f"{base}lab/{p['slug']}/", p["date"]) for p in posts])
     (OUT / "sitemap.xml").write_text(
@@ -223,6 +288,8 @@ def main():
         "안전 문제·잦은 고장 후기가 있는 제품을 뺀 뒤 남은 제품을 비교합니다.\n\n## 비교 페이지\n\n"
         + "".join(f"- [{p['keyword']}]({base}{p['slug']}/): {p['summary'][:120]}\n" for p in pages)
         + (f"\n## 숙소\n\n- [겨울 노천탕·스파 숙소 비교]({base}stays/)\n" if stays else "")
+        + "\n## 둘 중 뭐가 나아요\n\n" + "".join(f"- [{v['q']}]({base}{v['slug']}/)\n" for v in vss)
+        + f"\n## 통계\n\n- [많이 팔린 제품 중 몇 개가 남았나]({base}stats/)\n"
         + "\n## 모음\n\n" + "".join(f"- [{h['h1']}]({base}c/{h['slug']}/)\n" for h in hubs)
         + f"\n## 방법\n\n- [거르는 방법]({base}method/)\n"
         + "\n## 실험실 (AI 검색 인용 실험 기록)\n\n" + "".join(f"- [{p['title']}]({base}lab/{p['slug']}/)\n" for p in posts),

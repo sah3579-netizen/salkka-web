@@ -19,6 +19,10 @@
 
 할 일이 하나도 없으면 아무것도 커밋하지 말고 끝내요.
 
+## 1-0. 가격 최신화
+- salkka-data/prices.csv(link_code,price_won,date — 노트북이 파트너스 API로 매일 만듦)가 있으면 salkka-web/data/prices.csv로 그대로 복사해요. 빌드가 남은 제품 가격을 'N원 (M월 D일 쿠팡)'으로 바꾸고 구조화 데이터(Product·Offer)를 붙여요. 값은 고치지 않아요.
+- A vs B(data/vs.json): 새 페이지에 남은 제품이 2개이고 종류가 뚜렷이 다르면(예: 건조형/분쇄형) 한 줄 추가해도 돼요. 새 사실은 넣지 않고 그 페이지 데이터만 씀.
+
 ## 1-1. 숙소 비교 갱신
 - `git clone --depth 1 --filter=blob:none --sparse https://github.com/sah3579-netizen/pungdeong-reels` → `git sparse-checkout set sites` (영상이 커서 sites만). `sites/숙소.csv`가 `data/stays.csv`와 다르면 그대로 복사해요(내용은 고치지 않음, 풍덩이 관리). 빌드가 /stays/ 페이지를 만들어요.
 

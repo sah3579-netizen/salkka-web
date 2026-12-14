@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block main %}
+<article>
+  {% if v.shops %}<p class="ad">[광고] {% if "coupang" in v.shops %}{{ site.disclosure }} {% endif %}{% if "naver" in v.shops %}{{ site.naver_disclosure }}{% endif %}</p>{% endif %}
+  <h1>{{ v.q }}</h1>
+  <p class="meta">{{ v.p.keyword }} 비교에서 남은 두 제품 · 데이터 기준일 {{ v.p.as_of_ko }}</p>
+  <section class="answer" id="answer">
+    <h2>결론</h2>
+    <p>{{ v.p.picking_tip|replace("고르는 기준 (구매자 평가로 보면): ", "") }}</p>
+  </section>
+  <section id="compare">
+    <h2>한눈에 비교</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th></th><th>{{ v.A.name }}</th><th>{{ v.B.name }}</th></tr></thead>
+      <tbody>
+        <tr><th>종류</th><td>{{ v.A.type }}</td><td>{{ v.B.type }}</td></tr>
+        <tr><th>가격대</th><td>{{ v.A.price }}</td><td>{{ v.B.price }}</td></tr>
+        <tr><th>나쁜 리뷰 비율</th><td>{{ v.A.bad_ratio }}</td><td>{{ v.B.bad_ratio }}</td></tr>
+        <tr><th>아쉬운 점</th><td>{{ v.A.note }}</td><td>{{ v.B.note }}</td></tr>
+        <tr><th>구매</th>{% for s in [v.A, v.B] %}<td>{% if s.link %}<a class="buy" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">{{ s.link_label or '쿠팡에서 보기' }}</a>{% if s.link2 %} <a class="buy alt" href="{{ s.link2 }}" rel="sponsored nofollow noopener" target="_blank">네이버에서 보기</a>{% endif %}{% else %}<span class="small">링크 준비 중</span>{% endif %}</td>{% endfor %}</tr>
+      </tbody>
+    </table></div>
+    <p class="small">두 제품 모두 많이 팔린 제품의 낮은 별점 리뷰를 읽고 거른 뒤 남은 제품이에요. 빠진 제품과 이유는 <a href="{{ root }}{{ v.p.slug }}/">{{ v.p.keyword }} 전체 비교</a>에 있어요.</p>
+  </section>
+</article>
+{% endblock %}
