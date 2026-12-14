@@ -7,6 +7,7 @@
 
   <section class="answer" id="answer">
     <h2>결론</h2>
+    {% if p.lead_q %}<p class="leadq"><strong>{{ p.lead_q }}</strong></p>{% endif %}
     <p>{{ p.summary }}</p>
     {% set linked = p.survivors|selectattr("link")|list %}{% if linked %}<p class="buyrow">{% for s in linked %}<a class="buy" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">{{ s.name }} — {{ s.link_label or '쿠팡에서 보기' }}</a>{% if s.link2 %}<a class="buy alt" href="{{ s.link2 }}" rel="sponsored nofollow noopener" target="_blank">{{ s.name }} — 네이버에서 보기</a>{% endif %}{% endfor %}</p>{% endif %}
   </section>
@@ -35,6 +36,8 @@
     {% endif %}
     <p class="small">가격은 {{ p.as_of_ko }} 기준이라 지금과 다를 수 있어요.</p>
     <p class="tip">{{ p.picking_tip }}</p>
+    {% if p.check_before %}<h3>사기 전에 확인할 것</h3>
+    <ul>{% for c in p.check_before %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}
   </section>
 
   <section id="excluded">
@@ -47,6 +50,14 @@
     </table></div>
     {% endif %}
   </section>
+
+  {% if p.quotes %}
+  <section id="quotes">
+    <h2>실제 나쁜 후기 몇 줄</h2>
+    <p class="small">구매자가 남긴 낮은 별점 후기 중 거르는 데 영향을 준 것을 짧게 옮겼어요.</p>
+    <ul>{% for q in p.quotes %}<li><strong>{{ q.product }}</strong>: “{{ q.text }}” — {{ q.why }}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
 
   <section id="criteria">
     <h2>어떻게 걸렀나요</h2>
