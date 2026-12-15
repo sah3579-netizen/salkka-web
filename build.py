@@ -88,6 +88,18 @@ def main():
     site = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
     base = site["base_url"].rstrip("/") + "/"
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]))
+    def _ieyo(w):  # 받침 있으면 '이에요', 없으면 '예요' (괄호·숫자 뒤는 앞 글자 기준)
+        t = str(w).rstrip()
+        base = t
+        import re as _r
+        base = _r.sub(r"\s*\([^)]*\)$", "", base) or t
+        c = base[-1] if base else ""
+        if "가" <= c <= "힣":
+            return t + ("이에요" if (ord(c) - 0xAC00) % 28 else "예요")
+        if c.isdigit():
+            return t + ("이에요" if c in "013678" else "예요")
+        return t + "이에요"
+    env.filters["ieyo"] = _ieyo
 
     live_links = site.get("partners_registered", False)
     # 가격 최신화: data/prices.csv (link_code,price_won,date) — 노트북 파트너스 API가 만든 값을 13:37 작업이 복사
