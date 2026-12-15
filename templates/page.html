@@ -21,7 +21,7 @@
     {% for s in p.survivors %}
       <div class="post" id="p{{ loop.index }}">
         <h3 class="ptitle">{{ loop.index }}. {{ s.name }}{% if loop.first %} <span class="rank">추천</span>{% endif %}</h3>
-        {% if s.image %}<p class="pfig"><img src="{{ s.image }}" alt="{{ s.name }} {{ s.model }}" loading="lazy" width="300" height="300"></p>{% endif %}
+        {% if s.image %}<p class="pfig"><img src="{{ s.image_src or s.image }}" onerror="this.style.display='none'" alt="{{ s.name }} {{ s.model }}" loading="lazy" width="300" height="300"></p>{% endif %}
         <p class="pchips"><span class="chip2">{{ s.type }}</span>{% if s.model %}<span class="small">모델 {{ s.model }}</span>{% endif %}</p>
         <p>가격은 <b>{{ s.price }}</b>{% if '쿠팡)' in s.price %} 기준이에요{% else %} 정도예요{% endif %}.</p>
         <p>낮은 별점 후기를 세어 보니 나쁜 리뷰 비율이 <b class="good">{{ s.bad_ratio }}</b>로, 기준(3%)보다 낮아 남았어요.</p>

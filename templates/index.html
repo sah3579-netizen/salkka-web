@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% macro card(p) %}<a class="hcard" href="{{ root }}{{ p.slug }}/">
-  {% set img = (p.survivors|selectattr("image")|list) %}{% if img %}<img src="{{ img[0].image }}" alt="{{ p.keyword }}" loading="lazy" width="160" height="160">{% else %}<span class="noimg">{{ p.category }}</span>{% endif %}
+  {% set img = (p.survivors|selectattr("image")|list) %}{% if img %}<img src="{{ img[0].image_src or img[0].image }}" onerror="this.style.display='none'" alt="{{ p.keyword }}" loading="lazy" width="160" height="160">{% else %}<span class="noimg">{{ p.category }}</span>{% endif %}
   <span class="hk">{{ p.keyword|replace(" 추천","") }}</span>
   <span class="hs">{{ p.sample_size }}개 중 <b>{{ p.survivors|length }}개</b> 남음</span>
 </a>{% endmacro %}

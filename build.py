@@ -149,7 +149,31 @@ def main():
         else:
             shutil.copy(f, OUT / f.name)
 
-    import hashlib
+    # 제품 사진을 우리 사이트에 저장해서 보여 줌(12/15: 폰 광고 차단이 ads-partners.coupang.com 그림을 막아 사진이 안 보였음)
+    import hashlib, os, urllib.request
+    imgdir = OUT / "img" / "p"
+    imgdir.mkdir(parents=True, exist_ok=True)
+    cache = ROOT / ".imgcache"
+    cache.mkdir(exist_ok=True)
+    fetch = os.environ.get("FETCH_IMAGES") == "1"
+    for pg in pages:
+        for sv in pg.get("survivors", []):
+            u = sv.get("image") or ""
+            if not u.startswith("https://"):
+                continue
+            name = hashlib.md5(u.encode()).hexdigest()[:16] + ".jpg"
+            c = cache / name
+            if not c.exists() and fetch:
+                try:
+                    req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0", "Referer": base})
+                    data = urllib.request.urlopen(req, timeout=20).read()
+                    if len(data) > 500:
+                        c.write_bytes(data)
+                except Exception as e:
+                    print("사진 못 받음:", pg["slug"], e)
+            if c.exists():
+                shutil.copy(c, imgdir / name)
+                sv["image_src"] = f"/img/p/{name}"
     css_v = hashlib.md5((ROOT / "static" / "style.css").read_bytes()).hexdigest()[:8]  # 캐시 무효화
 
     def render(tpl, dest, **ctx):
