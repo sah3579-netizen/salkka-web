@@ -13,7 +13,7 @@
     <h2>숙소 비교</h2>
     <div class="scards">{% for s in stays %}
       <div class="scard">
-        {% if s.img %}<img src="{{ root }}img/stays/{{ s.번호 }}.jpg" alt="{{ s.이름 }} {{ s['핵심 시설'] }} (AI 이미지)" loading="lazy" width="405" height="506">{% endif %}
+        {% if s.img %}<div class="simg"><span class="ailabel">AI 이미지</span><img src="{{ root }}img/stays/{{ s.번호 }}.jpg" alt="{{ s.이름 }} {{ s['핵심 시설'] }} (AI 이미지)" loading="lazy" width="405" height="506"></div>{% endif %}
         <div class="sb">
           <p class="pname">{{ s.이름 }}</p>
           <p class="pchips"><span class="chip2">{{ s.지역 }}</span><span class="chip2 price">{{ s['확인한 가격'] }}</span></p>
