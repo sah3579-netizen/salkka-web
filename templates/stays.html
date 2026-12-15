@@ -11,13 +11,19 @@
   </section>
   <section id="compare">
     <h2>숙소 비교</h2>
-    <div class="tablewrap"><table>
-      <thead><tr><th>숙소</th><th>지역</th><th>따뜻한 물놀이 시설</th><th>확인한 가격</th><th>가격 기준</th><th>알아 둘 점</th><th>예약</th></tr></thead>
-      <tbody>{% for s in stays %}<tr>
-        <td><strong>{{ s.이름 }}</strong></td><td>{{ s.지역 }}</td><td>{{ s['핵심 시설'] }}</td><td>{{ s['확인한 가격'] }}</td>
-        <td class="small">{{ s['가격 날짜·조건'] }}<br>확인 {{ s['확인 날짜'] }}</td><td>{{ s['단점·주의'] }}</td>
-        <td><a class="buy" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">남은 방 보기</a></td></tr>{% endfor %}</tbody>
-    </table></div>
+    <div class="scards">{% for s in stays %}
+      <div class="scard">
+        {% if s.img %}<img src="{{ root }}img/stays/{{ s.번호 }}.jpg" alt="{{ s.이름 }} {{ s['핵심 시설'] }} (AI 이미지)" loading="lazy" width="405" height="506">{% endif %}
+        <div class="sb">
+          <p class="pname">{{ s.이름 }}</p>
+          <p class="pchips"><span class="chip2">{{ s.지역 }}</span><span class="chip2 price">{{ s['확인한 가격'] }}</span></p>
+          <p><span class="small">물놀이 시설</span> {{ s['핵심 시설'] }}</p>
+          <p class="pnote"><span class="small">알아 둘 점</span> {{ s['단점·주의'] }}</p>
+          <p class="small">가격 기준: {{ s['가격 날짜·조건'] }} · 확인 {{ s['확인 날짜'] }}</p>
+          <p class="buyrow"><a class="buy" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">남은 방 보기</a></p>
+        </div>
+      </div>{% endfor %}</div>
+    <p class="small">사진은 실제 숙소 사진을 바탕으로 AI로 만든 그림이에요(사진에 표시). 실제 객실·시설과 다를 수 있으니 예약 전 상세 페이지 사진을 꼭 확인하세요.</p>
     <p class="small">가격과 남은 방은 날짜·인원에 따라 자주 바뀌어요. 예약 전에 꼭 다시 확인하세요. 직접 묵어 보지 않고 숙소 상세 정보와 후기로 정리했어요.</p>
   </section>
   <section id="faq">

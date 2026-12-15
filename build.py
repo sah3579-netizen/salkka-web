@@ -132,7 +132,10 @@ def main():
     (OUT / "static").mkdir(parents=True)
     shutil.copy(ROOT / "static" / "style.css", OUT / "static" / "style.css")
     for f in (ROOT / "static" / "root").glob("*"):  # 검색엔진 소유권 확인 파일 등은 사이트 맨 위에
-        shutil.copy(f, OUT / f.name)
+        if f.is_dir():
+            shutil.copytree(f, OUT / f.name, dirs_exist_ok=True)
+        else:
+            shutil.copy(f, OUT / f.name)
 
     import hashlib
     css_v = hashlib.md5((ROOT / "static" / "style.css").read_bytes()).hexdigest()[:8]  # 캐시 무효화
@@ -219,6 +222,7 @@ def main():
         import re as _re
         for st in stays:
             st["link"] = st["링크(pdweb)"]
+            st["img"] = (ROOT / "static" / "root" / "img" / "stays" / f"{st['번호']}.jpg").exists()
             nums = [float(x) for x in _re.findall(r"(\d+(?:\.\d+)?)만원", st["확인한 가격"])]
             st["min_price"] = min(nums) if nums else 999
             st["price_short"] = f"{st['min_price']:g}만원부터, {st['가격 날짜·조건'].split(' ')[0]} 기준"

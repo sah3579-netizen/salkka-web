@@ -32,3 +32,48 @@ a{color:var(--accent)}
 .buyrow .buy{display:inline-block;white-space:normal}
 .buy.alt{background:#03a94d}
 .hubs{display:flex;flex-wrap:wrap;gap:8px;margin:1em 0}.chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;text-decoration:none}
+
+/* 12/15 가독성 개편: 표 → 카드 */
+body{font-size:16px;line-height:1.75;word-break:keep-all}
+main{padding:16px 18px}
+h1{font-size:24px}
+h2{margin-top:2.2em}
+.answer{padding:6px 18px 14px}
+.answer p{margin:.6em 0}
+.leadq{font-size:18px}
+.pcards{display:grid;gap:14px}
+.pcard{display:flex;gap:14px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+.pimg{flex:0 0 110px}
+.pimg img{width:110px;height:110px;object-fit:contain;border-radius:8px;background:#fff}
+.noimg{display:flex;align-items:center;justify-content:center;width:110px;height:110px;border-radius:8px;background:var(--soft);color:var(--muted);font-size:14px;text-align:center;padding:6px}
+.pbody{flex:1;min-width:0}
+.pbody p{margin:.25em 0}
+.pname{font-weight:700;font-size:17px;line-height:1.4}
+.pmodel{margin-top:0}
+.rank{background:var(--accent);color:#fff;border-radius:4px;padding:1px 6px;font-size:13px;vertical-align:2px}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin:.5em 0}
+.chip2{display:inline-block;background:var(--soft);border-radius:6px;padding:1px 8px;font-size:14px;white-space:nowrap}
+.chip2.price{font-weight:700}
+.chip2.good{background:#e6f4ee;color:#0b6e4f}
+.chip2.bad{background:#fdecea;color:#b3261e}
+.pnote{font-size:15px;color:#333}
+.pcard .buyrow{margin:.6em 0 0}
+.buy{padding:8px 14px;border-radius:8px;font-weight:600}
+.buy.big{font-size:15px}
+.exlist{padding-left:1.1em}
+.exlist li{margin-bottom:10px}
+.exr{color:#444;font-size:15px}
+.tip{background:#fffbea;border-left:4px solid #f2c94c;padding:10px 14px;border-radius:6px}
+#faq h3{margin-top:1.4em}
+.scards{display:grid;gap:14px}
+.scard{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.scard img{width:100%;height:220px;object-fit:cover;display:block}
+.scard .sb{padding:12px 14px}
+.scard .sb p{margin:.3em 0}
+@media (max-width:520px){
+  .pcard{flex-direction:column}
+  .pimg{flex:none;align-self:center}
+  .pimg img,.noimg{width:150px;height:150px}
+  .buyrow .buy{flex:1;text-align:center}
+  h1{font-size:22px}
+}
