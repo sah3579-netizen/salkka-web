@@ -13,22 +13,20 @@
   </section>
 
   <section id="compare">
-    <h2>남은 제품 비교</h2>
+    <h2>남은 제품 {{ p.survivors|length }}개, 하나씩 볼게요</h2>
     {% if not p.survivors %}
     <p class="tip"><strong>이번에는 남은 제품이 없어요.</strong> {{ p.no_survivor_note }}</p>
     {% else %}
-    <div class="pcards">
+    <div class="posts">
     {% for s in p.survivors %}
-      <div class="pcard">
-        <div class="pimg">{% if s.image %}<img src="{{ s.image }}" alt="{{ s.name }} {{ s.model }}" loading="lazy" width="120" height="120">{% else %}<span class="noimg">{{ s.type }}</span>{% endif %}</div>
-        <div class="pbody">
-          <p class="pname">{% if loop.first %}<span class="rank">추천</span> {% endif %}{{ s.name }}</p>
-          {% if s.model %}<p class="small pmodel">{{ s.model }}</p>{% endif %}
-          <p class="pchips"><span class="chip2">{{ s.type }}</span><span class="chip2 price">{{ s.price }}</span><span class="chip2 good">나쁜 리뷰 {{ s.bad_ratio }}</span></p>
-          {% if s.caution %}<p class="caution"><strong>주의: {{ s.caution }}</strong></p>{% endif %}
-          <p class="pnote"><span class="small">아쉬운 점</span> {{ s.note }}</p>
-          <p class="buyrow">{% if s.link %}<a class="buy" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">{{ s.link_label or '쿠팡에서 보기' }}</a>{% if s.link2 %}<a class="buy alt" href="{{ s.link2 }}" rel="sponsored nofollow noopener" target="_blank">네이버에서 보기</a>{% endif %}{% else %}<span class="small">구매 링크 준비 중</span>{% endif %}</p>
-        </div>
+      <div class="post" id="p{{ loop.index }}">
+        <h3 class="ptitle">{{ loop.index }}. {{ s.name }}{% if loop.first %} <span class="rank">추천</span>{% endif %}</h3>
+        {% if s.image %}<p class="pfig"><img src="{{ s.image }}" alt="{{ s.name }} {{ s.model }}" loading="lazy" width="300" height="300"></p>{% endif %}
+        <p>{% if s.model %}모델명은 {{ s.model }}이고, {% endif %}종류는 <b>{{ s.type }}</b>예요. 가격은 <b>{{ s.price }}</b>{% if '쿠팡)' not in s.price %} 정도{% endif %}예요.</p>
+        <p>낮은 별점 후기를 세어 보니 나쁜 리뷰 비율이 <b class="good">{{ s.bad_ratio }}</b>로, 기준(3%)보다 낮아 남았어요.</p>
+        {% if s.caution %}<p class="caution"><strong>주의: {{ s.caution }}</strong></p>{% endif %}
+        <p class="pnote">👀 <b>아쉬운 점</b> — {{ s.note }}</p>
+        <p class="buyrow">{% if s.link %}<a class="buy" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">{{ s.link_label or '쿠팡에서 가격 보기' }}</a>{% if s.link2 %}<a class="buy alt" href="{{ s.link2 }}" rel="sponsored nofollow noopener" target="_blank">네이버에서 보기</a>{% endif %}{% else %}<span class="small">구매 링크 준비 중</span>{% endif %}</p>
       </div>
     {% endfor %}
     </div>
@@ -40,7 +38,7 @@
   </section>
 
   <section id="excluded">
-    <h2>뺀 제품과 이유</h2>
+    <h2>많이 팔렸는데 뺀 제품</h2>
     <p>{{ p.excluded_summary }}</p>
     {% if p.excluded %}
     <ul class="exlist">{% for e in p.excluded %}<li><strong>{{ e.name }}</strong>{% if e.bad_ratio and e.bad_ratio != '-' %} <span class="chip2 bad">나쁜 리뷰 {{ e.bad_ratio }}</span>{% endif %}<br><span class="exr">{{ e.reason }}</span></li>{% endfor %}</ul>
@@ -49,14 +47,14 @@
 
   {% if p.quotes %}
   <section id="quotes">
-    <h2>실제 나쁜 후기 몇 줄</h2>
+    <h2>실제 나쁜 후기, 이런 말이 많았어요</h2>
     <p class="small">구매자가 남긴 낮은 별점 후기 중 거르는 데 영향을 준 것을 짧게 옮겼어요.</p>
     <ul>{% for q in p.quotes %}<li><strong>{{ q.product }}</strong>: “{{ q.text }}” — {{ q.why }}</li>{% endfor %}</ul>
   </section>
   {% endif %}
 
   <section id="criteria">
-    <h2>어떻게 걸렀나요</h2>
+    <h2>이렇게 걸렀어요</h2>
     <ol>{% for c in p.criteria %}<li>{{ c }}</li>{% endfor %}</ol>
   </section>
 

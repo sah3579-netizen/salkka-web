@@ -78,3 +78,19 @@ h2{margin-top:2.2em}
   h1{font-size:22px}
 }
 .simg{position:relative}.ailabel{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:2px 8px;border-radius:4px}
+
+/* 12/15 블로그형 읽기 흐름 */
+main{max-width:680px}
+body{font-size:17px;line-height:1.85}
+article p{margin:.9em 0}
+.posts{margin-top:.5em}
+.post{padding:6px 0 22px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.post:last-child{border-bottom:0}
+.ptitle{font-size:20px;margin:1em 0 .4em}
+.pfig{text-align:center}
+.pfig img{width:100%;max-width:300px;height:auto;border-radius:12px;border:1px solid var(--line)}
+b.good{color:#0b6e4f}
+.pnote{background:var(--soft);border-radius:8px;padding:10px 14px;font-size:16px}
+.post .buyrow .buy{font-size:16px;padding:10px 18px}
+#quotes li,#excluded li{margin-bottom:12px}
+@media (max-width:520px){.post .buyrow .buy{width:100%;text-align:center}}
