@@ -94,3 +94,21 @@ b.good{color:#0b6e4f}
 .post .buyrow .buy{font-size:16px;padding:10px 18px}
 #quotes li,#excluded li{margin-bottom:12px}
 @media (max-width:520px){.post .buyrow .buy{width:100%;text-align:center}}
+
+/* 12/15 첫 화면 */
+.hero{background:linear-gradient(160deg,#eef7f2,#fff);border-radius:16px;padding:22px 20px 18px;margin:4px 0 14px}
+.hero h1{font-size:26px;line-height:1.35;margin:0 0 .4em}
+.hero p{margin:.5em 0}
+.herostat{font-size:16px}
+#q{width:100%;font-size:17px;padding:12px 14px;border:1px solid #cfd8d3;border-radius:10px;margin-top:8px;background:#fff}
+.qres{list-style:none;padding:0;margin:6px 0 0}.qres li{padding:8px 4px;border-bottom:1px solid var(--line)}
+.hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hcard{display:flex;flex-direction:column;align-items:center;text-align:center;border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-decoration:none;color:var(--ink);background:#fff}
+.hcard img,.hcard .noimg{width:110px;height:110px;object-fit:contain;border-radius:8px}
+.hk{font-weight:700;margin-top:6px;line-height:1.35}
+.hs{font-size:13px;color:var(--muted)}.hs b{color:var(--accent)}
+.vslist li{margin-bottom:8px}
+.staybanner{display:block;margin:24px 0;padding:16px 18px;border-radius:12px;background:#eaf3fb;text-decoration:none;color:var(--ink)}
+.staybanner span{display:block;font-size:15px;color:#335}
+.alllist{columns:2;column-gap:24px;padding-left:1em}.alllist li{break-inside:avoid;margin-bottom:6px}
+@media (max-width:520px){.hgrid{grid-template-columns:repeat(2,1fr)}.alllist{columns:1}.hero h1{font-size:23px}}

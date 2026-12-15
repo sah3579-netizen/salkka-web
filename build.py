@@ -224,7 +224,10 @@ def main():
     render("stats.html", OUT / "stats" / "index.html", st=st, today_ko=ko_date(dt.date.today().isoformat()), root="../",
            title=f"많이 팔린 제품 {tot}개, 낮은 별점으로 거르면 몇 개가 남을까 — 살까말까 통계",
            description=f"판매 상위 {tot}개 중 {sv_}개만 남았어요. 분야별 남은 비율과 안전 후기로 뺀 제품 수", canonical=f"{base}stats/", jsonld=[])
-    render("index.html", OUT / "index.html", pages=pages, hubs=hubs, vss=vss, st=st, root="", title=f"{site['name']} — {site['tagline']}",
+    winter = next((h for h in hubs if h["slug"] == "winter"), None)
+    season = [q for q in (winter["pages"] if winter else []) if q["survivors"]][:6]
+    recent = sorted(pages, key=lambda q: q.get("updated", ""), reverse=True)[:6]
+    render("index.html", OUT / "index.html", pages=pages, hubs=hubs, vss=vss, st=st, season=season, recent=recent, stays_n=(len((ROOT / "data" / "stays.csv").read_text(encoding="utf-8-sig").strip().splitlines()) - 1) if (ROOT / "data" / "stays.csv").exists() else 0, root="", title=f"{site['name']} — {site['tagline']}",
            description=site["tagline"], canonical=base, jsonld=[])
     # 숙소 비교(풍덩 sites/숙소.csv 사본 = data/stays.csv)
     import csv
