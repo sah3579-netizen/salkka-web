@@ -24,7 +24,7 @@ J007_열선시트,,recount
 J008_무선충전거치대,,recount
 J009_차량용청소기,,recount
 J010_성에제거기,,recount
-J011_스노우체인,,recount
+J011_스노우체인,snow-chain,done
 J012_작업등,,recount
 J013_소화기,,recount
 J014_임팩트렌치,,recount
@@ -69,3 +69,6 @@ P023_붙이는변기시트,toilet-seat-cover,done
 P024_문풍지,door-draft-stopper,done
 P025_공기청정기추천,air-purifier,done
 _보류_미니김치냉장고,,skip
+029_전기히터,electric-heater,done
+P026_고양이숨숨집,cat-house,done
+P027_음식물처리기추천,food-waste-disposer-compare,done
