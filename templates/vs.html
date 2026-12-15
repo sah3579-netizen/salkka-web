@@ -22,5 +22,26 @@
     </table></div>
     <p class="small">두 제품 모두 많이 팔린 제품의 낮은 별점 리뷰를 읽고 거른 뒤 남은 제품이에요. 빠진 제품과 이유는 <a href="{{ root }}{{ v.p.slug }}/">{{ v.p.keyword }} 전체 비교</a>에 있어요.</p>
   </section>
+  {% if v.p.quotes %}<section id="quotes">
+    <h2>실제 나쁜 후기 몇 줄</h2>
+    <ul>{% for q in v.p.quotes %}<li><b>{{ q.product }}</b>: “{{ q.text }}” <span class="small">— {{ q.why }}</span></li>{% endfor %}</ul>
+  </section>{% endif %}
+  {% if v.p.check_before %}<section id="check">
+    <h2>둘 중 고르기 전에 확인할 것</h2>
+    <ul>{% for c in v.p.check_before %}<li>{{ c }}</li>{% endfor %}</ul>
+  </section>{% endif %}
+  {% if v.p.excluded %}<section id="excluded">
+    <h2>이 비교에서 빠진 제품</h2>
+    <p class="small">많이 팔렸지만 낮은 별점 후기에서 아래 문제가 나와 뺐어요.</p>
+    <ul>{% for e in v.p.excluded[:6] %}<li><b>{{ e.name }}</b> — {{ e.reason }}</li>{% endfor %}</ul>
+  </section>{% endif %}
+  {% if v.faq %}<section id="faq">
+    <h2>자주 묻는 질문</h2>
+    {% for f in v.faq %}<h3>{{ f.q }}</h3><p>{{ f.a }}</p>{% endfor %}
+  </section>{% endif %}
+  <section id="how">
+    <h2>어떻게 비교했나요</h2>
+    <ul>{% for c in v.p.criteria %}<li>{{ c }}</li>{% endfor %}</ul>
+  </section>
 </article>
 {% endblock %}

@@ -175,9 +175,13 @@ def main():
         v["p"], v["A"], v["B"] = pg, pg["survivors"][v["a"]], pg["survivors"][v["b"]]
         v["shops"] = [x for x in (v["A"].get("shop"), v["B"].get("shop"), v["A"].get("shop2"), v["B"].get("shop2")) if x]
         url = f"{base}{v['slug']}/"
+        names = (v["A"]["name"], v["B"]["name"])
+        v["faq"] = [f for f in pg.get("faq", []) if any(n.split()[0] in f["q"] + f["a"] for n in names)][:4] or pg.get("faq", [])[:3]
         faq = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": v["q"], "acceptedAnswer": {"@type": "Answer",
-             "text": pg["picking_tip"].replace("고르는 기준 (구매자 평가로 보면): ", "")}}]}, ensure_ascii=False)
+             "text": pg["picking_tip"].replace("고르는 기준 (구매자 평가로 보면): ", "")}}] + [
+            {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in v["faq"]]},
+            ensure_ascii=False)
         render("vs.html", OUT / v["slug"] / "index.html", v=v, root="../", title=f"{v['q']} — 낮은 별점으로 거르고 남은 두 제품 비교",
                description=pg["picking_tip"][:150], canonical=url, jsonld=[faq])
         vss.append(v)
@@ -295,6 +299,17 @@ def main():
         + "\n## 실험실 (AI 검색 인용 실험 기록)\n\n" + "".join(f"- [{p['title']}]({base}lab/{p['slug']}/)\n" for p in posts),
         encoding="utf-8")
     (OUT / ".nojekyll").write_text("")
+    # 구조화 데이터 검사: JSON-LD가 하나라도 깨지면 배포 실패(12/15 구글 파싱 오류 재발 방지)
+    import re as _re3
+    broken = []
+    for f in OUT.rglob("*.html"):
+        for m in _re3.finditer(r'<script type="application/ld\+json">(.*?)</script>', f.read_text(encoding="utf-8"), _re3.S):
+            try:
+                json.loads(m.group(1))
+            except Exception as e:
+                broken.append(f"{f.relative_to(OUT)}: {e}")
+    if broken:
+        raise SystemExit("JSON-LD 깨짐:\n" + "\n".join(broken[:20]))
     print(f"built {len(pages)} pages, {len(posts)} lab posts → {OUT}")
 
 
