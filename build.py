@@ -251,6 +251,11 @@ def main():
     winter = next((h for h in hubs if h["slug"] == "winter"), None)
     season = [q for q in (winter["pages"] if winter else []) if q["survivors"]][:6]
     recent = sorted(pages, key=lambda q: q.get("updated", ""), reverse=True)[:6]
+    heat = [q for q in pages if q.get("category") in ("겨울가전",) or any(k in q["keyword"] for k in ("히터", "매트", "전기요", "온풍", "방석", "난로"))][:8]
+    render("tool_heating.html", OUT / "tools" / "heating-cost" / "index.html", heat=heat, today_ko=ko_date(dt.date.today().isoformat()), root="../../",
+           title="난방기구 전기요금 계산기 — 하루 몇 시간 켜면 한 달 얼마? | 살까말까",
+           description="소비전력·하루 사용 시간·평소 사용량을 넣으면 한전 누진 요금으로 한 달에 더 나오는 전기요금을 계산해요.",
+           canonical=f"{base}tools/heating-cost/", jsonld=[json.dumps({"@context": "https://schema.org", "@type": "WebApplication", "name": "난방기구 전기요금 계산기", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "url": f"{base}tools/heating-cost/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}, ensure_ascii=False)])
     render("index.html", OUT / "index.html", pages=pages, hubs=hubs, vss=vss, st=st, season=season, recent=recent, stays_n=(len((ROOT / "data" / "stays.csv").read_text(encoding="utf-8-sig").strip().splitlines()) - 1) if (ROOT / "data" / "stays.csv").exists() else 0, root="", title=f"{site['name']} — {site['tagline']}",
            description=site["tagline"], canonical=base, jsonld=[])
     # 숙소 비교(풍덩 sites/숙소.csv 사본 = data/stays.csv)
@@ -319,7 +324,7 @@ def main():
     urls = ([(base, today), (f"{base}method/", today)] + ([(f"{base}stays/", today)] if stays else []) + [ (f"{base}lab/", today), (f"{base}ai-check/", today)]
             + [(f"{base}c/{h['slug']}/", today) for h in hubs] + [(f"{base}stats/", today)]
             + [(f"{base}{v['slug']}/", today) for v in vss]
-            + [(f"{base}{p['slug']}/", p["updated"]) for p in pages]
+            + [(f"{base}tools/heating-cost/", dt.date.today().isoformat())] + [(f"{base}{p['slug']}/", p["updated"]) for p in pages]
             + [(f"{base}lab/{p['slug']}/", p["date"]) for p in posts])
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

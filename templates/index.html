@@ -6,7 +6,7 @@
 </a>{% endmacro %}
 {% block main %}
 <section class="hero">
-  <h1>살까말까 고민될 때,<br>나쁜 후기부터 봤어요</h1>
+  <h1>많이 팔린 제품,<br>나쁜 후기로 한 번 더 걸렀어요</h1>
   <p>많이 팔린 제품의 <b>낮은 별점 후기</b>를 읽고 불·고장 후기가 많은 제품을 뺐어요. 남은 제품만 보여드려요.</p>
   {% if st %}<p class="herostat"><b>{{ st.total }}개</b> 중 <b>{{ st.survived }}개</b>만 남았어요 <a href="{{ root }}stats/">숫자 보기 →</a></p>{% endif %}
   <input id="q" type="search" placeholder="찾는 제품 (예: 가습기, 온수매트)" aria-label="제품 찾기" autocomplete="off">
@@ -18,6 +18,8 @@
 {% if season %}<h2>지금 많이 찾는 겨울 제품</h2>
 <div class="hgrid">{% for p in season %}{{ card(p) }}{% endfor %}</div>{% endif %}
 
+<a class="staybanner tool" href="{{ root }}tools/heating-cost/"><b>🔌 난방기구 전기요금 계산기</b><span>하루 몇 시간 켜면 한 달 얼마 더 나올까? 누진 구간까지 계산 →</span></a>
+
 {% if vss %}<h2>둘 중 뭐가 나아요?</h2>
 <ul class="vslist">{% for v in vss %}<li><a href="{{ root }}{{ v.slug }}/">{{ v.q }}</a></li>{% endfor %}</ul>{% endif %}
 
@@ -25,6 +27,13 @@
 <div class="hgrid">{% for p in recent %}{{ card(p) }}{% endfor %}</div>
 
 {% if stays_n %}<a class="staybanner" href="{{ root }}stays/"><b>겨울 노천탕·스파 숙소 {{ stays_n }}곳</b><span>객실에서 따뜻한 물놀이 되는 곳, 가격·주의할 점 비교 →</span></a>{% endif %}
+
+<h2>이렇게 걸러요</h2>
+<ol class="steps">
+<li><b>많이 팔린 제품만</b> 쿠팡 판매 상위 제품을 모아요.</li>
+<li><b>나쁜 후기부터 읽어요</b> 불꽃·감전 같은 안전 후기, 고장 후기 비율을 세요.</li>
+<li><b>기준 넘으면 뺐어요</b> 안전 후기 2건 이상, 나쁜 후기 3% 초과면 탈락. 남은 것만 보여드려요.</li>
+</ol>
 
 <h2>전체 비교 {{ pages|length }}개</h2>
 <ul class="alllist">

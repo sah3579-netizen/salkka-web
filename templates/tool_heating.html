@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block main %}
+<article>
+<h1>난방기구 전기요금 계산기: 하루 몇 시간 켜면 한 달 얼마 더 나올까</h1>
+<p class="small">기준: 한전 주택용 저압 누진 요금(일반 기간, 12월 포함) · 확인 {{ today_ko }}</p>
+<div class="answer">
+  <p><b>결론부터:</b> 같은 히터라도 우리 집이 원래 몇 kWh를 쓰는지에 따라 더 나오는 돈이 크게 달라요. 원래 사용량이 200kWh·400kWh 경계를 넘는 순간 1kWh 값이 약 1.8배·2.6배로 뛰기 때문이에요.</p>
+</div>
+<div class="calc">
+  <label>평소 한 달 전기 사용량 (kWh, 고지서에 있어요)<input id="base" type="number" inputmode="numeric" value="300"></label>
+  <label>난방기구 소비전력 (W, 제품 상세에 있어요)<input id="w" type="number" inputmode="numeric" value="500"></label>
+  <label>하루 켜는 시간<input id="h" type="number" inputmode="decimal" value="6" step="0.5"></label>
+  <label>한 달 중 켜는 날<input id="d" type="number" inputmode="numeric" value="30"></label>
+  <div id="out" class="calcout"></div>
+</div>
+<p class="small">온도조절기가 있는 제품(온수매트·전기요 등)은 설정 온도에 닿으면 꺼졌다 켜져서, 실제 사용량이 소비전력×시간보다 적게 나오는 경우가 많아요. 넉넉한 쪽(최대) 계산이에요.</p>
+<h2>어떻게 계산하나요</h2>
+<ul>
+<li>전력량요금: 200kWh 이하 120.0원 / 201~400kWh 214.6원 / 400kWh 초과 307.3원, 동계(12~2월) 1,000kWh 초과 736.2원</li>
+<li>기본요금: 200kWh 이하 910원 / 201~400kWh 1,600원 / 400kWh 초과 7,300원</li>
+<li>기후환경요금 9.0원/kWh, 연료비조정요금 +5.0원/kWh(2026년 4분기)</li>
+<li>부가세 10%, 전력산업기반기금 3.7%(10원 미만 버림). 복지·대가족 할인은 빼고 계산해요.</li>
+</ul>
+<p class="small">요금 단가는 바뀔 수 있어요. 정확한 청구액은 한전 사이버지점에서 확인하세요.</p>
+{% if heat %}<h2>난방 제품 비교도 보세요</h2>
+<ul>{% for p in heat %}<li><a href="{{ root }}{{ p.slug }}/">{{ p.keyword }}</a> <span class="small">{{ p.sample_size }}개 중 {{ p.survivors|length }}개 남음</span></li>{% endfor %}</ul>{% endif %}
+</article>
+<script>
+(function(){
+function bill(k,winter){var t=[[200,120.0],[400,214.6],[winter?1000:Infinity,307.3],[Infinity,736.2]],e=0,prev=0;
+ for(var i=0;i<t.length;i++){var c=Math.min(k,t[i][0])-prev;if(c>0)e+=c*t[i][1];prev=t[i][0];if(k<=t[i][0])break;}
+ var basic=k<=200?910:(k<=400?1600:7300);
+ var sum=Math.floor(basic+e+k*9.0+k*5.0);
+ var vat=Math.round(sum*0.1), fund=Math.floor(sum*0.037/10)*10;
+ return Math.floor((sum+vat+fund)/10)*10;}
+function f(n){return n.toLocaleString('ko-KR')}
+function run(){var b=+base.value||0,w=+document.getElementById('w').value||0,h=+document.getElementById('h').value||0,d=+document.getElementById('d').value||0;
+ var add=w*h*d/1000, before=bill(b,true), after=bill(b+add,true);
+ document.getElementById('out').innerHTML='난방기구 사용량 <b>'+f(Math.round(add))+'kWh</b><br>원래 요금 약 '+f(before)+'원 → 켠 뒤 약 <b>'+f(after)+'원</b><br><span class="big">한 달 <b>'+f(after-before)+'원</b> 더 나와요</span>';}
+var base=document.getElementById('base');[].forEach.call(document.querySelectorAll('.calc input'),function(i){i.addEventListener('input',run)});run();})();
+</script>
+{% endblock %}

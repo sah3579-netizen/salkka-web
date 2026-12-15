@@ -112,3 +112,11 @@ b.good{color:#0b6e4f}
 .staybanner span{display:block;font-size:15px;color:#335}
 .alllist{columns:2;column-gap:24px;padding-left:1em}.alllist li{break-inside:avoid;margin-bottom:6px}
 @media (max-width:520px){.hgrid{grid-template-columns:repeat(2,1fr)}.alllist{columns:1}.hero h1{font-size:23px}}
+
+.calc{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;display:grid;gap:12px}
+.calc label{display:flex;flex-direction:column;font-size:15px;gap:4px}
+.calc input{font-size:18px;padding:10px 12px;border:1px solid #cfd8d3;border-radius:8px}
+.calcout{background:#eef7f2;border-radius:10px;padding:14px 16px;line-height:1.9}
+.calcout .big{font-size:20px}
+.staybanner.tool{background:#fff6e5}
+.steps{padding-left:1.3em}.steps li{margin-bottom:10px}.steps b{display:block}
