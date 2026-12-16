@@ -54,6 +54,14 @@
 - 줄 모양: {"slug":"vs-<영어-하이픈>","page":"<slug>","a":<남은 제품 번호>,"b":<번호>,"q":"<A> vs <B>, 뭐가 나아요?","keyword":"<A B 차이> 형태"}. 숫자·결론은 빌드가 그 페이지 데이터에서 가져와요(새로 쓰지 않음).
 - 한 페이지에서 vs는 1개까지. 후보가 없으면 건너뛰어요. 결정 기록에 'vs N개(slug…)'.
 
+## 2-3. 대형가전 L편 (12/17부터 매일 1편, 우편함 257행·소통 12/16 15:10)
+- `projects/L0NN_품목/리뷰거름.md` → `data/pages/<slug>.json`을 `"kind":"tiers"`로 만들어요(탈락/통과 없음, 가격대별 '이런 집엔 이것').
+- 모양: `{"slug","keyword","title","h1","summary","as_of","category":"대형가전","criteria":[…],"faq":[…3개+],"kind":"tiers","review_n":<실사용 후기 수>,"tiers":[{"label":"가격대","for_whom":"이런 집","pick":<추천 모델 번호>,"models":[{"name","model","price","specs","good","bad","long_n","fail_m","as_note","link_code"?,"naver_link"?,"image"?}]}],"sources":[{"title","month","url"}],"check_before":[…]}`.
+- 맨 위 '협찬·체험단 글은 빼고 실제 사용 후기 N건만 모아 비교했어요' 줄은 템플릿이 review_n으로 자동으로 넣어요(사용자 요청, 빼지 않기).
+- 남의 글은 요약만, 원문 문장 옮기지 않기. sources에 제목·작성 월·링크.
+- 링크: naver_link(쇼핑 커넥트) 우선, 쿠팡은 site-images 링크가 생기면 link_code. 통계(/stats/)·A vs B에는 자동으로 빠져요.
+- 대형가전 모음(/c/big-appliance/)은 첫 L편이 들어오면 자동으로 생겨요.
+
 ## 3. 빌드·배포
 - `python3 build.py`가 에러 없이 끝나야 해요(금지 표현·이미지 주소·JSON-LD 구조화 데이터 검사 포함 — 'JSON-LD 깨짐'이 나오면 템플릿이나 데이터의 따옴표를 고쳐요). 실패하면 고치고 다시.
 - 커밋 메시지 끝에 아래 두 줄:

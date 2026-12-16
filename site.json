@@ -1,10 +1,11 @@
 {
-  "name": "살까말까",
-  "tagline": "많이 팔린 제품을 낮은 별점 리뷰로 거른 비교",
-  "base_url": "https://salkkamalkka.kr",
-  "lang": "ko",
-  "disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-  "partners_registered": true,
-  "ai_check_form": "https://docs.google.com/forms/d/e/1FAIpQLSfJu7fDtd2MhkXGXtbokPe_NArcAi_LueNeTvUeI3qRGMseJg/viewform",
-  "naver_disclosure": "'네이버에서 보기' 링크로 구매하면 네이버 쇼핑 커넥트를 통해 일정액의 수수료를 받습니다."
+ "name": "살까말까",
+ "tagline": "많이 팔린 제품을 낮은 별점 리뷰로 거른 비교",
+ "base_url": "https://salkkamalkka.kr",
+ "lang": "ko",
+ "disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+ "partners_registered": true,
+ "ai_check_form": "https://docs.google.com/forms/d/e/1FAIpQLSfJu7fDtd2MhkXGXtbokPe_NArcAi_LueNeTvUeI3qRGMseJg/viewform",
+ "naver_disclosure": "'네이버에서 보기' 링크로 구매하면 네이버 쇼핑 커넥트를 통해 일정액의 수수료를 받습니다.",
+ "kakao_room": "https://open.kakao.com/o/pgJIIjXi"
 }

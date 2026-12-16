@@ -113,6 +113,19 @@ def main():
     pages, errs = [], []
     for path in sorted((ROOT / "data" / "pages").glob("*.json")):
         p = json.loads(path.read_text(encoding="utf-8"))
+        if p.get("kind") == "tiers":  # 대형가전 L편: 가격대별 '이런 집엔 이것' (탈락/통과 없음)
+            flat = []
+            for t in p.get("tiers", []):
+                for m in t.get("models", []):
+                    m.setdefault("type", t["label"])
+                    m.setdefault("bad_ratio", f"장기 후기 {m.get('long_n', 0)}건 중 고장 {m.get('fail_m', 0)}건")
+                    m.setdefault("note", m.get("bad", ""))
+                    flat.append(m)
+            p["survivors"] = flat
+            p.setdefault("excluded", [])
+            p.setdefault("sample_size", len(flat))
+            p.setdefault("picking_tip", "")
+            p.setdefault("excluded_summary", "")
         errs += check(p, path)
         p.setdefault("updated", p["as_of"])
         for sv in p["survivors"]:  # 파트너스 사이트 등록 전에는 링크를 걸지 않음
@@ -197,6 +210,7 @@ def main():
         url = f"{base}{p['slug']}/"
         render("page.html", OUT / p["slug"] / "index.html", p=p, root="../", title=p["title"],
                description=p["summary"][:150], canonical=url, jsonld=jsonld_page(site, p, url))
+    hubs = [h for h in hubs if h["pages"]]  # 페이지 없는 모음(예: 대형가전 첫 편 전)은 숨김
     for h in hubs:
         url = f"{base}c/{h['slug']}/"
         il = json.dumps({"@context": "https://schema.org", "@type": "ItemList", "name": h["h1"],
@@ -209,7 +223,7 @@ def main():
     vp = ROOT / "data" / "vs.json"
     for v in (json.loads(vp.read_text(encoding="utf-8")) if vp.exists() else []):
         pg = by_slug.get(v["page"])
-        if not pg or len(pg["survivors"]) <= max(v["a"], v["b"]):
+        if not pg or pg.get("kind") == "tiers" or len(pg["survivors"]) <= max(v["a"], v["b"]):
             continue
         v["p"], v["A"], v["B"] = pg, pg["survivors"][v["a"]], pg["survivors"][v["b"]]
         v["shops"] = [x for x in (v["A"].get("shop"), v["B"].get("shop"), v["A"].get("shop2"), v["B"].get("shop2")) if x]
@@ -232,6 +246,9 @@ def main():
         return bool(SAFE.search(r)) and not NOT_SAFE.search(r)
     cats = {}
     for pg in pages:
+        if pg.get("kind") == "tiers":
+            pg["_safety"] = 0
+            continue
         n = pg.get("sample_size") or 0
         sf = sum(1 for e in pg["excluded"] if _is_safe(e["reason"]))
         pg["_safety"] = sf
