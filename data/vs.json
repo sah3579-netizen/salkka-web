@@ -54,5 +54,21 @@
   "b": 1,
   "q": "붙이는 문풍지 vs 끼우는 문풍지, 뭐가 나아요?",
   "keyword": "문풍지 종류 차이"
+ },
+ {
+  "slug": "vs-basket-vs-oven-air-fryer",
+  "page": "air-fryer",
+  "a": 0,
+  "b": 1,
+  "q": "바스켓형 vs 오븐형 에어프라이어, 뭐가 나아요?",
+  "keyword": "바스켓형 오븐형 에어프라이어 차이"
+ },
+ {
+  "slug": "vs-pressure-vs-regular-rice-cooker",
+  "page": "rice-cooker-6",
+  "a": 1,
+  "b": 0,
+  "q": "압력밥솥 vs 일반 밥솥, 뭐가 나아요?",
+  "keyword": "압력밥솥 일반밥솥 차이"
  }
 ]
