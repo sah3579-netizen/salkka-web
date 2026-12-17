@@ -16,6 +16,12 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "_site"
 BANNED = ["써보니", "써봤다", "써 봤", "써본", "내 기준", "우리 집 기준"]
+
+
+def banned_in(text):
+    # '안내 기준'처럼 앞에 한글이 붙은 '내 기준'은 금지 표현이 아님
+    import re as _re
+    return [w for w in BANNED if (_re.search(r"(?<![가-힣])" + _re.escape(w), text) if w == "내 기준" else w in text)]
 REQUIRED = ["slug", "keyword", "title", "h1", "summary", "as_of", "sample_size", "criteria", "survivors", "faq"]
 
 
@@ -27,7 +33,7 @@ def ko_date(s):
 def check(page, path):
     errs = [f"{path.name}: '{k}' 없음" for k in REQUIRED if k not in page]
     text = json.dumps(page, ensure_ascii=False)
-    errs += [f"{path.name}: 금지 표현 '{w}'" for w in BANNED if w in text]
+    errs += [f"{path.name}: 금지 표현 '{w}'" for w in banned_in(text)]
     for s in page.get("survivors", []):
         if s.get("image") and not s["image"].startswith("https://"):
             errs.append(f"{path.name}: 사진은 https 주소만 (쿠팡 파트너스 API productImage)")
@@ -295,7 +301,7 @@ def main():
         ld = json.dumps({"@context": "https://schema.org", "@type": "ItemList", "name": "겨울 노천탕·스파 숙소 비교",
                          "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": st["이름"]} for i, st in enumerate(stays)]},
                         ensure_ascii=False)
-        bad = [w for w in BANNED if w in json.dumps(stays, ensure_ascii=False)]
+        bad = banned_in(json.dumps(stays, ensure_ascii=False))
         if bad:
             sys.exit(f"stays.csv: 금지 표현 {bad}")
         render("stays.html", OUT / "stays" / "index.html", stays=stays, cheapest=cheapest, rotenburo=roten,
@@ -315,7 +321,7 @@ def main():
             k, v = line.split(":", 1)
             meta[k.strip()] = v.strip().strip('"')
         text = json.dumps(meta, ensure_ascii=False) + body
-        bad = [w for w in BANNED if w in text]
+        bad = banned_in(text)
         if bad:
             sys.exit(f"{path.name}: 금지 표현 {bad}")
         meta["html"] = markdown.markdown(body, extensions=["tables"])

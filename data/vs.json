@@ -70,5 +70,21 @@
   "b": 0,
   "q": "압력밥솥 vs 일반 밥솥, 뭐가 나아요?",
   "keyword": "압력밥솥 일반밥솥 차이"
+ },
+ {
+  "slug": "vs-fabric-vs-one-touch-heating-tent",
+  "page": "heating-tent",
+  "a": 0,
+  "b": 1,
+  "q": "패브릭 난방텐트 vs 원터치 난방텐트, 뭐가 나아요?",
+  "keyword": "패브릭 원터치 난방텐트 차이"
+ },
+ {
+  "slug": "vs-cold-hot-vs-washable-water-mat",
+  "page": "water-heating-mat-compare",
+  "a": 0,
+  "b": 1,
+  "q": "냉온수매트 vs 워셔블 온수매트, 뭐가 나아요?",
+  "keyword": "냉온수매트 온수매트 차이"
  }
 ]
