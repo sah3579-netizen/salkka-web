@@ -27,7 +27,7 @@
         {% if s.specs %}<p><span class="small">핵심 스펙</span> {{ s.specs }}</p>{% endif %}
         {% if s.good %}<p>👍 <b>좋다는 말</b> — {{ s.good }}</p>{% endif %}
         {% if s.bad %}<p class="pnote">👀 <b>아쉽다는 말</b> — {{ s.bad }}</p>{% endif %}
-        <p><span class="chip2 {% if s.fail_m and s.long_n and (s.fail_m / s.long_n) > 0.1 %}bad{% else %}good{% endif %}">3개월~1년 쓴 후기 {{ s.long_n }}건 중 고장 {{ s.fail_m }}건</span></p>
+        <p><span class="chip2 {% if s.fail_m and s.long_n and (s.fail_m / s.long_n) > 0.1 %}bad{% else %}good{% endif %}">{{ p.long_label or '3개월~1년 쓴 후기' }} {{ s.long_n }}건 중 고장 {{ s.fail_m }}건</span></p>
         {% if s.as_note %}<p><span class="small">AS 이야기</span> {{ s.as_note }}</p>{% endif %}
         <p class="buyrow">{% if s.link %}<a class="buy" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">{{ s.link_label or '쿠팡에서 가격 보기' }}</a>{% if s.link2 %}<a class="buy alt" href="{{ s.link2 }}" rel="sponsored nofollow noopener" target="_blank">네이버에서 보기</a>{% endif %}{% else %}<span class="small">구매 링크 준비 중</span>{% endif %}</p>
       </div>

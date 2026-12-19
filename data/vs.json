@@ -86,5 +86,21 @@
   "b": 1,
   "q": "냉온수매트 vs 워셔블 온수매트, 뭐가 나아요?",
   "keyword": "냉온수매트 온수매트 차이"
+ },
+ {
+  "slug": "vs-3l-vs-1-5l-mini-air-fryer",
+  "page": "air-fryer-1",
+  "a": 0,
+  "b": 1,
+  "q": "3L vs 1.5L 1인용 에어프라이어, 뭐가 나아요?",
+  "keyword": "1인용 에어프라이어 3L 1.5L 차이"
+ },
+ {
+  "slug": "vs-kerif-pro-vs-air",
+  "page": "kerif-humidifier",
+  "a": 0,
+  "b": 1,
+  "q": "케리프 PRO vs AIR, 뭐가 나아요?",
+  "keyword": "케리프 이지핸들 PRO AIR 차이"
  }
 ]
