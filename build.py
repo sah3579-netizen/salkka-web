@@ -101,7 +101,7 @@ def seo_title_desc(p):
     p["name"] = name
     if p.get("kind") == "tiers":
         t = f"{name} 추천·실사용 후기 — 협찬 빼고 {p.get('review_n', '')}건 모아 비교 | 살까말까"
-        d = f"{name} 실제로 3개월~1년 쓴 후기만 모아 가격대별로 비교했어요. 고장 후기 수·AS·이런 집엔 이것까지."
+        d = f"{name} 실제로 {p.get('long_label') or '3개월~1년 쓴 후기'}만 모아 가격대별로 비교했어요. 고장 후기 수·AS·이런 집엔 이것까지."
         return t, d[:155]
     n, m = p.get("sample_size") or 0, len(p["survivors"])
     tail = f"{n}개 중 {m}개만 남은 이유" if m else f"{n}개 모두 뺀 이유"
