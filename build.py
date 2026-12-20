@@ -64,17 +64,19 @@ def jsonld_page(site, p, url):
         "mainEntityOfPage": url,
         "author": {"@type": "Organization", "name": site["name"]},
         "publisher": {"@type": "Organization", "name": site["name"]},
+        "temporalCoverage": p["as_of"],  # 12/20 우편함 348행: 후기를 확인한 날
+        **({"citation": [{"@type": "CreativeWork", "name": r["title"], "url": r["url"]} for r in p["sources"]]} if p.get("sources") else {}),
     }
     items = {
         "@context": "https://schema.org",
         "@type": "ItemList",  # 12/16: Product·Offer는 빼요 — 우리는 파는 곳이 아니라서 구글이 '판매자 목록'(배송·반품 정책)으로 봄, 비교 페이지는 제품 리치 결과 대상도 아님
-        "name": f"{p['keyword']} — 낮은 별점으로 거르고 남은 제품",
+        "name": f"{p['keyword']} — " + ("가격대별 실사용 후기 비교" if p.get("kind") == "tiers" else "낮은 별점으로 거르고 남은 제품"),
         "itemListElement": [
             {"@type": "ListItem", "position": i + 1,
              "name": f"{s['name']} {s.get('model', '')}".strip(),
              **({"image": s["image"]} if s.get("image") else {}),
              "url": f"{url}#p{i + 1}",
-             "description": f"{s['type']} · {s['price']} · 나쁜 리뷰 {s['bad_ratio']} · {s['note']}"}
+             "description": f"{s['type']} · {s['price']} · {'' if p.get('kind') == 'tiers' else '나쁜 리뷰 '}{s['bad_ratio']} · {s['note']}"}
             for i, s in enumerate(p["survivors"])
         ],
     }
