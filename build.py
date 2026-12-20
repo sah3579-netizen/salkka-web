@@ -90,6 +90,33 @@ def jsonld_page(site, p, url):
     return [json.dumps(x, ensure_ascii=False) for x in ((article, items, faq) if p["survivors"] else (article, faq))]
 
 
+import re as _re_seo
+_SAFE_SEO = _re_seo.compile("불꽃|스파크|감전|화재|불이 났|불탔|불붙|불 붙|그을림|타버림|탔다|타 있|녹음|녹아|녹았|누전|차단기|연기|터짐|전기가 (통|흐)|찌릿|따끔")
+
+
+def seo_title_desc(p):
+    """12/20 사용자 'ㄱㄱ': 사람들이 실제로 치는 말(추천·후기·단점)을 제목 앞에, 뒤엔 숫자.
+    실제 검색어 첫 확인이 '난방텐트 후기'였음. 내용은 그대로라 키워드 끼워넣기 아님."""
+    name = _re_seo.sub(r"\s*(추천|비교)$", "", p["keyword"]).strip()
+    p["name"] = name
+    if p.get("kind") == "tiers":
+        t = f"{name} 추천·실사용 후기 — 협찬 빼고 {p.get('review_n', '')}건 모아 비교 | 살까말까"
+        d = f"{name} 실제로 3개월~1년 쓴 후기만 모아 가격대별로 비교했어요. 고장 후기 수·AS·이런 집엔 이것까지."
+        return t, d[:155]
+    n, m = p.get("sample_size") or 0, len(p["survivors"])
+    tail = f"{n}개 중 {m}개만 남은 이유" if m else f"{n}개 모두 뺀 이유"
+    t = f"{name} 추천·후기 단점 — {tail} | 살까말까"
+    safe = sum(1 for e in p.get("excluded", []) if _SAFE_SEO.search(e.get("reason", "")))
+    parts = [f"{name} 많이 팔린 {n}개의 낮은 별점 후기를 세어 봤어요."]
+    if m:
+        best = p["survivors"][0]
+        parts.append(f"남은 {m}개 중 추천은 {best['name']}(나쁜 리뷰 {str(best['bad_ratio']).split(' ')[0]}).")
+    if safe:
+        parts.append(f"불꽃·감전 같은 안전 후기가 나온 제품 {safe}개는 뺐어요.")
+    parts.append("단점·고장 후기와 사기 전에 확인할 것까지.")
+    return t, " ".join(parts)[:155]
+
+
 def main():
     site = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
     base = site["base_url"].rstrip("/") + "/"
@@ -214,8 +241,9 @@ def main():
         p["related"] = rel[:6]
     for p in pages:
         url = f"{base}{p['slug']}/"
-        render("page.html", OUT / p["slug"] / "index.html", p=p, root="../", title=p["title"],
-               description=p["summary"][:150], canonical=url, jsonld=jsonld_page(site, p, url))
+        t, d = seo_title_desc(p)
+        render("page.html", OUT / p["slug"] / "index.html", p=p, root="../", title=t,
+               description=d, canonical=url, jsonld=jsonld_page(site, p, url))
     hubs = [h for h in hubs if h["pages"]]  # 페이지 없는 모음(예: 대형가전 첫 편 전)은 숨김
     for h in hubs:
         url = f"{base}c/{h['slug']}/"

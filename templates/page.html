@@ -15,7 +15,7 @@
   {% if p.kind == 'tiers' %}
   <p class="tip"><strong>{{ p.review_note or ('협찬·체험단 글은 빼고 실제 사용 후기 ' ~ p.review_n ~ '건만 모아 비교했어요') }}</strong></p>
   <section id="compare">
-    <h2>가격대별로 볼게요</h2>
+    <h2>{{ p.name }} 가격대별로 볼게요</h2>
     {% for t in p.tiers %}
     <div class="tier">
       <h3 class="tierh">{{ t.label }}{% if t.for_whom %} <span class="small">— {{ t.for_whom }}</span>{% endif %}</h3>
@@ -46,7 +46,7 @@
   </section>{% endif %}
   {% else %}
   <section id="compare">
-    <h2>남은 제품 {{ p.survivors|length }}개, 하나씩 볼게요</h2>
+    <h2>{{ p.name }} 남은 제품 {{ p.survivors|length }}개, 하나씩 볼게요</h2>
     {% if not p.survivors %}
     <p class="tip"><strong>이번에는 남은 제품이 없어요.</strong> {{ p.no_survivor_note }}</p>
     {% else %}
@@ -72,7 +72,7 @@
   </section>
 
   <section id="excluded">
-    <h2>많이 팔렸는데 뺀 제품</h2>
+    <h2>{{ p.name }} 단점·고장 후기로 뺀 제품</h2>
     <p>{{ p.excluded_summary }}</p>
     {% if p.excluded %}
     <ul class="exlist">{% for e in p.excluded %}<li><strong>{{ e.name }}</strong>{% if e.bad_ratio and e.bad_ratio != '-' %} <span class="chip2 bad">나쁜 리뷰 {{ e.bad_ratio }}</span>{% endif %}<br><span class="exr">{{ e.reason }}</span></li>{% endfor %}</ul>
@@ -83,7 +83,7 @@
 
   {% if p.quotes %}
   <section id="quotes">
-    <h2>실제 나쁜 후기, 이런 말이 많았어요</h2>
+    <h2>{{ p.name }} 실제 나쁜 후기, 이런 말이 많았어요</h2>
     <p class="small">구매자가 남긴 낮은 별점 후기 중 거르는 데 영향을 준 것을 짧게 옮겼어요.</p>
     <ul>{% for q in p.quotes %}<li><strong>{{ q.product }}</strong>: “{{ q.text }}” — {{ q.why }}</li>{% endfor %}</ul>
   </section>
