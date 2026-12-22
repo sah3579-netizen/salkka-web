@@ -4,6 +4,7 @@ data/pages/*.json → _site/<slug>/index.html, 홈, 방법 페이지, sitemap.xm
 실행: python build.py  (필요: jinja2)
 """
 import datetime as dt
+import re
 import json
 import pathlib
 import shutil
@@ -17,6 +18,37 @@ ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "_site"
 BANNED = ["써보니", "써봤다", "써 봤", "써본", "내 기준", "우리 집 기준"]
 
+
+
+# 12/22 우편함 383행(AI 인용 1차 데이터): 리뷰거름에서 옮겨 적은 note·reason 문장 중
+# '나쁜 리뷰 N개 중 고장 M개'가 분명히 적힌 것만 뽑아 맨 위 한 줄로 보여 줘요(새 숫자 만들지 않음, 못 뽑으면 비움).
+_FC_P = re.compile(r'(\d+)개 중 ([^()]{0,45}?)(약 )?(\d+)개\((\d+(?:\.\d+)?)%')
+_FC_D = re.compile(r'(\d+)개 중 (약 )?(\d+)개(?![월일])')
+def fail_count(text):
+    for sent in re.split(r'(?<=[.!])\s', text or ""):
+        if not re.search(r'고장|누수|불량|물 샘|작동 안|먹통', sent):
+            continue
+        m = _FC_P.search(sent)
+        if m:
+            n, k, pct = int(m.group(1)), int(m.group(4)), float(m.group(5))
+            if 0 < n and k <= n and abs(k / n * 100 - pct) < 1.5:
+                return {"n": n, "m": k, "approx": bool(m.group(3))}
+        m = _FC_D.search(sent)
+        if m:
+            n, k = int(m.group(1)), int(m.group(3))
+            if 0 < n and k <= n:
+                return {"n": n, "m": k, "approx": bool(m.group(2))}
+    return None
+
+def fail_counts(p):
+    out = []
+    for s in p.get("survivors", []):
+        c = fail_count(s.get("note"))
+        if c: out.append(dict(c, name=s["name"], kept=True))
+    for s in p.get("excluded", []):
+        c = fail_count(s.get("reason"))
+        if c: out.append(dict(c, name=s["name"], kept=False))
+    return out
 
 def banned_in(text):
     # '안내 기준'처럼 앞에 한글이 붙은 '내 기준'은 금지 표현이 아님
@@ -244,6 +276,8 @@ def main():
     for p in pages:
         url = f"{base}{p['slug']}/"
         t, d = seo_title_desc(p)
+        if p.get("kind") != "tiers":
+            p["fail_counts"] = fail_counts(p)
         render("page.html", OUT / p["slug"] / "index.html", p=p, root="../", title=t,
                description=d, canonical=url, jsonld=jsonld_page(site, p, url))
     hubs = [h for h in hubs if h["pages"]]  # 페이지 없는 모음(예: 대형가전 첫 편 전)은 숨김
