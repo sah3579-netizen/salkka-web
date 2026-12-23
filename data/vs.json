@@ -166,5 +166,21 @@
   "b": 1,
   "q": "크로바 자동 실끼우개 vs 천가게 손 실끼우개, 뭐가 나아요?",
   "keyword": "자동 실끼우개 손 실끼우개 차이"
+ },
+ {
+  "slug": "vs-shinil-vs-homeplanet-bathroom-heater",
+  "page": "bathroom-heater",
+  "a": 0,
+  "b": 1,
+  "q": "신일 욕실 온풍기 vs 홈플래닛 걸이식, 뭐가 나아요?",
+  "keyword": "신일 홈플래닛 욕실온풍기 차이"
+ },
+ {
+  "slug": "vs-heated-vs-hybrid-humidifier",
+  "page": "humidifier",
+  "a": 0,
+  "b": 1,
+  "q": "케어미스트 저온 가열식 vs 케리프 가열복합식 가습기, 뭐가 나아요?",
+  "keyword": "가열식 복합식 가습기 차이"
  }
 ]

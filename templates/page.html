@@ -14,7 +14,7 @@
 
   {% if p.fail_counts %}<section class="facts" id="fail-counts">
     <h2>나쁜 리뷰 중 고장·불량 언급, 직접 센 숫자</h2>
-    <ul>{% for c in p.fail_counts %}<li><b>{{ c.name }}</b>{% if not c.kept %} <span class="small">(탈락)</span>{% endif %} — 읽은 나쁜 리뷰 {{ c.n }}개 중 {% if c.approx %}약 {% endif %}{{ c.m }}개 ({{ (c.m * 100 / c.n)|round(1) }}%)</li>{% endfor %}</ul>
+    <ul>{% for c in p.fail_counts %}<li><b>{{ c.name }}</b>{% if not c.kept %} <span class="small">({{ "보류" if c.hold else "탈락" }})</span>{% endif %} — 읽은 나쁜 리뷰 {{ c.n }}개 중 {% if c.approx %}약 {% endif %}{{ c.m }}개 ({{ (c.m * 100 / c.n)|round(1) }}%)</li>{% endfor %}</ul>
     <p class="small">{{ p.as_of_ko }} 확인 · 세지 않은 제품은 적지 않았어요 · <a href="{{ root }}method/#count">어떻게 셌나요</a></p>
   </section>{% endif %}
 
@@ -52,7 +52,7 @@
   </section>{% endif %}
   {% else %}
   <section id="compare">
-    <h2>{{ p.name }} 남은 제품 {{ p.survivors|length }}개, 하나씩 볼게요</h2>
+    <h2>{{ p.name }} 남은 제품 {{ p.survivors|length }}개{% if p.survivors %}, 하나씩 볼게요{% endif %}</h2>
     {% if not p.survivors %}
     <p class="tip"><strong>이번에는 남은 제품이 없어요.</strong> {{ p.no_survivor_note }}</p>
     {% else %}

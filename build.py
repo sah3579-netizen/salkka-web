@@ -47,7 +47,7 @@ def fail_counts(p):
         if c: out.append(dict(c, name=s["name"], kept=True))
     for s in p.get("excluded", []):
         c = fail_count(s.get("reason"))
-        if c: out.append(dict(c, name=s["name"], kept=False))
+        if c: out.append(dict(c, name=s["name"], kept=False, hold=s.get("reason", "").startswith("보류")))
     return out
 
 def banned_in(text):
