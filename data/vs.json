@@ -150,5 +150,21 @@
   "b": 1,
   "q": "캐치웰 CX PRO vs LG 코드제로 A5, 뭐가 나아요?",
   "keyword": "캐치웰 코드제로 A5 차이"
+ },
+ {
+  "slug": "vs-electric-heater-vs-fan-heater",
+  "page": "heater-vs-fan-heater",
+  "a": 0,
+  "b": 1,
+  "q": "신일 에코 히터 vs 루메나 온풍기, 뭐가 나아요?",
+  "keyword": "전기히터 온풍기 차이"
+ },
+ {
+  "slug": "vs-auto-vs-hand-needle-threader",
+  "page": "needle-threader",
+  "a": 0,
+  "b": 1,
+  "q": "크로바 자동 실끼우개 vs 천가게 손 실끼우개, 뭐가 나아요?",
+  "keyword": "자동 실끼우개 손 실끼우개 차이"
  }
 ]
