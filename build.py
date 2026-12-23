@@ -212,6 +212,8 @@ def main():
                 sv["link"] = nl if nl.startswith("https://") else "https://" + nl.removeprefix("http://")
                 sv["link_label"] = sv.get("link_label") or "네이버에서 보기"
                 sv["shop"] = "naver"
+        shops = {x for s in p["survivors"] for x in (s.get("shop"), s.get("shop2")) if x}
+        p["naver_only"] = shops == {"naver"}  # 12/24 허브 검수: 쿠팡 링크가 없는 페이지엔 맨 아래 쿠팡 문구를 뺌
         p["as_of_ko"], p["updated_ko"] = ko_date(p["as_of"]), ko_date(p["updated"])
         pages.append(p)
     if errs:
@@ -276,6 +278,7 @@ def main():
     for p in pages:
         url = f"{base}{p['slug']}/"
         t, d = seo_title_desc(p)
+        d = p.get("seo_desc") or d
         if p.get("kind") != "tiers":
             p["fail_counts"] = fail_counts(p)
         render("page.html", OUT / p["slug"] / "index.html", p=p, root="../", title=t,

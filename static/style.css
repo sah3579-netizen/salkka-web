@@ -122,3 +122,5 @@ b.good{color:#0b6e4f}
 .steps{padding-left:1.3em}.steps li{margin-bottom:10px}.steps b{display:block}
 .tier{margin-bottom:10px}.tierh{font-size:19px;background:var(--soft);padding:8px 12px;border-radius:8px;margin-top:1.6em}
 .facts{border:1px solid var(--line);border-radius:10px;padding:2px 16px 8px;margin:14px 0}.facts h2{border:0;padding:0;font-size:1.05em;margin-top:.7em}.facts ul{margin:.4em 0;padding-left:1.2em}
+.picks{list-style:none;padding:0;margin:.6em 0}.picks li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);line-height:1.5}.picks li span{min-width:0}.picks .buy{flex:none;font-size:14px;padding:8px 10px}
+details summary{cursor:pointer;padding:10px 14px;background:var(--soft);border-radius:8px;font-weight:600}
