@@ -77,6 +77,19 @@
     <ul>{% for c in p.check_before %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}
   </section>
 
+  {% if p.types %}<section id="types">
+    <h2>{{ p.name }} 방식별로 뭐가 다를까요</h2>
+    <ul>{% for r in p.types['items'] %}<li><b>{{ r.name }}</b> — {{ r.good }}. 후기에서 나온 불만은 {{ r.bad }}. <b>{{ r.fit }}</b>에 맞아요.</li>{% endfor %}</ul>
+    {% if p.types.note %}<p class="small">{{ p.types.note }}</p>{% endif %}
+  </section>{% endif %}
+  {% if p.official_test %}{% set o = p.official_test %}<section id="official-test">
+    <h2>{{ o.title }}</h2>
+    <p>{{ o.intro }}</p>
+    <div class="tablewrap"><table><thead><tr>{% for h in o.head %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>{% for r in o.rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+    <p class="small">{{ o.note }}</p>
+    <p class="small">출처: <a href="{{ o.source.url }}" rel="nofollow noopener" target="_blank">{{ o.source.title }}</a></p>
+  </section>{% endif %}
+
   <section id="excluded">
     <h2>{{ p.name }} 단점·고장 후기로 뺀 제품</h2>
     <p>{{ p.excluded_summary }}</p>

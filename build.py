@@ -131,7 +131,7 @@ _SAFE_SEO = _re_seo.compile("불꽃|스파크|감전|화재|불이 났|불탔|�
 def seo_title_desc(p):
     """12/20 사용자 'ㄱㄱ': 사람들이 실제로 치는 말(추천·후기·단점)을 제목 앞에, 뒤엔 숫자.
     실제 검색어 첫 확인이 '난방텐트 후기'였음. 내용은 그대로라 키워드 끼워넣기 아님."""
-    name = _re_seo.sub(r"\s*(추천|비교)$", "", p["keyword"]).strip()
+    name = p.get("display_name") or _re_seo.sub(r"\s*(추천|비교)$", "", p["keyword"]).strip()
     p["name"] = name
     if p.get("kind") == "tiers":
         t = f"{name} 추천·실사용 후기 — 협찬 빼고 {p.get('review_n', '')}건 모아 비교 | 살까말까"
