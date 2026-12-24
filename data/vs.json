@@ -214,5 +214,21 @@
   "b": 1,
   "q": "네스프레소 에센자 미니 vs 카누 바리스타 페블, 뭐가 나아요?",
   "keyword": "네스프레소 카누 바리스타 차이"
+ },
+ {
+  "slug": "vs-tub-vs-dryer-combo-underwear-washer",
+  "page": "underwear-washer",
+  "a": 0,
+  "b": 1,
+  "q": "미니통돌이 vs 세탁건조 일체형 속옷세탁기, 뭐가 나아요?",
+  "keyword": "속옷세탁기 미니통돌이 세탁건조 일체형 차이"
+ },
+ {
+  "slug": "vs-felt-cube-vs-basket-cat-house",
+  "page": "cat-house",
+  "a": 0,
+  "b": 1,
+  "q": "펠트 큐브 vs 바구니형 고양이 숨숨집, 뭐가 나아요?",
+  "keyword": "고양이 숨숨집 펠트 바구니 차이"
  }
 ]
