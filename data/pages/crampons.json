@@ -19,11 +19,17 @@
       "model": "",
       "price": "2만 원대",
       "bad_ratio": "0.7% (603개 중 4개)",
-      "note": "큰 신발에서 헛돈다는 후기('실사이즈 295인데 헛 도네요'), 끈 없으면 헐거움, 파우치 끈 불만. 고장·안전 후기 0건",
+      "note": "큰 신발에서 헛돈다는 후기('실사이즈 295인데 헛 도네요'), 끈 없으면 헐거움, 파우치 끈 불만. 나쁜 후기가 4개뿐이라 표본이 적어요. 고장·안전 후기 0건",
       "link": "",
       "link_code": "",
       "image": "",
-      "naver_link": "naver.me/xVRNKq85"
+      "naver_link": "naver.me/xVRNKq85",
+      "photo": "crampons-1.jpg",
+      "who": "겨울 산길이나 빙판을 자주 걸으면",
+      "good": [
+        "체인에 스파이크가 달려 있고 보관 파우치가 있어요",
+        "읽은 나쁜 후기 4개에 끊어짐·안전 이야기가 없었어요"
+      ]
     },
     {
       "type": "스파이크형",
@@ -31,10 +37,16 @@
       "model": "",
       "price": "2만 원대",
       "bad_ratio": "0.7% (414개 중 3개)",
-      "note": "눈이 뭉친다는 후기, 포장 불만. 고장·안전 후기 0건",
+      "note": "눈이 뭉친다는 후기, 포장 불만. 나쁜 후기가 3개뿐이라 표본이 적어요. 고장·안전 후기 0건",
       "link": "",
       "link_code": "jty0pkMR0S",
-      "image": "https://ads-partners.coupang.com/image1/c8ztwrKeMVJYI38pc9XZgaR1O5Jd5ZKdZEhZ7ZDJ_7QbBQcQMsJlFp8Dh3o-wdAT0JLeeGLT2nTdjBsArR39vD0IQZTTTNHq61-dH4dmyG66PG5I0XkxrxRSuq8uFWTilTwk4VUcoPj4yjcvOqydY4d7FuoFzQXY5oYwugzTvxtjlY8dtIWOKhrCaOhcJO3jCxSWh-DNZFih9UecuJep8pu5xX6FKe_zXUHV6XY9dRoG7s-5BICgJsg-yIJVm0d9zeklJ_eQMeJHBH_gm8t0kGPo5XiEUPBkBMJ6_53AJIaBW1ndyTB5yV1xvGPm-Z6xS5cG1xgEZ76Cnz7-3knY7E0qp0QYRPCToGl-Q7O3uFhO_naR-jhVDEew-jLjDRAM7Fs6bGW9qVzpah2WcFjvBY-fNu9p1SU83b7QtSWLOqZii0q61lRG1BlUfWx47t113rMaJsxrPzOPuairBjO7YA0gsat25ayrY5I5MbfAlWOimG8O567oKRYn01X446DyA-yRfqu-1743Y9zHMjrdpzH4AuRAbBuB"
+      "image": "https://ads-partners.coupang.com/image1/c8ztwrKeMVJYI38pc9XZgaR1O5Jd5ZKdZEhZ7ZDJ_7QbBQcQMsJlFp8Dh3o-wdAT0JLeeGLT2nTdjBsArR39vD0IQZTTTNHq61-dH4dmyG66PG5I0XkxrxRSuq8uFWTilTwk4VUcoPj4yjcvOqydY4d7FuoFzQXY5oYwugzTvxtjlY8dtIWOKhrCaOhcJO3jCxSWh-DNZFih9UecuJep8pu5xX6FKe_zXUHV6XY9dRoG7s-5BICgJsg-yIJVm0d9zeklJ_eQMeJHBH_gm8t0kGPo5XiEUPBkBMJ6_53AJIaBW1ndyTB5yV1xvGPm-Z6xS5cG1xgEZ76Cnz7-3knY7E0qp0QYRPCToGl-Q7O3uFhO_naR-jhVDEew-jLjDRAM7Fs6bGW9qVzpah2WcFjvBY-fNu9p1SU83b7QtSWLOqZii0q61lRG1BlUfWx47t113rMaJsxrPzOPuairBjO7YA0gsat25ayrY5I5MbfAlWOimG8O567oKRYn01X446DyA-yRfqu-1743Y9zHMjrdpzH4AuRAbBuB",
+      "photo": "crampons-2.jpg",
+      "who": "얼음이 단단한 길을 걸으면",
+      "good": [
+        "나쁜 후기가 414개 중 3개(0.7%)로 적어요",
+        "읽은 나쁜 후기 3개에 끊어짐 이야기가 없었어요"
+      ]
     },
     {
       "type": "도시형 실리콘(가장 쌈)",
@@ -46,7 +58,13 @@
       "link": "",
       "link_code": "",
       "image": "",
-      "naver_link": "naver.me/F4W7i89s"
+      "naver_link": "naver.me/F4W7i89s",
+      "photo": "crampons-3.jpg",
+      "who": "출근길에 가방에 넣고 다니려면",
+      "good": [
+        "운동화에 끼우는 실리콘형이라 가볍게 챙겨요",
+        "7천 원대로 셋 중 가장 싸요"
+      ]
     }
   ],
   "excluded_summary": "7개 중 3개가 남았고 4개는 뺐어요.",
@@ -85,6 +103,10 @@
     {
       "q": "도시형 아이젠과 체인 아이젠은 뭐가 달라요?",
       "a": "도시형(실리콘·핀) 아이젠은 가볍고 싸서 출퇴근길 같은 일상용이고, 산행에는 체인 아이젠을 쓰라는 판매자 답변이 있었어요. 산길·빙판이 잦다면 체인형이나 스파이크형이 맞아요."
+    },
+    {
+      "q": "아이젠 사이즈는 어떻게 골라요?",
+      "a": "평소 신발이 아니라 겨울에 신을 등산화·부츠 크기로 고르세요. 산로는 295mm 신발에서 헛돈다는 후기가 있었어요. 고무가 팽팽하게 당겨질 만큼 딱 맞아야 해요."
     }
   ],
   "criteria": [
@@ -96,14 +118,19 @@
     "냄새·소음·크기 같은 불만은 탈락 계산에 넣지 않고 아쉬운 점으로만 적음",
     "아이젠은 체인·고무·고리 끊어짐, 징·스파이크 빠짐, 늘어남·찢어짐을 고장으로 셈"
   ],
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "source_label": "네이버 후기 많은 순",
   "lead_q": "도시형 아이젠 뭐 사야 해요? 잘 끊어져요?",
   "quotes": [
     {
       "product": "산로 체인 아이젠(남음)",
       "text": "실사이즈 295인데 헛 도네요",
-      "why": "아쉬운 점 — 큰 신발에서 헛돎"
+      "why": "큰 신발에서 헛도는 아쉬움"
+    },
+    {
+      "product": "알페닉 도시형(남음)",
+      "text": "홍보처럼은 아닌 것 같다",
+      "why": "하나뿐인 나쁜 후기"
     }
   ],
   "check_before": [
@@ -111,5 +138,104 @@
     "고리·체인이 빠지거나 끊어진다는 후기",
     "도심용인지 산행용인지 — 도심형은 일상용",
     "끈이 있어야 헐겁지 않은지"
+  ],
+  "types": {
+    "items": [
+      {
+        "name": "체인형",
+        "good": "발바닥 전체에 체인이 있어 산길·빙판에서 덜 미끄러져요",
+        "bad": "고리가 빠지거나 체인이 끊어졌다는 후기가 많아요. 후기 1만 개짜리 카르닉도 이 이유로 뺐어요",
+        "fit": "겨울 산행"
+      },
+      {
+        "name": "스파이크형",
+        "good": "징이 얼음을 찍어요",
+        "bad": "눈이 뭉친다는 후기가 있어요",
+        "fit": "얼음이 단단한 길"
+      },
+      {
+        "name": "도시형 실리콘·밴드형",
+        "good": "가볍고 싸서 가방에 넣고 다녀요",
+        "bad": "첫 사용에 찢어지거나 징이 빠졌다는 후기가 많았어요. 산에는 맞지 않아요",
+        "fit": "빙판 출근길"
+      }
+    ]
+  },
+  "upkeep": [
+    "신발에 딱 맞는 크기로 사세요. 크면 헛돌아요",
+    "집에서 한 번 신어 보고 고리와 고무를 당겨 보세요. 뺀 제품에 첫 사용 때 찢어졌다는 후기가 많아요",
+    "다 쓰면 흙과 물기를 닦고 말려서 보관하세요. 체인과 징에 녹이 덜 생겨요",
+    "실내 매끈한 바닥에서는 벗으세요. 오히려 미끄러워요"
+  ],
+  "table_head": [
+    "제품 · 가격",
+    "나쁜 후기",
+    "그중 끊어짐·빠짐",
+    "결과"
+  ],
+  "table": [
+    {
+      "n": "산로 등산용 체인 아이젠",
+      "p": "23,800원",
+      "b": "0.7%",
+      "bs": "603개 중 4개",
+      "f": "0%",
+      "fs": "4개 중 0개",
+      "i": 0
+    },
+    {
+      "n": "라이프스포츠 스파이크 울트라",
+      "p": "29,800원",
+      "b": "0.7%",
+      "bs": "414개 중 3개",
+      "f": "0%",
+      "fs": "3개 중 0개",
+      "i": 1
+    },
+    {
+      "n": "알페닉 휴대용 도시형 실리콘 아이젠",
+      "p": "7,600원",
+      "b": "2.3%",
+      "bs": "43개 중 1개",
+      "f": "0%",
+      "fs": "1개 중 0개",
+      "i": 2
+    },
+    {
+      "n": "카르닉 체인 아이젠 19P",
+      "p": "25,900원",
+      "b": "0.2%",
+      "bs": "10,183개 중 20개",
+      "f": "60%",
+      "fs": "20개 중 12개",
+      "vs": "고리 빠짐 많음"
+    },
+    {
+      "n": "리베로 루크 체인 아이젠",
+      "p": "16,500원",
+      "b": "0.4%",
+      "bs": "3,871개 중 15개",
+      "f": "27%",
+      "fs": "15개 중 4개",
+      "vs": "끊어짐 많음"
+    },
+    {
+      "n": "리빙지니 도시형 8핀 A7",
+      "p": "3,780원",
+      "b": "1.3%",
+      "bs": "312개 중 4개",
+      "f": "50%",
+      "fs": "4개 중 2개",
+      "vs": "징 빠짐 많음"
+    },
+    {
+      "n": "도매창고 밴드형 아이젠",
+      "p": "가격 못 봄",
+      "b": "20개 넘음",
+      "bs": "후기 1,537개",
+      "f": "많음",
+      "fs": "첫 사용에 찢어짐",
+      "vs": "찢어짐 많음"
+    }
   ]
 }

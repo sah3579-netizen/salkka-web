@@ -9,7 +9,7 @@
   ],
   "title": "난방텐트 추천 — 많이 팔린 6개 중 낮은 별점으로 거르고 남은 제품",
   "h1": "난방텐트 추천: 많이 팔린 6개를 낮은 별점 리뷰로 걸렀어요",
-  "summary": "쿠팡에서 많이 팔린 난방텐트 6개의 낮은 별점 리뷰를 읽고, 폴대가 부러지거나 지퍼·천이 망가졌다는 후기가 많은 제품을 뺐어요. 따수미 패브릭 2인용(6만 원대, 나쁜 리뷰 1.8%)과 몽땅겟 따따한 원터치 사각(3만 원대, 2.8%)이 남았어요. 몽땅겟은 처음 냄새가 난다는 후기가 3건 있어요.",
+  "summary": "쿠팡에서 많이 팔린 난방텐트 6개의 낮은 별점 리뷰를 읽고, 폴대가 부러지거나 지퍼·천이 망가졌다는 후기가 많은 제품을 뺐어요. 따수미 패브릭 2인용(6만 원대, 나쁜 리뷰 1.8%)과 몽땅겟 따따한 원터치 사각(3만 원대, 2.8%)이 남았어요. 몽땅겟은 글이 있는 나쁜 후기 12개로만 세면 고장이 17%로 기준을 넘고, 처음 냄새 후기도 3건 있어요.",
   "as_of": "2026-12-01",
   "sample_size": 6,
   "survivors": [
@@ -19,11 +19,18 @@
       "model": "",
       "price": "6만 원대",
       "bad_ratio": "1.8% (6,864개 중 123개)",
-      "note": "고장 4건(8%): 폴대 넣는 곳 찢어짐, 지퍼 벌어짐 등. 폴대 기스·얼룩 등 '새것 같지 않다' 후기 여러 건. 사이즈는 바닥천 기준",
+      "note": "고장 4건(8%): 폴대 넣는 곳 찢어짐, 지퍼 벌어짐 등. 폴대 기스·얼룩 등 '새것 같지 않다' 후기 여러 건. 크기가 바닥천 기준이라 매트 크기를 먼저 재야 해요",
       "link": "",
       "link_code": "i8Pp9qZZi8",
       "image": "https://ads-partners.coupang.com/image1/MLUoGL4ocvpTcGlBMGx9ORoOQTih4DPLdzcSkMxfLNqRDUf9salEPdfO-HiQaV_glq8xdpnO0z8AuY-Aoyf9EOXSwjJLyXa-_zzavthHv_6BEA4a9Z0FhHqzZnhbAfNj5OvzlyDgMI8EIowUZmxbYjZ-lkCjX35pSZbOU5LIjmUqAnmlfMVp__5F4aHmKjriRV9LZowGbXBew_jYq3Yt52nyblGT09pk2RxapvRzVdrH1OcGQJLIaF8f1l5x-hkidnPYg2sZ3nu_Ka7TLdussoKMsRfXZ_X3xkc0fnA2cyaS1R_YJBLBqqUI989AN4VmDc49Jiy4iDK4enS2GmzbNnwLXsmES1iwPI4XD3VWdsjh9z43uBfGAE8a-8Rw5frmdEP66h27f8S4vRet7ZM2Q9_4RKBi8TbUnQglPlFegVP_BHOfQfk5WZV-cF2laqwwLh9mOJCZ_GRZQAnYp0Y5CczVL4JbF-0CB86u_P5idHmnwn_Wa00KyMRPqQjOKZBudLCiUH2OvnkNQZn8GEmqyBAqdu1FXnDXDXKYlTgLY9wMzik=",
-      "naver_link": "naver.me/x6JFJTPN"
+      "naver_link": "naver.me/x6JFJTPN",
+      "photo": "heating-tent-1.jpg",
+      "who": "나쁜 후기가 가장 적은 걸 원하면 (일반형)",
+      "good": [
+        "고장 후기가 읽은 49개 중 4개(8.2%)예요. 뺀 텐트들은 12~24%였어요",
+        "나쁜 후기 비율이 6개 중 가장 낮아요(1.8%)",
+        "폴대를 끼우는 일반형이라, 고장 후기 4개 중 폴대나 살이 부러졌다는 말은 없었어요"
+      ]
     },
     {
       "type": "원터치 사각",
@@ -31,10 +38,16 @@
       "model": "",
       "price": "3만 원대",
       "bad_ratio": "2.8% (1,452개 중 41개)",
-      "note": "고장 2건(5%). 처음 냄새 3건, 살이 약해 기울어진다·방한 효과가 약하다는 평. 나쁜 리뷰 41개 중 글이 있는 건 12개",
+      "note": "고장 2건(찢어져 옴, 천장 구멍)은 나쁜 후기 41개로 나누면 5%예요. 그런데 29개는 별점만 있고 글이 없어서, 글이 있는 12개로만 세면 17%로 기준(10%)을 넘어요. 처음 냄새 3건, 살이 약해 기울어진다·방한 효과가 약하다는 평",
       "link": "",
       "link_code": "i8Pp9v6bp6",
-      "image": "https://ads-partners.coupang.com/image1/fJCf1pqOm0Yp7gAIfOdGPBo6f0E5BVXcSTazZlgSeUnIyQhDiTdQ2AtpvkE1kg_OWXZwq50qseYW1gBi8sAxOWs5cJWrAt2OfxL10ElnE5CfFRhBeaGQU8lpNZlmV0bOgSHFdjzUM4f-V67P3kwsvVtOoycYoGzOGLmwSHz5SUanMzqUlv0EKb7U74fh_R5_1LFWj-yhXV6qxecxOXkp1jUkIA-6GSLNaFyLctjFFK6p1ZAh0w7vZVN7EHIIvlD03XUJSh_A2X3XCdBWxYgG7RC8ocwWh3pcFMDBE_6SmW4Y0NNdoHdXY4rJUSZT82k-kJrtywYLHSGPAtfk2SX4K54AMHOOigi1Ns7sOq8MfJdVCUec6CPBXwQYyESVt-NaZqIL86dCNy-8kM-3c1pQZNCmJ0SPvCdOnq1m2N_Zrq5lTmNeGel0EwPjK2wuxH0vtMPPmlmAy24SEVXX368jvk79r9AJjjo3PcXCD-wupZ_ars9FMSDCcelxl5pcpYGBDk9kY5xMkDMkiGMCfrK4peajvTrkvEz6MtDtSlIS8yuL2XQp5NlX2m7CDEaO-aeupZp4"
+      "image": "https://ads-partners.coupang.com/image1/fJCf1pqOm0Yp7gAIfOdGPBo6f0E5BVXcSTazZlgSeUnIyQhDiTdQ2AtpvkE1kg_OWXZwq50qseYW1gBi8sAxOWs5cJWrAt2OfxL10ElnE5CfFRhBeaGQU8lpNZlmV0bOgSHFdjzUM4f-V67P3kwsvVtOoycYoGzOGLmwSHz5SUanMzqUlv0EKb7U74fh_R5_1LFWj-yhXV6qxecxOXkp1jUkIA-6GSLNaFyLctjFFK6p1ZAh0w7vZVN7EHIIvlD03XUJSh_A2X3XCdBWxYgG7RC8ocwWh3pcFMDBE_6SmW4Y0NNdoHdXY4rJUSZT82k-kJrtywYLHSGPAtfk2SX4K54AMHOOigi1Ns7sOq8MfJdVCUec6CPBXwQYyESVt-NaZqIL86dCNy-8kM-3c1pQZNCmJ0SPvCdOnq1m2N_Zrq5lTmNeGel0EwPjK2wuxH0vtMPPmlmAy24SEVXX368jvk79r9AJjjo3PcXCD-wupZ_ars9FMSDCcelxl5pcpYGBDk9kY5xMkDMkiGMCfrK4peajvTrkvEz6MtDtSlIS8yuL2XQp5NlX2m7CDEaO-aeupZp4",
+      "photo": "heating-tent-2.jpg",
+      "who": "싸게 시작하려면",
+      "good": [
+        "원터치라 폴대를 하나씩 끼우지 않아도 돼요",
+        "값이 따수미 패브릭의 절반쯤이에요(12월 24일 기준)"
+      ]
     }
   ],
   "excluded_summary": "6개 중 2개가 남았고 4개는 뺐어요. 6개 모두 불꽃·감전 같은 안전 후기는 없었어요.",
@@ -60,11 +73,15 @@
       "reason": "포켓 찢어짐·박음질 뜯김 등 고장 후기 14%"
     }
   ],
-  "picking_tip": "고르는 기준 (구매자 평가로 보면): 튼튼한 쪽이면 따수미 패브릭(고장 8%, 값은 두 배), 값이 먼저면 몽땅겟(3만 원대)이에요. 몽땅겟은 처음 냄새 후기가 있으니 받은 뒤 며칠 펴서 환기해 두는 편이 좋아요.",
+  "picking_tip": "고르는 기준 (구매자 평가로 보면): 나쁜 후기가 적은 쪽이면 따수미 패브릭(1.8%, 값은 두 배), 값이 먼저면 몽땅겟이에요. 몽땅겟은 글이 있는 후기로만 세면 고장이 기준을 넘고(12개 중 2개) 처음 냄새 후기도 있으니 받은 뒤 며칠 펴서 환기해 두는 편이 좋아요.",
   "faq": [
     {
       "q": "난방텐트 금방 찢어지거나 부러져요?",
-      "a": "이번에 본 6개 중 3개(빈슨메시프 24%·알뜨리 12%·따수미 시그니처 14%)는 폴대·살 부러짐, 지퍼 고장, 박음질 뜯김이 읽은 나쁜 리뷰의 10%를 넘어 뺐어요. 남은 따수미 패브릭은 8.2%, 몽땅겟은 4.9%였어요."
+      "a": "이번에 본 6개 중 3개(빈슨메시프 24%·알뜨리 12%·따수미 시그니처 14%)는 폴대·살 부러짐, 지퍼 고장, 박음질 뜯김이 읽은 나쁜 리뷰의 10%를 넘어 뺐어요. 남은 따수미 패브릭은 8.2%, 몽땅겟은 4.9%였어요. 다만 몽땅겟은 나쁜 후기 41개 중 글이 있는 게 12개뿐이고, 그 12개로만 세면 17%로 기준을 넘어요."
+    },
+    {
+      "q": "난방텐트 효과 있어요?",
+      "a": "한국소비자원이 7개를 시험했더니(2022년 1월 발표) 20도 방에서 전기장판을 켰을 때 텐트 안 공기가 약 23도로, 텐트가 없을 때보다 3도쯤 높았어요. 보온은 7개 모두 ‘우수’였어요."
     },
     {
       "q": "난방텐트에서 가장 많은 불만은 뭐예요?",
@@ -72,7 +89,15 @@
     },
     {
       "q": "원터치 난방텐트와 일반 난방텐트 중 뭐가 나아요?",
-      "a": "원터치는 펴고 접기가 빠른 대신 살이 약하다는 후기가 많고, 폴대를 끼우는 일반형은 설치가 번거로운 대신 튼튼한 편이에요. 이번에는 일반형 따수미 패브릭과 원터치 몽땅겟이 남았어요."
+      "a": "원터치는 펴는 게 빠른 대신 살이 약하고 접기 어렵다는 후기가 있어요. 폴대를 끼우는 일반형은 세우는 데 손이 가지만, 이번에 본 2개에서는 폴대가 부러졌다는 후기가 없었어요. 일반형 따수미 패브릭과 원터치 몽땅겟이 남았어요."
+    },
+    {
+      "q": "난방텐트 사이즈는 어떻게 골라요?",
+      "a": "침대나 매트의 가로·세로를 먼저 재고, 제품에 적힌 크기가 바닥천 기준인지 보세요. 따수미 패브릭은 사이즈가 바닥천 기준이에요."
+    },
+    {
+      "q": "난방텐트 전기세 나와요?",
+      "a": "텐트는 전기를 쓰지 않아서 전기요금이 없어요. 안에 전기요나 온수매트를 켜면 그 제품의 전기요금만 나와요."
     }
   ],
   "criteria": [
@@ -84,26 +109,26 @@
     "냄새·소음 같은 불만은 탈락 계산에 넣지 않고 아쉬운 점으로만 적음",
     "텐트는 폴대·살 부러짐, 지퍼 고장, 천 찢어짐·박음질 뜯김을 고장으로 셈"
   ],
-  "updated": "2026-12-17",
+  "updated": "2026-12-24",
   "lead_q": "난방텐트 뭐 사야 해요? 금방 찢어지거나 부러지지 않아요?",
   "quotes": [
     {
-      "product": "빈슨메시프 포그닝(탈락)",
+      "product": "빈슨메시프 포그닝(뺌)",
       "text": "살이 부러져 왔어요",
       "why": "고장 24%"
     },
     {
-      "product": "빈슨메시프 포그닝(탈락)",
+      "product": "빈슨메시프 포그닝(뺌)",
       "text": "2주 만에 지퍼 고장",
       "why": "고장 24%"
     },
     {
-      "product": "알뜨리 트리플(탈락)",
+      "product": "알뜨리 트리플(뺌)",
       "text": "펴자마자 대가 다 부러짐",
       "why": "고장 12%"
     },
     {
-      "product": "몽땅겟 원터치(통과)",
+      "product": "몽땅겟 원터치(남음)",
       "text": "머리 아파요",
       "why": "처음 냄새 후기 3건"
     }
@@ -114,5 +139,163 @@
     "사이즈가 바닥천 기준인지 — 침대·매트에 맞는지",
     "받았을 때 기스·얼룩 같은 '새것 같지 않다' 후기",
     "처음 냄새가 심한지"
-  ]
+  ],
+  "types": {
+    "items": [
+      {
+        "name": "폴대를 끼우는 일반형",
+        "good": "이번에 본 2개에서는 폴대가 부러졌다는 후기가 없었어요",
+        "bad": "세울 때 손이 가고, 폴대 넣는 곳이나 박음질이 뜯어졌다는 후기가 있어요",
+        "fit": "한 번 펴서 겨울 내내 두는 집"
+      },
+      {
+        "name": "원터치형",
+        "good": "펴는 게 빠르고 2만~3만 원대부터 있어요",
+        "bad": "본 4개 중 3개를 뺐어요. ‘펴자마자 대가 다 부러짐’, ‘살이 부러져 왔어요’ 같은 후기가 있었고, 남은 몽땅겟도 살이 약하고 접기 어렵다는 말이 있어요",
+        "fit": "값이 먼저이거나 폴대 끼우기가 번거로운 집"
+      }
+    ]
+  },
+  "upkeep": [
+    "난방텐트는 전기를 쓰지 않아서 텐트 자체의 전기요금은 없어요. 안에 까는 전기요·온수매트 요금만 들어요",
+    "받은 날 바로 펴서 폴대·지퍼·박음질을 보세요. 찢어지거나 부러진 채 왔다는 후기가 있었어요",
+    "처음 냄새 후기가 3개 있는 몽땅겟은 며칠 펴서 환기한 뒤에 쓰세요",
+    "원터치형은 접는 법이 어렵다는 후기가 있으니, 봄에 넣기 전에 설명서를 보관해 두세요"
+  ],
+  "table": [
+    {
+      "n": "따수미 패브릭 난방텐트 2인용",
+      "p": "64,900원",
+      "b": "1.8%",
+      "bs": "6,864개 중 123개",
+      "f": "8.2%",
+      "fs": "49개 중 4개",
+      "i": 0
+    },
+    {
+      "n": "몽땅겟 따따한 원터치 난방텐트",
+      "p": "31,900원",
+      "b": "2.8%",
+      "bs": "1,452개 중 41개",
+      "f": "4.9%",
+      "fs": "41개 중 2개, 글 있는 건 12개",
+      "i": 1
+    },
+    {
+      "n": "핫방 프리미엄 원터치 2인용",
+      "p": "21,300원",
+      "b": "3.3%",
+      "bs": "12,322개 중 406개",
+      "f": "-",
+      "vs": "3% 넘음"
+    },
+    {
+      "n": "빈슨메시프 포그닝 원터치",
+      "p": "22,670원",
+      "b": "2.6%",
+      "bs": "5,682개 중 150개",
+      "f": "24%",
+      "fs": "50개 중 12개",
+      "vs": "고장 많음"
+    },
+    {
+      "n": "알뜨리 트리플 원터치",
+      "p": "22,940원",
+      "b": "2.9%",
+      "bs": "3,235개 중 94개",
+      "f": "12%",
+      "fs": "50개 중 6개",
+      "vs": "고장 많음"
+    },
+    {
+      "n": "따수미 시그니처 1-2인용",
+      "p": "92,900원",
+      "b": "2.7%",
+      "bs": "4,739개 중 130개",
+      "f": "14%",
+      "fs": "50개 중 7개",
+      "vs": "고장 많음"
+    }
+  ],
+  "read_n": 240,
+  "official_test": {
+    "title": "한국소비자원 시험: 텐트를 치면 안이 3도쯤 따뜻했어요",
+    "intro": "한국소비자원이 난방텐트 7개를 시험해 2022년 1월에 발표했어요. 20도 방에서 전기장판을 켰을 때 텐트 안 공기는 약 23도로, 텐트가 없을 때보다 3도쯤 높았어요. 보온은 7개 모두 ‘우수’였고, 차이는 폴대와 천이 얼마나 튼튼한지에서 났어요. 따수미 패브릭은 폴대 강도에서 ‘우수’를 받은 3개 중 하나예요.",
+    "head": [
+      "제품",
+      "폴대 강도",
+      "천이 버틴 힘(N)",
+      "무게(kg)"
+    ],
+    "rows": [
+      [
+        [
+          "따수미 패브릭",
+          "폴대 조립형 · 54,900원"
+        ],
+        "우수",
+        "380",
+        "2.5"
+      ],
+      [
+        [
+          "카즈미 프리미엄 패브릭",
+          "폴대 조립형 · 42,420원"
+        ],
+        "우수",
+        "360",
+        "2.2"
+      ],
+      [
+        [
+          "알프랑 럭셔리",
+          "우산형 · 66,010원"
+        ],
+        "우수",
+        "230",
+        "2.6"
+      ],
+      [
+        [
+          "따숲 프리미엄",
+          "폴대 조립형 · 43,080원"
+        ],
+        "양호",
+        "340",
+        "1.6"
+      ],
+      [
+        [
+          "따뜻한집 리얼패브릭",
+          "우산형 · 49,800원"
+        ],
+        "보통",
+        "250",
+        "2.2"
+      ],
+      [
+        [
+          "데코뷰 프리미엄",
+          "우산형 · 59,900원"
+        ],
+        "보통",
+        "200",
+        "1.9"
+      ],
+      [
+        [
+          "베베데코 베리 원터치",
+          "원터치형 · 42,900원"
+        ],
+        "평가 제외",
+        "180",
+        "1.4"
+      ]
+    ],
+    "note": "천이 버틴 힘은 당겨서 끊어질 때까지의 힘(인장강도)이라 클수록 튼튼해요. 값은 2021년 10~11월에 산 값이에요. 시험한 텐트는 모두 가로 120cm예요. 지금 파는 제품은 그때와 다를 수 있고, 이 시험은 고장 후기를 센 게 아니에요.",
+    "source": {
+      "title": "한국소비자원 비교공감 제2022-1호 난방텐트",
+      "url": "https://www.consumer.go.kr/user/ftc/consumer/cnsmrBBS/79/selectInfoRptDetail.do?infoId=A1078907"
+    }
+  }
 }

@@ -2,38 +2,42 @@
 {% block main %}
 <article>
   <p class="ad">[광고] {{ site.disclosure }}</p>
-  <h1>겨울 노천탕·스파 숙소 비교: 객실에서 따뜻한 물놀이 되는 곳 {{ stays|length }}곳</h1>
+  <h1>겨울 노천탕·스파 숙소 비교: 따뜻한 물놀이 되는 곳 {{ stays|length }}곳</h1>
   <p class="meta">가격은 숙소마다 적힌 날짜·조건(1박·성인 2명)으로 쿠팡에서 확인한 값이에요 · 마지막 확인 {{ last_checked_ko }}</p>
   <section class="answer" id="answer">
-    <h2>결론</h2>
-    <p>겨울에도 객실에서 따뜻한 물놀이를 할 수 있는 펜션·호텔 {{ stays|length }}곳을 모았어요. 가장 싼 곳은 {{ cheapest.이름 }}({{ cheapest.price_short }}), 객실 노천탕이 있는 곳은 {{ rotenburo|join(", ") }}이에요. 바깥 수영장은 대부분 여름에만 열고, 노천탕은 온수 요금이 따로 붙는 곳이 많으니 '주의' 칸을 꼭 보세요.</p>
-    <p class="buyrow">{% for s in stays[:3] %}<a class="buy" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">{{ s.이름 }} — 남은 방 보기</a>{% endfor %}</p>
+    <h2>결론: 이렇게 고르면 돼요</h2>
+    <ul class="picks">{% for g in sgroups %}{% set s = g.pick %}<li>{% if s.img %}<span class="pkthumb"><img class="pkimg" src="{{ root }}img/stays/{{ s.번호 }}.jpg" alt="{{ s.이름 }} (AI 이미지)" width="405" height="506"><span class="ailabel">AI 이미지</span></span>{% endif %}<div class="pkb"><span class="pkw">{{ g.who }}</span><b class="pkn">{{ s.이름 }}</b><span class="pkp"><b>{{ s.water_room }}</b>{% if s.water_extra %} + {{ s.water_extra }}{% endif %}<br><span class="nb">{{ s['가격 날짜·조건'].split(' ')[0] }} 1박 값</span>{% if s.imgnote %}<br><span class="small">{{ s.imgnote }}</span>{% endif %}</span></div><p class="buyrow"><a class="buy" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">남은 방 보기</a></p></li>{% endfor %}</ul>
+    <p>겨울에도 따뜻한 물놀이가 되는 펜션·호텔 {{ stays|length }}곳을 모았어요.{% if rotenburo %} 객실 안에 노천탕이 있는 곳은 {{ rotenburo|join(", ") }}{{ roten_yeyo }}.{% endif %} 위 셋은 둘이 물놀이까지 할 때 아래 세 묶음에서 각각 가장 싼 곳이에요.</p>
+    <p>바깥 수영장은 대부분 여름에만 열고, 노천탕·온천은 요금이 따로 붙는 곳이 많으니 ‘알아 둘 점’을 꼭 보세요. 사진은 AI로 만든 그림이에요.</p>
   </section>
   <section id="compare">
-    <h2>숙소 비교</h2>
-    <div class="scards">{% for s in stays %}
+    {% for g in sgroups %}<h2>{{ g.title }} {{ g["items"]|length }}곳</h2>
+    <p class="small">{{ g.note }}</p>
+    <div class="scards">{% for s in g["items"] %}
       <div class="scard">
         {% if s.img %}<div class="simg"><span class="ailabel">AI 이미지</span><img src="{{ root }}img/stays/{{ s.번호 }}.jpg" alt="{{ s.이름 }} {{ s['핵심 시설'] }} (AI 이미지)" loading="lazy" width="405" height="506"></div>{% endif %}
         <div class="sb">
           <p class="pname">{{ s.이름 }}</p>
+          {% if s.imgnote %}<p class="small">{{ s.imgnote }}</p>{% endif %}
           <p class="pchips"><span class="chip2">{{ s.지역 }}</span><span class="chip2 price">{{ s['확인한 가격'] }}</span></p>
           <p><span class="small">물놀이 시설</span> {{ s['핵심 시설'] }}</p>
-          <p class="pnote"><span class="small">알아 둘 점</span> {{ s['단점·주의'] }}</p>
+          <p class="pnote"><span class="small">알아 둘 점</span> {{ s['단점·주의'] }}{% if s.ournote %}. {{ s.ournote }}{% endif %}</p>
           <p class="small">가격 기준: {{ s['가격 날짜·조건'] }} · 확인 {{ s['확인 날짜'] }}</p>
           <p class="buyrow"><a class="buy" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">남은 방 보기</a></p>
         </div>
       </div>{% endfor %}</div>
+    {% endfor %}
     <p class="small">사진은 실제 숙소 사진을 바탕으로 AI로 만든 그림이에요(사진에 표시). 실제 객실·시설과 다를 수 있으니 예약 전 상세 페이지 사진을 꼭 확인하세요.</p>
     <p class="small">가격과 남은 방은 날짜·인원에 따라 자주 바뀌어요. 예약 전에 꼭 다시 확인하세요. 직접 묵어 보지 않고 숙소 상세 정보와 후기로 정리했어요.</p>
   </section>
   <section id="faq">
     <h2>자주 묻는 질문</h2>
     <h3>겨울에 객실 노천탕 있는 펜션 어디가 있어요?</h3>
-    <p>이 표에서는 {{ rotenburo|join(", ") }}에 객실 노천탕이 있어요. 노천탕 온수는 1회 2~3만 원을 따로 받는 곳이 있고, 영하 10도 아래에선 운영하지 않는 곳도 있어요.</p>
+    <p>이 글에서는 {{ rotenburo|join(", ") }} {{ rotenburo|length }}곳이에요. 노천탕 온수는 1회 2~3만 원을 따로 받는 곳이 있고, 영하 10도 아래에선 운영하지 않는 곳도 있어요.</p>
     <h3>겨울에도 수영장 되는 숙소가 있어요?</h3>
-    <p>바깥 수영장은 대부분 여름(7~8월 또는 5~9월)에만 열어요. 이 표에서 겨울에도 물놀이가 되는 곳은 객실 스파·노천탕이나 미온수 개인풀(아르떼리조트, 28~30도)이 있는 곳이에요.</p>
+    <p>바깥 수영장은 대부분 여름(7~8월 또는 5~9월)에만 열어요. 이 글에서 겨울에도 물놀이가 되는 곳은 객실 스파·노천탕, 미온수 개인풀(아르떼리조트, 28~30도), 온천탕이나 실내 온수풀이 있는 곳이에요.</p>
     <h3>온천물이 나오는 숙소는요?</h3>
-    <p>부산 녹천 온천호텔은 객실 욕조에 동래온천 온천수가 나와요. 다른 곳의 스파·개인풀은 온천이 아니라 데운 물이에요.</p>
+    <p>{% if onsen_room %}객실 욕조에 온천수가 나온다고 적힌 곳은 {{ onsen_room|join(", ") }}{{ yeyo(onsen_room[-1]) }}(일부 객실이거나 후기로 확인한 곳도 있어요). {% endif %}{% if onsen_public %}숙소 안 온천탕을 쓰는 곳은 {{ onsen_public|join(", ") }}{{ yeyo(onsen_public[-1]) }}. {% endif %}펜션의 스파·개인풀은 대부분 온천이 아니라 데운 물이에요.</p>
   </section>
 </article>
 {% endblock %}

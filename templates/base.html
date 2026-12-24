@@ -6,12 +6,15 @@
 <meta name="msvalidate.01" content="19E0F150BF3AEF78E3DE4E5FB15B9DEE" />
 <title>{{ title }}</title>
 <meta name="description" content="{{ description }}">
-<link rel="canonical" href="{{ canonical }}">
+{% if noindex %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ canonical }}">{% endif %}
 <meta property="og:type" content="article">
 <meta property="og:title" content="{{ title }}">
 <meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ canonical }}">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:image" content="{{ og_image or (site.base_url.rstrip('/') ~ '/img/og.png') }}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{{ root }}static/style.css?v={{ css_v }}">
 {% for ld in jsonld %}<script type="application/ld+json">{{ ld|replace("</", "<\\/")|safe }}</script>
 {% endfor %}</head>
@@ -26,7 +29,7 @@
 <footer>
   <p class="more">더 아끼고 싶다면: <a href="https://blog.naver.com/sch731" rel="noopener" target="_blank">살까말까 블로그(네이버)</a>{% if site.kakao_room %} · <a href="{{ site.kakao_room }}" rel="noopener" target="_blank">매일 최저가 카톡방</a>{% endif %}</p>
   <p><a href="{{ root }}method/">거르는 방법</a> · <a href="{{ root }}lab/">실험실</a> · <a href="{{ root }}ai-check/">셀러용 무료 AI 노출 진단</a></p>
-  <p>직접 써 보지 않고 구매자 평가와 스펙으로 골라요.</p>
+  <p>살까말까(salkkamalkka.kr)는 직접 써 보지 않고 구매자 평가와 스펙으로 골라요.</p>
   {% if not (p is defined and p.naver_only) %}<p class="small">{{ site.disclosure }}</p>{% endif %}
 </footer>
 </body>

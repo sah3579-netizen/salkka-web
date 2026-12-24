@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block main %}
+<article class="cmp">
+  <h1>찾는 페이지가 없어요</h1>
+  <p>주소가 바뀌었거나 없어진 페이지예요. 아래 모음에서 찾아보세요.</p>
+  <ul class="hlist">{% for h in hubs %}<li><a href="/c/{{ h.slug }}/">{{ h.h1 }}</a></li>{% endfor %}<li><a href="/">첫 화면에서 제품 이름으로 찾기</a></li></ul>
+</article>
+{% endblock %}

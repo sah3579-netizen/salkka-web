@@ -9,7 +9,7 @@
   ],
   "title": "벽트리 추천 — 많이 팔린 6개 중 낮은 별점으로 거르고 남은 제품",
   "h1": "벽트리 추천: 많이 팔린 6개를 낮은 별점 리뷰로 걸렀어요",
-  "summary": "쿠팡에서 많이 팔린 벽트리 6개의 낮은 별점 리뷰를 읽고 걸렀어요. DIY 펠트 벽트리 올인원 키트(2만 원대, 나쁜 리뷰 0%)와 윈디즈 벽트리 와이어 전구포함(2만 원, 1.0%)이 남았어요. 둘 다 LED 전구가 들어 있어요.",
+  "summary": "쿠팡에서 많이 팔린 벽트리 6개의 낮은 별점 리뷰를 읽고 걸렀어요. DIY 펠트 벽트리 올인원 키트(나쁜 리뷰 0%)와 윈디즈 벽트리 와이어 전구포함(1.0%)이 남았어요. 둘 다 LED 전구가 들어 있어요. 패브릭 포스터형 2개도 기준은 통과했지만, 링크를 걸 수 없는 상품이라 고른 제품에는 넣지 않았어요.",
   "as_of": "2026-12-02",
   "sample_size": 6,
   "survivors": [
@@ -17,23 +17,35 @@
       "type": "리뷰 가장 많음",
       "name": "DIY 크리스마스 펠트 벽트리 만들기 올인원 키트",
       "model": "",
-      "price": "2만 원대",
+      "price": "18,230원 (2026년 12월 24일 쿠팡)",
       "bad_ratio": "0% (171개 중 0개)",
-      "note": "LED 와이어 전구·부착용품 포함. 벽에 붙이는 방식이라 월세 집이면 테이프 자국을 먼저 확인하세요",
+      "note": "벽에 붙이는 방식이라 월세 집이면 테이프 자국을 먼저 확인하세요",
       "link": "",
-      "link_code": "",
-      "image": ""
+      "link_code": "i9IxuqsDCu",
+      "image": "",
+      "photo": "wall-christmas-tree-1.jpg",
+      "who": "후기가 많은 쪽을 고르려면",
+      "good": [
+        "나쁜 후기가 171개 중 하나도 없었어요",
+        "LED 와이어 전구와 부착용품이 들어 있어요"
+      ]
     },
     {
       "type": "조금 더 싸게",
       "name": "윈디즈 크리스마스 벽트리 만들기 와이어 전구포함",
       "model": "",
-      "price": "2만 원",
+      "price": "1만 3천 원대",
       "bad_ratio": "1.0% (96개 중 1개)",
-      "note": "리뷰가 100개 아래라 근거는 적은 편이에요. 와이어 전구 포함",
+      "note": "리뷰가 100개 아래라 근거는 적은 편이에요",
       "link": "",
       "link_code": "jtA9pgi5kW",
-      "image": "https://ads-partners.coupang.com/image1/fjXcchb7l-psb1QFfmQWIZcV7EucfTVtl89m4XOKBc-Fok9BdER3FFpd7vGcYM6kt9JzEzqEW69zIeXQV5o88Ef1GavV2iC7g3qjL02tjwZViNzQmaJtxi64tos9MbRCqpIhOZ1QrOSQkylu7ElI0YQtcOcjxdcDsOEX2Tx6Fy04XeMpBkiMhRcbL5hrg1blK-ROFITtVCF5CiGtsX5Az6WSSgBT2XdP9WQJ1wo7bcZYFfPAcRe9uJEQGd_i4RyTuKpo1-GZyxjDDzmZUfZOIRhCZbTmZm5oHHE87v5ItEsgMTZkSjQZbtwX4yNYuG_t35mFmnYoVZl3DB0IQwfYDN-UHuIk8XTx1bxFf7P7FQeNl9LME8Q6_zeyuAI-_eIqsz7sTkDdew0sn2EiRnpalDIMlTRVz6chNE6XcRoop7dTs9qbCDIaVKDtplSFBTTYCk0479nrtF1lig-dfk_qhvdk_hzWTGW1GhCDlTQX7o4o8EmiAJszgvm7whswO-FigFXOgphv8Fi4SkI4kkXUtmxqO1n0Fk4FYMS_1lIplUlsIkTxvM-HnhKEzumIxbvVcq8w-Q=="
+      "image": "https://ads-partners.coupang.com/image1/fjXcchb7l-psb1QFfmQWIZcV7EucfTVtl89m4XOKBc-Fok9BdER3FFpd7vGcYM6kt9JzEzqEW69zIeXQV5o88Ef1GavV2iC7g3qjL02tjwZViNzQmaJtxi64tos9MbRCqpIhOZ1QrOSQkylu7ElI0YQtcOcjxdcDsOEX2Tx6Fy04XeMpBkiMhRcbL5hrg1blK-ROFITtVCF5CiGtsX5Az6WSSgBT2XdP9WQJ1wo7bcZYFfPAcRe9uJEQGd_i4RyTuKpo1-GZyxjDDzmZUfZOIRhCZbTmZm5oHHE87v5ItEsgMTZkSjQZbtwX4yNYuG_t35mFmnYoVZl3DB0IQwfYDN-UHuIk8XTx1bxFf7P7FQeNl9LME8Q6_zeyuAI-_eIqsz7sTkDdew0sn2EiRnpalDIMlTRVz6chNE6XcRoop7dTs9qbCDIaVKDtplSFBTTYCk0479nrtF1lig-dfk_qhvdk_hzWTGW1GhCDlTQX7o4o8EmiAJszgvm7whswO-FigFXOgphv8Fi4SkI4kkXUtmxqO1n0Fk4FYMS_1lIplUlsIkTxvM-HnhKEzumIxbvVcq8w-Q==",
+      "photo": "wall-christmas-tree-2.jpg",
+      "who": "조금 더 싸게 사려면",
+      "good": [
+        "와이어 전구가 들어 있어요",
+        "나쁜 후기가 96개 중 1개예요"
+      ]
     }
   ],
   "excluded_summary": "6개 중 2개가 남았고 4개는 뺐어요.",
@@ -51,15 +63,15 @@
     {
       "name": "크리스마스 행잉 벽트리 패브릭 포스터 전구포함",
       "bad_ratio": "0%",
-      "reason": "판매 링크를 만들 수 없어 제외"
+      "reason": "기준은 통과했어요(후기 86개 중 나쁜 후기 0개). 링크를 걸 수 없는 상품이라 고르지 않았어요"
     },
     {
       "name": "크리스마스 패브릭 포스터 트리 태피스트리",
       "bad_ratio": "1.9%",
-      "reason": "판매 링크를 만들 수 없어 제외, 전구 없음"
+      "reason": "기준은 통과했어요(후기 107개 중 나쁜 후기 2개). 링크를 걸 수 없는 상품이고 전구가 없어 고르지 않았어요"
     }
   ],
-  "picking_tip": "고르는 기준 (구매자 평가로 보면): 리뷰가 많은 쪽이 좋으면 펠트 벽트리 키트, 조금이라도 싸게면 윈디즈예요. 둘 다 직접 붙여 꾸미는 방식이고, 전구 제품이라 잘 때·외출할 땐 꺼 두세요.",
+  "picking_tip": "고르는 기준 (구매자 평가로 보면): 리뷰가 많은 쪽이 좋으면 펠트 벽트리 키트, 조금이라도 싼 쪽이면 윈디즈예요. 둘 다 직접 붙여 꾸미는 방식이고, 전구 제품이라 잘 때·외출할 땐 꺼 두세요.",
   "faq": [
     {
       "q": "벽트리는 큰 트리랑 뭐가 달라요?",
@@ -67,11 +79,15 @@
     },
     {
       "q": "판매 상위 벽트리는 왜 빠졌어요?",
-      "a": "판매 상위 벽트리 1개는 나쁜 리뷰 비율이 3.2%로 기준(3%)을 넘었어요. 패브릭 포스터형 3개는 일반 포스터라 리뷰를 가릴 수 없거나 판매 링크가 막혀 있어 뺐어요."
+      "a": "판매 상위 벽트리 1개는 나쁜 리뷰 비율이 3.2%로 기준(3%)을 넘었어요. 패브릭 포스터형 3개 중 1개는 일반 포스터와 후기가 섞여 있어 가릴 수 없었고, 2개는 기준은 통과했지만 링크를 걸 수 없는 상품이라 고르지 않았어요."
     },
     {
       "q": "펠트 벽트리 키트와 윈디즈 벽트리는 뭐가 달라요?",
       "a": "펠트 벽트리 올인원 키트는 리뷰 171개 중 나쁜 리뷰가 0개이고, 윈디즈는 96개 중 1개(1.0%)로 조금 더 싸요. 둘 다 와이어 전구가 들어 있어요."
+    },
+    {
+      "q": "원룸 크리스마스 트리 뭐가 좋아요?",
+      "a": "바닥 자리를 안 쓰는 벽트리가 맞아요. 이번에는 전구가 든 펠트 벽트리 키트 2개가 남았고 둘 다 1만 원대예요(12월 24일 기준). 월세 집이면 테이프 자국을 먼저 확인하세요."
     }
   ],
   "criteria": [
@@ -82,7 +98,7 @@
     "최고 별점에 지나치게 몰린(약 94% 이상) 제품은 보류",
     "냄새·소음 같은 불만은 탈락 계산에 넣지 않고 아쉬운 점으로만 적음"
   ],
-  "updated": "2026-12-19",
+  "updated": "2026-12-24",
   "lead_q": "벽트리 뭐 사야 해요? 전구도 들어 있어요?",
   "quotes": [],
   "check_before": [
@@ -90,5 +106,96 @@
     "벽지에 테이프 자국이 남지 않을지",
     "일반 패브릭 포스터와 리뷰가 섞여 있지 않은지",
     "리뷰 수가 적으니(96~171개) 도착하면 전구부터 켜 보기"
+  ],
+  "types": {
+    "items": [
+      {
+        "name": "펠트 벽트리 키트",
+        "good": "장식을 붙였다 떼며 꾸며요. 전구가 들어 있어요",
+        "bad": "하나씩 직접 붙여야 하고, 벽에 테이프 자국이 남을 수 있어요",
+        "fit": "아이와 같이 꾸미는 집"
+      },
+      {
+        "name": "패브릭 포스터형",
+        "good": "걸기만 하면 끝나요",
+        "bad": "일반 포스터와 후기가 섞여 있어 트리만 가려 볼 수 없었고, 전구가 없는 것도 있어요",
+        "fit": "붙이는 게 번거로운 집"
+      },
+      {
+        "name": "세우는 트리",
+        "good": "분위기가 가장 나요",
+        "bad": "자리를 차지하고, 이번에 본 것은 9만 원대부터예요",
+        "fit": "거실이 넓은 집. ‘크리스마스트리 추천’ 페이지를 보세요"
+      }
+    ]
+  },
+  "upkeep": [
+    "잘 때와 나갈 때는 전구를 끄세요",
+    "벽지에 붙이기 전에 안 보이는 곳에 테이프를 붙였다 떼어 보세요",
+    "장식을 비닐백에 넣고 펠트는 말아 두면 내년에 다시 써요"
+  ],
+  "table_head": [
+    "제품 · 가격",
+    "나쁜 후기",
+    "그중 불량",
+    "결과"
+  ],
+  "table": [
+    {
+      "n": "DIY 크리스마스 펠트 벽트리 만들기 올인원 키트",
+      "p": "21,880원",
+      "b": "0%",
+      "bs": "171개 중 0개",
+      "f": "0%",
+      "fs": "0개",
+      "i": 0
+    },
+    {
+      "n": "윈디즈 크리스마스 벽트리 만들기 와이어 전구포함",
+      "p": "20,000원",
+      "b": "1.0%",
+      "bs": "96개 중 1개",
+      "f": "0%",
+      "fs": "1개 중 0개",
+      "i": 1
+    },
+    {
+      "n": "벽트리 (판매 상위)",
+      "p": "",
+      "b": "3.2%",
+      "bs": "346개 중 11개",
+      "f": "-",
+      "vs": "3% 넘음"
+    },
+    {
+      "n": "상상후 패브릭 포스터",
+      "p": "",
+      "b": "0.2%",
+      "bs": "519개 중 1개",
+      "f": "0%",
+      "fs": "1개 중 0개",
+      "v": "➖ 제외",
+      "vs": "트리 후기 못 가림"
+    },
+    {
+      "n": "크리스마스 행잉 벽트리 패브릭 포스터 전구포함",
+      "p": "21,950원",
+      "b": "0%",
+      "bs": "86개 중 0개",
+      "f": "0%",
+      "fs": "0개",
+      "v": "➖ 안 고름",
+      "vs": "기준은 통과, 링크 없음"
+    },
+    {
+      "n": "크리스마스 패브릭 포스터 트리 태피스트리",
+      "p": "19,900원",
+      "b": "1.9%",
+      "bs": "107개 중 2개",
+      "f": "0%",
+      "fs": "2개 중 0개",
+      "v": "➖ 안 고름",
+      "vs": "기준은 통과, 링크 없음"
+    }
   ]
 }

@@ -1,50 +1,57 @@
 {% extends "base.html" %}
 {% macro card(p) %}<a class="hcard" href="{{ root }}{{ p.slug }}/">
-  {% set img = (p.survivors|selectattr("image")|list) %}{% if img %}<img src="{{ img[0].image_src or img[0].image }}" onerror="this.style.display='none'" alt="{{ p.keyword }}" loading="lazy" width="160" height="160">{% else %}<span class="noimg">{{ p.category }}</span>{% endif %}
-  <span class="hk">{{ p.keyword|replace(" 추천","") }}</span>
-  <span class="hs">{{ p.sample_size }}개 중 <b>{{ p.survivors|length }}개</b> 남음</span>
+  {% if p.thumb %}<img src="{{ p.thumb }}" onerror="this.style.display='none'" alt="{{ p.label }}" loading="lazy" width="160" height="160">{% else %}<span class="noimg{% if not p.survivors %} no{% endif %}">{{ p.category if p.survivors else "모두 뺐어요" }}</span>{% endif %}
+  <span class="hk">{{ p.short }}</span>
+  <span class="hs">{{ p.count_line|safe }}</span>
 </a>{% endmacro %}
 {% block main %}
 <section class="hero">
   <h1>많이 팔린 제품,<br>나쁜 후기로 한 번 더 걸렀어요</h1>
-  <p>많이 팔린 제품의 <b>낮은 별점 후기</b>를 읽고 불·고장 후기가 많은 제품을 뺐어요. 남은 제품만 보여드려요.</p>
+  <p>쿠팡·네이버 인기 제품의 <b>낮은 별점 후기</b>를 읽고, 불·고장 이야기가 많은 제품을 뺐어요.</p>
   {% if st %}<p class="herostat"><b>{{ st.total }}개</b> 중 <b>{{ st.survived }}개</b>만 남았어요 <a href="{{ root }}stats/">숫자 보기 →</a></p>{% endif %}
   <input id="q" type="search" placeholder="찾는 제품 (예: 가습기, 온수매트)" aria-label="제품 찾기" autocomplete="off">
   <ul id="qres" class="qres"></ul>
 </section>
 
-<p class="hubs">{% for h in hubs %}<a class="chip" href="{{ root }}c/{{ h.slug }}/">{{ h.h1.split(',')[0] }}</a>{% endfor %}<a class="chip" href="{{ root }}stays/">노천탕·스파 숙소</a></p>
+<p class="hubs">{% for h in hubs %}<a class="chip" href="{{ root }}c/{{ h.slug }}/">{{ h.crumb or h.h1.split(',')[0] }}</a>{% endfor %}{% if stays_n %}<a class="chip" href="{{ root }}stays/">노천탕·스파 숙소</a>{% endif %}</p>
 
-{% if season %}<h2>지금 많이 찾는 겨울 제품</h2>
-<div class="hgrid">{% for p in season %}{{ card(p) }}{% endfor %}</div>{% endif %}
+{% macro group(g, title) %}<h2>{{ title or g.title }}</h2>
+<div class="hgrid">{% for p in g.pages %}{{ card(p) }}{% endfor %}</div>
+<p class="allof"><a href="{{ root }}c/{{ g.slug }}/">{{ g.title }} {{ g.total }}개 모두 보기 →</a></p>{% endmacro %}
+{% for g in groups if g.slug == "winter" %}{{ group(g, "지금 많이 찾는 겨울 제품") }}
+<a class="staybanner tool" href="{{ root }}tools/heating-cost/"><b>🔌 난방기구 전기요금 계산기</b><span>하루 몇 시간 켜면 한 달 얼마 더 나올까? 누진 구간까지 계산 →</span></a>{% endfor %}
 
-<a class="staybanner tool" href="{{ root }}tools/heating-cost/"><b>🔌 난방기구 전기요금 계산기</b><span>하루 몇 시간 켜면 한 달 얼마 더 나올까? 누진 구간까지 계산 →</span></a>
-
-{% if vss %}<h2>둘 중 뭐가 나아요?</h2>
-<ul class="vslist">{% for v in vss %}<li><a href="{{ root }}{{ v.slug }}/">{{ v.q }}</a></li>{% endfor %}</ul>{% endif %}
-
-<h2>새로 올라온 비교</h2>
+<h2>새로 조사한 비교</h2>
 <div class="hgrid">{% for p in recent %}{{ card(p) }}{% endfor %}</div>
 
-{% if stays_n %}<a class="staybanner" href="{{ root }}stays/"><b>겨울 노천탕·스파 숙소 {{ stays_n }}곳</b><span>객실에서 따뜻한 물놀이 되는 곳, 가격·주의할 점 비교 →</span></a>{% endif %}
+{% for g in groups if g.slug != "winter" %}{{ group(g) }}
+{% endfor %}
+{% if stays_n %}<a class="staybanner" href="{{ root }}stays/"><b>겨울 노천탕·스파 숙소 {{ stays_n }}곳</b><span>객실 노천탕·스파부터 온천 호텔까지, 가격과 알아 둘 점 비교 →</span></a>{% endif %}
+
+{% if vss %}<h2>둘 중 뭐가 나아요?</h2>
+<ul class="hlist">{% for v in vss[:6] %}<li><a href="{{ root }}{{ v.slug }}/">{{ v.q }}</a></li>{% endfor %}</ul>
+{% if vss|length > 6 %}<details class="fold"><summary>{{ vss|length - 6 }}개 더 보기</summary>
+<ul class="hlist">{% for v in vss[6:] %}<li><a href="{{ root }}{{ v.slug }}/">{{ v.q }}</a></li>{% endfor %}</ul></details>{% endif %}{% endif %}
 
 <h2>이렇게 걸러요</h2>
 <ol class="steps">
-<li><b>많이 팔린 제품만</b> 쿠팡 판매 상위 제품을 모아요.</li>
-<li><b>나쁜 후기부터 읽어요</b> 불꽃·감전 같은 안전 후기, 고장 후기 비율을 세요.</li>
-<li><b>기준 넘으면 뺐어요</b> 안전 후기 2건 이상, 나쁜 후기 3% 초과면 탈락. 남은 것만 보여드려요.</li>
+<li><b>인기 제품을 모아요</b> 쿠팡에서 많이 팔리거나 네이버에서 후기가 많은 제품이에요.</li>
+<li><b>나쁜 후기부터 읽어요</b> 불꽃·감전 같은 안전 후기와 고장 후기를 세요.</li>
+<li><b>기준을 넘으면 빼요</b> 안전 후기 2건 이상, 나쁜 후기 3% 초과, 그중 고장 10% 초과면 빼요.</li>
 </ol>
+<p class="small">직접 써 보지 않고 구매자 평가와 스펙으로 골라요. <a href="{{ root }}method/">거르는 방법</a></p>
 
 <h2>전체 비교 {{ pages|length }}개</h2>
+<details class="fold"><summary>이름으로 모두 보기</summary>
 <ul class="alllist">
-{% for p in pages %}<li data-k="{{ p.keyword }} {{ p.category }} {{ p.related_keywords|join(' ') }}"><a href="{{ root }}{{ p.slug }}/">{{ p.keyword|replace(" 추천","") }}</a> <span class="small">{{ p.sample_size }}개 중 {{ p.survivors|length }}개 남음</span></li>
-{% endfor %}</ul>
-<p class="small">직접 써 보지 않고 구매자 평가와 스펙으로 골라요. <a href="{{ root }}method/">거르는 방법</a></p>
+{% for p in pages|sort(attribute="label") %}<li data-k="{{ p.label }} {{ p.keyword }} {{ p.category }} {{ p.related_keywords|join(' ') }}"><a href="{{ root }}{{ p.slug }}/">{{ p.label }}</a> <span class="small">{{ p.count_line|safe }}</span></li>
+{% endfor %}</ul></details>
 <script>
 (function(){var q=document.getElementById('q'),r=document.getElementById('qres');if(!q)return;
 var items=[].slice.call(document.querySelectorAll('.alllist li'));
-q.addEventListener('input',function(){var v=q.value.trim();r.innerHTML='';if(!v)return;
-items.filter(function(li){return li.getAttribute('data-k').indexOf(v)>-1}).slice(0,6).forEach(function(li){r.appendChild(li.cloneNode(true))});
+function n(s){return s.replace(/\s+/g,'')}
+q.addEventListener('input',function(){var v=n(q.value);r.innerHTML='';if(!v)return;
+items.filter(function(li){return n(li.getAttribute('data-k')).indexOf(v)>-1}).slice(0,6).forEach(function(li){r.appendChild(li.cloneNode(true))});
 if(!r.children.length){r.innerHTML='<li class="small">아직 없는 제품이에요. 곧 늘어나요.</li>'}});})();
 </script>
 {% endblock %}

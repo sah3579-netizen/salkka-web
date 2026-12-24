@@ -1,18 +1,18 @@
 {% extends "base.html" %}
 {% block main %}
-<article>
-  <h1>많이 팔린 제품 {{ st.total }}개, 낮은 별점으로 거르면 몇 개가 남을까</h1>
+<article class="cmp">
+  <h1>인기 제품 {{ st.total }}개, 낮은 별점으로 거르면 몇 개가 남을까</h1>
   <p class="meta">살까말까 비교 페이지 {{ st.pages }}개를 자동으로 모은 숫자 · {{ today_ko }} 기준</p>
   <section class="answer" id="answer">
     <h2>결론</h2>
-    <p>판매 상위 제품 {{ st.total }}개의 낮은 별점 리뷰를 읽었더니 {{ st.survived }}개({{ st.rate }}%)만 남았어요. 뺀 제품 {{ st.excluded }}개 중 {{ st.safety }}개는 뺀 이유에 불꽃·스파크·감전·녹음 같은 안전 후기가 함께 적혀 있었어요. 많이 팔린다고 고장이나 안전 문제가 적은 건 아니었어요.</p>
+    <p>쿠팡에서 많이 팔리거나 네이버에서 후기가 많은 제품 {{ st.total }}개의 낮은 별점 리뷰를 읽었더니 {{ st.survived }}개({{ st.rate }}%)만 남았어요. 뺀 제품 {{ st.excluded }}개 중 {{ st.safety }}개는 뺀 이유에 불꽃·스파크·감전·녹음 같은 안전 후기가 함께 적혀 있었어요. 많이 팔린다고 고장이나 안전 문제가 적은 건 아니었어요.</p>
   </section>
   <section>
     <h2>분야별</h2>
-    <div class="tablewrap"><table>
-      <thead><tr><th>분야</th><th>본 제품</th><th>남은 제품</th><th>남은 비율</th><th>안전 후기로 뺀 제품</th></tr></thead>
+    <table class="ctable five">
+      <thead><tr><th>분야</th><th>본 것</th><th>남은 것</th><th>비율</th><th>안전 후기</th></tr></thead>
       <tbody>{% for c in st.by_cat %}<tr><td>{{ c.name }}</td><td>{{ c.total }}</td><td>{{ c.survived }}</td><td>{{ c.rate }}%</td><td>{{ c.safety }}</td></tr>{% endfor %}</tbody>
-    </table></div>
+    </table>
   </section>
   <section>
     <h2>안전 후기가 가장 많이 나온 비교</h2>
@@ -20,7 +20,7 @@
   </section>
   <section>
     <h2>어떻게 셌나요</h2>
-    <p>각 비교 페이지의 '본 제품 수'와 '남은 제품'을 더했어요. 안전 후기는 뺀 이유 문장에 불꽃·스파크·감전·화재·녹음·그을림·누전·차단기 같은 말이 들어간 제품을 셌어요(먹는 물건이 녹았다는 후기나 녹슮은 빼요). 자세한 기준은 <a href="{{ root }}method/">거르는 방법</a>에 있어요.</p>
+    <p>각 비교 페이지의 '본 제품 수'와 '남은 제품'을 더했어요. 안전 후기는 뺀 이유 문장에 불꽃·스파크·감전·화재·녹음·그을림·누전·차단기 같은 말이 들어간 제품을 셌어요(먹는 물건이 녹았다는 후기나 녹이 슨 것은 빼요).{% if st.dup %} 모델 번호가 같은 제품 {{ st.dup }}개는 두 페이지에 나와서 두 번 셌어요.{% endif %} 자세한 기준은 <a href="{{ root }}method/">거르는 방법</a>에 있어요.</p>
   </section>
 </article>
 {% endblock %}

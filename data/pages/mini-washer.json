@@ -9,7 +9,7 @@
   ],
   "title": "미니세탁기 추천 — 많이 팔린 6개 중 낮은 별점으로 거르고 남은 제품",
   "h1": "미니세탁기 추천: 많이 팔린 6개를 낮은 별점 리뷰로 걸렀어요",
-  "summary": "쿠팡에서 많이 팔린 미니세탁기 6개의 낮은 별점 리뷰를 읽고 걸러 2개가 남았어요. 마이디어 통돌이 3.8kg MAR03W38(17만 원대, 나쁜 리뷰 2.87%)과 삶음 코스가 있는 신일 3kg SWM-3750(32만 원대, 쿠팡·네이버를 합쳐 2.5%, 쿠팡만 보면 4.7%)이에요. 판매 1위 홈앤클린 무선 미니 세탁기는 나쁜 리뷰 12%에 고장 후기가 많아 빠졌고, 3만 원대 휴대용은 모두 빠졌어요.",
+  "summary": "쿠팡에서 많이 팔린 미니세탁기 6개의 낮은 별점 리뷰를 읽고 걸렀어요. 마이디어 통돌이 3.8kg MAR03W38(나쁜 리뷰 2.87%)과 삶음 코스가 있는 신일 3kg SWM-3750(쿠팡·네이버를 합쳐 2.5%)이 남았어요. 신일은 쿠팡만 보면 4.7%라 받자마자 새 제품인지 확인하세요. 판매 1위 홈앤클린 무선 미니 세탁기는 나쁜 리뷰 12%에 고장 후기가 많아 빠졌고, 3만 원대 휴대용은 모두 빠졌어요.",
   "as_of": "2026-12-13",
   "sample_size": 6,
   "survivors": [
@@ -19,10 +19,16 @@
       "model": "MAR03W38",
       "price": "17만 원대",
       "bad_ratio": "2.87% (1,081개 중 31개)",
-      "note": "고장 0건. 글 있는 나쁜 리뷰 8개는 세척력 약함 2, 찍힘·조립 어긋남·마감 3, 통 안 녹 자국 1, 나사 안 풀림 1, 급수 호스가 짧다 1. 심각 안전 0건",
+      "note": "고장 0건. 글 있는 나쁜 리뷰 8개는 세척력 약함 2, 찍힘·조립 어긋남·마감 3, 통 안 녹 자국 1, 나사 안 풀림 1, 급수 호스가 짧다 1이에요. 나쁜 후기 31개 중 글이 있는 게 8개뿐이라 표본이 적어요. 심각 안전 0건",
       "link": "",
       "link_code": "jtAq07jSof",
-      "image": "https://ads-partners.coupang.com/image1/8w8s8M197pqCJL6P836jIIUPL_4-jVIdFmLvlBhnV_XjLkjaCwDlBDz014gQ_SD1kKIQVJJ8xdB6Yb_z-lOL7TZ_iTlvgAFvSGHsaiQ9CoMQcY1snyK9YIqcYToPqcSc9LG9ZgmmvauTaGOjtwSgwbRv1uQe-pqKTvLpjGku-15wNxEzbV012OPAyT3iimHQxu-XgFuyiJslmyTThzPA0qlWsfCeTInszW-P8CAXEI9LhhBiA5-KD9UHp6YSmW2n166eqdIRNSGyl5wOKNOenxzXDExSiRT8-HnoMdGKG3Ui5XBcz5_jg7TBkABlqpDkOiwnejGOo2iHzYAPNMBqVRoHmlQtzI9DQO8Ih0JaTGbsy9jU0ML5GtkkDqY90H8CWOUlzf4mz815XS2YPnvUoFCkkYpCerDgrDoL2jdOGVliwPV9e22gQegUVZCuZcCPdsRvcX0vmLhJz01Tj8W-9k96bvaCqKKJmzYTsarFh21qDpPmQ1FoepL3F5qI-DGFIt0hEZ5poPHbbLgYcsE="
+      "image": "https://ads-partners.coupang.com/image1/8w8s8M197pqCJL6P836jIIUPL_4-jVIdFmLvlBhnV_XjLkjaCwDlBDz014gQ_SD1kKIQVJJ8xdB6Yb_z-lOL7TZ_iTlvgAFvSGHsaiQ9CoMQcY1snyK9YIqcYToPqcSc9LG9ZgmmvauTaGOjtwSgwbRv1uQe-pqKTvLpjGku-15wNxEzbV012OPAyT3iimHQxu-XgFuyiJslmyTThzPA0qlWsfCeTInszW-P8CAXEI9LhhBiA5-KD9UHp6YSmW2n166eqdIRNSGyl5wOKNOenxzXDExSiRT8-HnoMdGKG3Ui5XBcz5_jg7TBkABlqpDkOiwnejGOo2iHzYAPNMBqVRoHmlQtzI9DQO8Ih0JaTGbsy9jU0ML5GtkkDqY90H8CWOUlzf4mz815XS2YPnvUoFCkkYpCerDgrDoL2jdOGVliwPV9e22gQegUVZCuZcCPdsRvcX0vmLhJz01Tj8W-9k96bvaCqKKJmzYTsarFh21qDpPmQ1FoepL3F5qI-DGFIt0hEZ5poPHbbLgYcsE=",
+      "photo": "mini-washer-1.jpg",
+      "who": "작은 통돌이면 충분하면",
+      "good": [
+        "글이 있는 나쁜 후기 8개에 고장 이야기가 없었어요",
+        "남은 둘 중 더 싸요(12월 13일 17만 1,990원)"
+      ]
     },
     {
       "type": "3kg 삶음",
@@ -30,11 +36,17 @@
       "model": "SWM-3750",
       "price": "32만 원대",
       "bad_ratio": "2.5% (쿠팡·네이버 1,862개 중 47개)",
-      "note": "12월 24일에 남은 제품으로 옮겼어요. 처음에는 쿠팡 후기만 세어 4.7%(825개 중 39개)로 뺐는데, 같은 모델의 네이버 후기(1,037개 중 8개)까지 합치니 2.5%예요. 쿠팡만 보면 지금도 기준 3%를 넘고, 쿠팡 나쁜 리뷰는 39개 중 10개만 읽었어요. 읽은 내용은 쿠팡에서 중고 같은 물건 2, 부품·나사 누락 2, 급수 호스 짧음, 네이버에서 설치·AS 연결 어려움 3 등이에요. 쿠팡 10개와 네이버 8개를 읽었고 고장·안전 후기는 0건",
+      "note": "쿠팡에서 읽은 나쁜 후기 10개: 중고 같은 물건 2, 부품·나사 누락 2, 급수 호스가 짧음. 네이버 8개: 설치·AS 연결이 어렵다 3, 용량이 작다 1. 쿠팡만 보면 나쁜 후기가 4.7%로 더 많아요. 쿠팡 나쁜 후기는 39개 중 10개만 읽었어요. 고장·안전 후기 0건",
       "link": "",
       "link_code": "",
       "image": "",
-      "naver_link": "naver.me/GdTKmyHM"
+      "naver_link": "naver.me/GdTKmyHM",
+      "photo": "mini-washer-2.jpg",
+      "who": "속옷·행주를 삶아 빨려면",
+      "good": [
+        "삶음 코스가 있어요",
+        "읽은 나쁜 후기 18개(쿠팡 10·네이버 8)에 고장 이야기가 없었어요"
+      ]
     }
   ],
   "excluded_summary": "6개 중 2개가 남았고 4개는 뺐어요. 신일은 처음에 뺐다가 네이버 후기까지 합쳐 다시 세고 남겼어요. 6kg 방문설치 통돌이와 리뷰 200개 미만 제품은 보지 않았어요.",
@@ -60,7 +72,7 @@
       "reason": "나쁜 리뷰 비율 3% 초과"
     }
   ],
-  "picking_tip": "고르는 기준 (구매자 평가로 보면): 값이 먼저면 마이디어 3.8kg 통돌이(17만 원대), 삶아서 빨고 싶으면 신일 3kg(32만 원대)이에요. 신일은 쿠팡 쪽 불만이 더 많으니 받으면 새 제품인지, 나사·부품이 다 있는지 먼저 확인하세요. 3만 원대 휴대용(홈앤클린·FONOW·린보)은 나쁜 리뷰가 9.7~12%라 모두 빠졌어요. 두 제품 모두 급수 호스가 짧다는 후기가 있어 설치 자리까지 거리를 먼저 재 보세요.",
+  "picking_tip": "고르는 기준 (구매자 평가로 보면): 값이 먼저면 마이디어 3.8kg 통돌이, 삶아서 빨고 싶으면 신일 3kg이에요. 신일은 쿠팡 쪽 불만이 더 많으니 받으면 새 제품인지, 나사·부품이 다 있는지 먼저 확인하세요. 3만 원대 휴대용(홈앤클린·FONOW·린보)은 나쁜 리뷰가 9.7~12%라 모두 빠졌어요. 두 제품 모두 급수 호스가 짧다는 후기가 있어 설치 자리까지 거리를 먼저 재 보세요.",
   "faq": [
     {
       "q": "미니세탁기에서 가장 많은 불만은 뭐예요?",
@@ -93,14 +105,14 @@
   "lead_q": "미니세탁기 뭐 사야 해요? 고장 잘 나요?",
   "quotes": [
     {
-      "product": "홈앤클린 HS-588(탈락)",
+      "product": "홈앤클린 HS-588(뺌)",
       "text": "금방 고장나요",
-      "why": "읽은 나쁜 리뷰 10개 중 고장 3개"
+      "why": "읽은 나쁜 후기 10개 중 고장 3개"
     },
     {
-      "product": "홈앤클린 HS-588(탈락)",
+      "product": "홈앤클린 HS-588(뺌)",
       "text": "충전해도 오래가지 않고 멈춰요",
-      "why": "나쁜 리뷰 12.0%"
+      "why": "나쁜 후기 12.0%"
     }
   ],
   "check_before": [
@@ -110,5 +122,79 @@
     "세척력 — 약하다는 후기 2건",
     "무선 충전식은 충전·작동 멈춤 후기가 있는지",
     "용량 — 3만 원대 휴대용은 너무 작다는 불만"
+  ],
+  "types": {
+    "items": [
+      {
+        "name": "3kg대 통돌이",
+        "good": "수도에 연결하면 물 채우기·빨기·탈수를 알아서 해요",
+        "bad": "급수 호스가 짧다는 후기가 두 제품 모두 있어요",
+        "fit": "속옷·아기옷을 따로 빠는 집"
+      },
+      {
+        "name": "휴대용·접이식 (3만 원대)",
+        "good": "작고 싸서 화장실에 두고 써요",
+        "bad": "본 3개 모두 나쁜 후기가 9.7~12%였어요. 너무 작다, 금방 고장 났다는 말이 많아요",
+        "fit": "이번에는 권하지 않아요"
+      }
+    ]
+  },
+  "upkeep": [
+    "수도꼭지까지 거리를 먼저 재세요. 급수 호스가 짧다는 후기가 두 제품 모두 있어요",
+    "받은 날 찍힘과 나사·부품이 다 있는지 보세요. 마이디어는 찍힘·마감 3건, 신일은 부품·나사 누락 2건이 있었어요",
+    "다 쓰면 뚜껑을 열어 통을 말리세요. 안에 물이 남으면 냄새가 나요"
+  ],
+  "table": [
+    {
+      "n": "마이디어 통돌이 세탁기 3.8kg",
+      "p": "171,990원",
+      "b": "2.87%",
+      "bs": "1,081개 중 31개",
+      "f": "0%",
+      "fs": "글 있는 8개 중 0개",
+      "i": 0
+    },
+    {
+      "n": "신일 삶는 미니 세탁기 3kg",
+      "p": "329,000원",
+      "b": "2.5%",
+      "bs": "쿠팡·네이버 1,862개 중 47개",
+      "f": "0%",
+      "fs": "18개 중 0개",
+      "i": 1
+    },
+    {
+      "n": "홈앤클린 무선 충전식 미니 세탁기 HS-588",
+      "p": "28,600원",
+      "b": "12.0%",
+      "bs": "674개 중 81개",
+      "f": "30%",
+      "fs": "10개 중 3개",
+      "vs": "3% 넘음"
+    },
+    {
+      "n": "FONOW 10L 접이식 미니세탁기 RR-608",
+      "p": "35,900원",
+      "b": "11.1%",
+      "bs": "1,761개 중 195개",
+      "f": "-",
+      "vs": "3% 넘음"
+    },
+    {
+      "n": "비스카 미니 세탁기 3kg MR-H100WM",
+      "p": "69,800원",
+      "b": "13.9%",
+      "bs": "1,797개 중 249개",
+      "f": "-",
+      "vs": "3% 넘음"
+    },
+    {
+      "n": "린보 12L 미니 세탁기 F7906",
+      "p": "36,600원",
+      "b": "9.74%",
+      "bs": "421개 중 41개",
+      "f": "-",
+      "vs": "3% 넘음"
+    }
   ]
 }

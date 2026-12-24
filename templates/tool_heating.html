@@ -2,7 +2,7 @@
 {% block main %}
 <article>
 <h1>난방기구 전기요금 계산기: 하루 몇 시간 켜면 한 달 얼마 더 나올까</h1>
-<p class="small">기준: 한전 주택용 저압 누진 요금(일반 기간, 12월 포함) · 확인 {{ today_ko }}</p>
+<p class="small">기준: 한전 주택용 저압 누진 요금(일반 기간, 12월 포함) · 확인 {{ checked_ko }}</p>
 <div class="answer">
   <p><b>결론부터:</b> 같은 히터라도 우리 집이 원래 몇 kWh를 쓰는지에 따라 더 나오는 돈이 크게 달라요. 원래 사용량이 200kWh·400kWh 경계를 넘는 순간 1kWh 값이 약 1.8배·2.6배로 뛰기 때문이에요.</p>
 </div>
@@ -18,12 +18,12 @@
 <ul>
 <li>전력량요금: 200kWh 이하 120.0원 / 201~400kWh 214.6원 / 400kWh 초과 307.3원, 동계(12~2월) 1,000kWh 초과 736.2원</li>
 <li>기본요금: 200kWh 이하 910원 / 201~400kWh 1,600원 / 400kWh 초과 7,300원</li>
-<li>기후환경요금 9.0원/kWh, 연료비조정요금 +5.0원/kWh(2026년 4분기)</li>
+<li>기후환경요금 9.0원/kWh, 연료비조정요금 +5.0원/kWh(2026년 4분기·2027년 1분기, 한전이 12월 21일에 그대로 둔다고 발표)</li>
 <li>부가세 10%, 전력산업기반기금 3.7%(10원 미만 버림). 복지·대가족 할인은 빼고 계산해요.</li>
 </ul>
 <p class="small">요금 단가는 바뀔 수 있어요. 정확한 청구액은 한전 사이버지점에서 확인하세요.</p>
 {% if heat %}<h2>난방 제품 비교도 보세요</h2>
-<ul>{% for p in heat %}<li><a href="{{ root }}{{ p.slug }}/">{{ p.keyword }}</a> <span class="small">{{ p.sample_size }}개 중 {{ p.survivors|length }}개 남음</span></li>{% endfor %}</ul>{% endif %}
+<ul>{% for p in heat %}<li><a href="{{ root }}{{ p.slug }}/">{{ p.label }}</a> <span class="small">{{ p.count_line|safe }}</span></li>{% endfor %}</ul>{% endif %}
 </article>
 <script>
 (function(){

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block main %}
+{% from "_macros.html" import btns, photo, rcard %}
 {% macro sources_block() %}<section id="sources">
     <h2>참고한 실사용 후기</h2>
     <p class="small">남의 글은 옮기지 않고 요약만 했어요. 원문은 아래에서 보세요.</p>
@@ -7,138 +7,154 @@
     <ul>{% for r in p.sources %}<li><a href="{{ r.url }}" rel="nofollow noopener" target="_blank">{{ r.title }}</a> <span class="small">{{ r.month }}</span></li>{% endfor %}</ul>
     {% if p.sources_fold %}</details>{% endif %}
   </section>{% endmacro %}
-<article>
-  {% set shops = (p.survivors|map(attribute="shop")|select|list) + (p.survivors|map(attribute="shop2")|select|list) %}{% if shops %}<p class="ad">[광고] {% if "coupang" in shops %}{{ site.disclosure }} {% endif %}{% if "naver" in shops %}{{ site.naver_disclosure }}{% endif %}</p>{% endif %}
+{% block main %}
+{% set tiers = p.kind == 'tiers' %}{% set zero = not p.survivors %}
+<article class="cmp">
+  <p class="crumb"><a href="{{ root }}">살까말까</a>{% if p.hubs %} › <a href="{{ root }}c/{{ p.hubs[0].slug }}/">{{ p.hubs[0].crumb or p.category }}</a>{% endif %} › {{ p.name }}</p>
   <h1>{{ p.h1 }}</h1>
-  <p class="meta">데이터 기준일 <time datetime="{{ p.as_of }}">{{ p.as_of_ko }}</time> · {{ p.source_label or '쿠팡 판매 상위' }} {{ p.sample_size }}개 · 업데이트 {{ p.updated_ko }}</p>
+  <p class="meta">{{ p.how_line }}<br>후기 확인 <time datetime="{{ p.as_of }}">{{ p.as_of_ko }}</time>{% if p.updated != p.as_of %} · 고침 <time datetime="{{ p.updated }}">{{ p.updated_ko[6:] }}</time>{% endif %} · <a href="{{ root }}method/">방법</a></p>
+  {% if p.shops %}<p class="ad">[광고] {% if "coupang" in p.shops %}{{ site.disclosure }} {% endif %}{% if "naver" in p.shops %}{{ site.naver_disclosure }}{% endif %}</p>{% endif %}
 
   <section class="answer" id="answer">
-    <h2>결론</h2>
-    {% if p.lead_q %}<p class="leadq"><strong>{{ p.lead_q }}</strong></p>{% endif %}
-    {% if p.picks %}<ul class="picks">{% for k in p.picks %}{% set s = p.survivors[k.i] %}<li><span><b>{{ k.who }}</b><br>{{ k.what }}</span>{% if s.link %}<a class="buy" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">{{ '네이버' if s.shop == 'naver' else '쿠팡' }}에서 보기</a>{% endif %}</li>{% endfor %}</ul>
-    {% for t in p.answer_notes or [] %}<p>{{ t }}</p>{% endfor %}{% else %}<p>{{ p.summary }}</p>{% endif %}
-    {% set linked = p.survivors|selectattr("link")|list %}{% if linked and not p.picks %}<p class="buyrow">{% for s in linked[:2] %}<a class="buy big" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">{{ s.name|truncate(24, True, '…') }} 보기</a>{% endfor %}</p>{% endif %}
+    <h2>{% if zero %}결론: 이번엔 권할 제품이 없어요{% elif p.single %}결론{% else %}결론: 이렇게 고르면 돼요{% endif %}</h2>
+    {% if p.lead_q %}<p class="leadq">{{ p.lead_q }}</p>{% endif %}
+    {% if zero %}<p>{{ p.summary }}</p>{% endif %}
+    {% if p.single and p.answer_notes %}{% for t in p.answer_notes %}<p>{{ t }}</p>{% endfor %}{% endif %}
+    {% if p.sel %}{% if zero %}<p class="altsh"><b>대신 이런 제품은 남았어요</b></p>{% endif %}<ul class="picks">{% for s in p.sel %}<li>
+      {{ photo(s, 'pkimg', false) }}<div class="pkb"><span class="pkw">{{ s.who or s.type }}</span><b class="pkn">{{ s.name }}</b><span class="pkp"><b>{{ s.price_short }}</b>{% if s.long_n %}<br>{% else %} · {% endif %}<span class="nb">{{ s.num_short }}</span></span></div>{{ btns(s) }}
+    </li>{% endfor %}</ul>{% endif %}
+    {% if not zero and not p.single and not tiers and p.excluded %}<p class="drop">❌ 나머지 {{ p.excluded|length }}개는 고르지 않았어요. <a href="#excluded">이유 보기</a></p>{% endif %}
+    {% if p.single and p.answer_notes %}{% elif p.answer_notes %}{% for t in p.answer_notes %}<p>{{ t }}</p>{% endfor %}{% elif not zero %}<p>{{ p.brief }}</p>{% endif %}
   </section>
 
-  {% if p.fail_counts %}<section class="facts" id="fail-counts">
-    <h2>나쁜 리뷰 중 고장·불량 언급, 직접 센 숫자</h2>
-    <ul>{% for c in p.fail_counts %}<li><b>{{ c.name }}</b>{% if not c.kept %} <span class="small">({{ "보류" if c.hold else "탈락" }})</span>{% endif %} — 읽은 나쁜 리뷰 {{ c.n }}개 중 {% if c.approx %}약 {% endif %}{{ c.m }}개 ({{ (c.m * 100 / c.n)|round(1) }}%)</li>{% endfor %}</ul>
-    <p class="small">{{ p.as_of_ko }} 확인 · 세지 않은 제품은 적지 않았어요 · <a href="{{ root }}method/#count">어떻게 셌나요</a></p>
+  <nav class="toc" aria-label="바로 가기">{% if p.table or p.reasons %}<a href="#table">{{ '이유별 개수' if p.single else '비교표' }}</a>{% endif %}{% if p.sel %}<a href="#compare">{{ '제품 보기' if p.single else '하나씩 보기' }}</a>{% endif %}{% if p.types %}<a href="#types">종류 차이</a>{% endif %}{% if p.check_before %}<a href="#check">사기 전 확인</a>{% endif %}{% if p.upkeep %}<a href="#upkeep">드는 돈·관리</a>{% endif %}{% if p.official_test %}<a href="#official-test">{{ p.official_test.toc or (p.test_org ~ ' 시험') }}</a>{% endif %}<a href="#faq">질문</a></nav>
+
+  {% if p.table %}<section id="table">
+    <h2>{{ p.name }} {{ p.sample_size if not tiers else p.table|length }}개 한눈에 비교</h2>
+    <div class="tablewrap"><table class="ctable">
+      <thead><tr>{% for h in p.table_head %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for r in p.table %}<tr class="{{ 'keep' if r.keep else 'out' }}"><td><b>{{ r.n }}</b><span class="sub">{{ r.p }}</span></td>{% for c in r.c %}<td>{{ c[0] }}{% if c[1] %}<span class="sub">{{ c[1] }}</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table></div>
+    <p class="small">{{ p.table_note }}</p>
+  </section>{% endif %}
+  {% if p.reasons %}<section id="table">
+    <h2>{{ p.name }} 낮은 별점 이유별 개수</h2>
+    <div class="tablewrap"><table class="ctable rs">
+      <thead><tr><th>이유</th><th>개수</th></tr></thead>
+      <tbody>{% for r in p.reasons %}<tr><td><b>{{ r.n }}</b>{% if r.t %}<span class="sub">{{ r.t }}</span>{% endif %}</td><td>{{ r.c }}개</td></tr>{% endfor %}</tbody>
+    </table></div>
+    <p class="small">{{ p.reasons_note or (p.as_of_ko ~ ' 확인') }}</p>
   </section>{% endif %}
 
-  {% if p.kind == 'tiers' %}
-  <p class="tip"><strong>{{ p.review_note or ('협찬·체험단 글은 빼고 실제 사용 후기 ' ~ p.review_n ~ '건만 모아 비교했어요') }}</strong></p>
+  {% if tiers %}<p class="tip"><strong>{{ p.review_note or ('협찬·체험단 글은 빼고 실제 사용 후기 ' ~ p.review_n ~ '건만 모아 비교했어요') }}</strong></p>{% endif %}
   <section id="compare">
-    <h2>{{ p.name }} 가격대별로 볼게요</h2>
-    {% for t in p.tiers %}
-    <div class="tier">
-      <h3 class="tierh">{{ t.label }}{% if t.for_whom %} <span class="small">— {{ t.for_whom }}</span>{% endif %}</h3>
-      {% for s in t.models %}
-      <div class="post">
-        <h3 class="ptitle">{{ s.name }}{% if t.pick == loop.index0 or s.pick %} <span class="rank">이런 집엔 이것</span>{% endif %}</h3>
-        {% if s.image %}<p class="pfig"><img src="{{ s.image_src or s.image }}" onerror="this.style.display='none'" alt="{{ s.name }} {{ s.model }}" loading="lazy" width="300" height="300"></p>{% endif %}
-        <p class="pchips">{% if s.model %}<span class="small">모델 {{ s.model }}</span>{% endif %}<span class="chip2 price">{{ s.price }}</span></p>
-        {% if s.specs %}<p><span class="small">핵심 스펙</span> {{ s.specs }}</p>{% endif %}
-        {% if s.good %}<p>👍 <b>좋다는 말</b> — {{ s.good }}</p>{% endif %}
-        {% if s.bad %}<p class="pnote">👀 <b>아쉽다는 말</b> — {{ s.bad }}</p>{% endif %}
-        <p><span class="chip2 {% if s.fail_m and s.long_n and (s.fail_m / s.long_n) > 0.1 %}bad{% else %}good{% endif %}">{{ s.long_label or p.long_label or '3개월~1년 쓴 후기' }} {{ s.long_n }}건 중 고장 {{ s.fail_m }}건</span>{% if p.sources %} <span class="small"><a href="#sources">출처 후기 목록</a> · {{ p.as_of_ko }} 확인</span>{% endif %}</p>
-        {% if s.as_note %}<p><span class="small">AS 이야기</span> {{ s.as_note }}</p>{% endif %}
-        <p class="buyrow">{% if s.link %}<a class="buy" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">{{ s.link_label or '쿠팡에서 가격 보기' }}</a>{% if s.link2 %}<a class="buy alt" href="{{ s.link2 }}" rel="sponsored nofollow noopener" target="_blank">네이버에서 보기</a>{% endif %}{% else %}<span class="small">구매 링크 준비 중</span>{% endif %}</p>
-      </div>
-      {% endfor %}
-    </div>
-    {% endfor %}
-    <p class="small">가격은 {{ p.as_of_ko }} 기준이라 지금과 다를 수 있어요.</p>
-    {% if p.picking_tip %}<p class="tip">💡 {{ p.picking_tip }}</p>{% endif %}
-    {% if p.check_before %}<h3>사기 전에 확인할 것</h3>
-    <ul>{% for c in p.check_before %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}
-  </section>
-  {% if p.sources and not p.sources_fold %}{{ sources_block() }}{% endif %}
-  {% else %}
-  <section id="compare">
-    <h2>{% if p.single %}{{ p.name }}, 낮은 별점 이유{% else %}{{ p.name }} 남은 제품 {{ p.survivors|length }}개{% if p.survivors %}, 하나씩 볼게요{% endif %}{% endif %}</h2>
-    {% if not p.survivors %}
-    <p class="tip"><strong>이번에는 남은 제품이 없어요.</strong> {{ p.no_survivor_note }}</p>
-    {% else %}
+    <h2>{% if zero %}대신 볼 만한 제품{% elif p.single %}{{ p.name }} 자세히{% elif tiers %}{{ p.name }} 하나씩 볼게요{% else %}{{ p.name }} 남은 제품 {{ p.survivors|length }}개, {{ '자세히' if p.survivors|length == 1 else '하나씩' }} 볼게요{% endif %}</h2>
+    {% if zero and p.no_survivor_note %}<p>{{ p.no_survivor_note }}</p>{% endif %}
     <div class="posts">
-    {% for s in p.survivors %}
+    {% for s in p.sel %}
       <div class="post" id="p{{ loop.index }}">
-        <h3 class="ptitle">{{ loop.index }}. {{ s.name }}{% if loop.first and not p.single %} <span class="rank">추천</span>{% endif %}</h3>
-        {% if s.image %}<p class="pfig"><img src="{{ s.image_src or s.image }}" onerror="this.style.display='none'" alt="{{ s.name }} {{ s.model }}" loading="lazy" width="300" height="300"></p>{% endif %}
-        <p class="pchips"><span class="chip2">{{ s.type }}</span>{% if s.model %}<span class="small">모델 {{ s.model }}</span>{% endif %}</p>
-        <p>가격은 <b>{{ s.price }}</b>{% if '쿠팡)' in s.price %} 기준이에요{% else %} 정도예요{% endif %}.</p>
-        <p>낮은 별점 후기를 세어 보니 나쁜 리뷰 비율이 <b class="good">{{ s.bad_ratio }}</b>{% if p.single %}예요.{% else %}로, 기준(3%)보다 낮아 남았어요.{% endif %}</p>
+        <h3 class="ptitle">{% if not p.single and not tiers and not zero and p.survivors|length == 1 %}<span class="rank">남은 1개</span> {% endif %}{% if p.sel|length > 1 %}{{ loop.index }}. {% endif %}{{ s.name }}</h3>
+        {% if s.image_src %}<p class="pfig">{{ photo(s, 'big', not loop.first) }}</p>{% endif %}
+        {% if s.who %}<p class="who">👉 <b>{{ s.who }}</b></p>{% endif %}
+        <p class="pprice"><b>{{ s.price_short }}</b> <span class="small">{{ s.price_date }}{% if s.model %} · 모델 {{ s.model }}{% endif %}</span></p>
+        {% if s.specs %}<p class="spec">{{ s.specs }}</p>{% endif %}
+        <p class="nums">{% if s.long_n %}{{ s.long_label or p.long_label or '3개월~1년 쓴 후기' }} <b>{{ s.long_n }}건 중 고장 {{ s.fail_m }}건</b>{% else %}나쁜 후기 <b>{{ s.bad_ratio }}</b>{% if s.fail_line %}<br>{{ s.fail_line|safe }}{% endif %}{% endif %}</p>
         {% if s.caution %}<p class="caution"><strong>주의: {{ s.caution }}</strong></p>{% endif %}
-        <p class="pnote">👀 <b>아쉬운 점</b> — {{ s.note }}</p>
-        <p class="buyrow">{% if s.link %}<a class="buy" href="{{ s.link }}" rel="sponsored nofollow noopener" target="_blank">{{ s.link_label or '쿠팡에서 가격 보기' }}</a>{% if s.link2 %}<a class="buy alt" href="{{ s.link2 }}" rel="sponsored nofollow noopener" target="_blank">네이버에서 보기</a>{% endif %}{% else %}<span class="small">구매 링크 준비 중</span>{% endif %}</p>
+        {% if s.good_list %}<div class="pros"><p>👍 좋은 점</p><ul>{% for g in s.good_list %}<li>{{ g }}</li>{% endfor %}</ul></div>{% endif %}
+        {% if s.bad_list %}<div class="cons"><p>👎 아쉬운 점</p><ul>{% for g in s.bad_list %}<li>{{ g }}</li>{% endfor %}</ul></div>{% endif %}
+        {% if s.as_note %}<p class="asn">🔧 <b>AS 이야기</b> {{ s.as_note }}</p>{% endif %}
+        {{ btns(s) }}
+        {% if s.from_page %}<p class="small"><a href="{{ root }}{{ s.from_page.slug }}/">{{ s.from_page.keyword }} 전체 비교 보기</a></p>{% endif %}
       </div>
     {% endfor %}
     </div>
-    {% endif %}
-    <p class="small">가격은 {{ p.as_of_ko }} 기준이라 지금과 다를 수 있어요.</p>
-    <p class="tip">💡 {{ p.picking_tip }}</p>
-    {% if p.check_before %}<h3>사기 전에 확인할 것</h3>
-    <ul>{% for c in p.check_before %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}
+    {% if p.picking_tip %}<p class="tip">💡 {{ p.picking_tip }}</p>{% endif %}
+    <p class="small">가격은 적힌 날 확인한 값이라 지금과 다를 수 있어요.</p>
   </section>
+  {% if p.also_sel %}<section id="also">
+    <h2>다른 비교에서 남은 제품도 있어요</h2>
+    <p class="small">같은 기준으로 거르고 남은 제품이에요.</p>
+    <ul class="picks">{% for s in p.also_sel %}<li>{{ photo(s, 'pkimg', true) }}<div class="pkb"><span class="pkw">{{ s.who }}</span><b class="pkn">{{ s.name }}</b><span class="pkp"><b>{{ s.price_short }}</b>{% if s.long_n %}<br>{% else %} · {% endif %}<span class="nb">{{ s.num_short }}</span><br><a href="{{ root }}{{ s.from_page.slug }}/">{{ s.from_page.keyword }} 보기</a></span></div>{{ btns(s) }}</li>{% endfor %}</ul>
+  </section>{% endif %}
+  {% if tiers and p.sources and not p.sources_fold %}{{ sources_block() }}{% endif %}
 
   {% if p.types %}<section id="types">
-    <h2>{{ p.name }} 방식별로 뭐가 다를까요</h2>
-    <ul>{% for r in p.types['items'] %}<li><b>{{ r.name }}</b> — {{ r.good }}. 후기에서 나온 불만은 {{ r.bad }}. <b>{{ r.fit }}</b>에 맞아요.</li>{% endfor %}</ul>
+    <h2>{{ p.types.title or (p.name ~ ' 종류별로 뭐가 다를까요') }}</h2>
+    {% for r in p.types['items'] %}<div class="kind" data-type="1"><h3>{{ r.name }}</h3><p>👍 {{ r.good }}</p><p>👎 {{ r.bad }}</p>{% if r.fit %}<p class="fit"><b>{{ r.fit }}</b></p>{% endif %}</div>{% endfor %}
     {% if p.types.note %}<p class="small">{{ p.types.note }}</p>{% endif %}
   </section>{% endif %}
+
+  {% if p.check_before %}<section id="check">
+    <h2>사기 전에 확인하세요</h2>
+    <ul class="ck">{% for c in p.check_before %}<li>{{ c }}</li>{% endfor %}</ul>
+  </section>{% endif %}
+
+  {% if p.upkeep %}<section id="upkeep">
+    <h2>쓰는 동안 드는 돈과 관리</h2>
+    <ul>{% for c in p.upkeep %}<li>{{ c }}</li>{% endfor %}</ul>
+    {% if p.upkeep_src %}<p class="small">{{ p.upkeep_src.label or '안전 수칙 출처' }}: <a href="{{ p.upkeep_src.url }}" rel="nofollow noopener" target="_blank">{{ p.upkeep_src.title }}</a></p>{% endif %}
+    {% if p.power %}<p class="small">전기요금은 한 달 200~400kWh를 쓰는 집 기준 1kWh 약 260원(2026년 4분기·2027년 1분기, 부가세 포함)으로 계산했어요. <a href="{{ root }}tools/heating-cost/">우리 집 사용량으로 계산하기</a></p>{% endif %}
+  </section>{% endif %}
+
   {% if p.official_test %}{% set o = p.official_test %}<section id="official-test">
     <h2>{{ o.title }}</h2>
     <p>{{ o.intro }}</p>
-    <div class="tablewrap"><table><thead><tr>{% for h in o.head %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>{% for r in o.rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+    <div class="tablewrap"><table class="ctable otable"><thead><tr>{% for h in o.head %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>{% for r in o.rows %}<tr>{% for c in r %}<td>{% if c is string %}{{ c }}{% else %}{{ c[0] }}<span class="sub">{{ c[1] }}</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
     <p class="small">{{ o.note }}</p>
     <p class="small">출처: <a href="{{ o.source.url }}" rel="nofollow noopener" target="_blank">{{ o.source.title }}</a></p>
   </section>{% endif %}
 
-  {% if not p.single %}<section id="excluded">
-    {% set others = p.excluded|selectattr("other")|list %}<h2>{{ p.name }} {% if others %}고르지 않은 제품 {{ p.excluded|length }}개{% else %}단점·고장 후기로 뺀 제품{% endif %}</h2>
-    <p>{{ p.excluded_summary }}</p>
+  {% if p.single %}
+  {% if p.notfor %}<section id="notfor">
+    <h2>이런 분은 사지 마세요</h2>
+    <ul>{% for c in p.notfor %}<li>{{ c }}</li>{% endfor %}</ul>
+    <p class="small">{{ p.excluded_summary }}</p>
+  </section>{% else %}<p class="small">{{ p.excluded_summary }}</p>{% endif %}
+  {% elif not tiers %}<section id="excluded">
+    {% set others = p.excluded|selectattr("other")|list %}<h2>{% if others %}고르지 않은 {{ p.name }} {{ p.excluded|length }}개{% elif p.excluded %}뺀 {{ p.name }} {{ p.excluded|length }}개와 이유{% else %}뺀 제품은 없어요{% endif %}</h2>
+    <p>{{ p.excluded_summary }}{% if p.excluded %} <span class="small">고장 비율은 읽은 나쁜 후기 안에서 센 거예요.</span>{% endif %}</p>
+    {% if p.excluded|length > 3 %}<details class="fold exfold"><summary>제품마다 이유 보기 ({{ p.excluded|length }}개)</summary>{% endif %}
     {% if others %}{% set badones = p.excluded|rejectattr("other")|list %}
     <h3>{{ p.bad_heading or "나쁜 후기가 3%를 넘은 제품" }} {{ badones|length }}개</h3>
     <ul class="exlist">{% for e in badones %}<li><strong>{{ e.name }}</strong> <span class="chip2 bad">{{ e.badge or ("나쁜 후기 " ~ e.bad_ratio) }}</span><br><span class="exr">{{ e.reason }}{% if e.badge %} · 전체 중 나쁜 후기 {{ e.bad_ratio }}{% endif %}</span></li>{% endfor %}</ul>
     <h3>다른 이유로 고르지 않은 제품 {{ others|length }}개</h3>
     <ul class="exlist">{% for e in others %}<li><strong>{{ e.name }}</strong><br><span class="exr">{{ e.reason }} · 나쁜 후기 {{ e.bad_ratio }}</span></li>{% endfor %}</ul>
     {% elif p.excluded %}
-    <ul class="exlist">{% for e in p.excluded %}<li><strong>{{ e.name }}</strong>{% if e.bad_ratio and e.bad_ratio != '-' %} <span class="chip2 bad">나쁜 리뷰 {{ e.bad_ratio }}</span>{% endif %}<br><span class="exr">{{ e.reason }}</span></li>{% endfor %}</ul>
+    <ul class="exlist">{% for e in p.excluded %}<li><strong>{{ e.name }}</strong>{% if e.bad_ratio and e.bad_ratio != '-' %} <span class="chip2 bad">나쁜 후기 {{ e.bad_ratio }}</span>{% endif %}<br><span class="exr">{{ e.reason }}</span></li>{% endfor %}</ul>
     {% endif %}
+    {% if p.excluded|length > 3 %}</details>{% endif %}
     {% if p.refs %}<p class="small">근거 기사: {% for r in p.refs %}<a href="{{ r.url }}" rel="nofollow noopener" target="_blank">{{ r.title }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
-  </section>{% else %}<p class="small">{{ p.excluded_summary }}</p>{% endif %}
+  </section>{% endif %}
 
-  {% endif %}
-
-  {% if p.quotes %}
-  <section id="quotes">
-    <h2>{{ p.name }} 실제 나쁜 후기, 이런 말이 있었어요</h2>
-    <p class="small">구매자가 남긴 낮은 별점 후기 중 거르는 데 영향을 준 것을 짧게 옮겼어요.</p>
-    <ul>{% for q in p.quotes %}<li><strong>{{ q.product }}</strong>: “{{ q.text }}” — {{ q.why }}</li>{% endfor %}</ul>
-  </section>
-  {% endif %}
+  {% if p.quotes %}<section id="quotes">
+    <h2>실제 나쁜 후기, 이런 말이 있었어요</h2>
+    <p class="small">구매자가 남긴 낮은 별점 후기 중 거르는 데 영향을 준 것을 뜻을 살려 짧게 옮겼어요.</p>
+    <ul>{% for q in p.quotes %}<li>“{{ q.text }}”<span class="sub">{{ q.product }} · {{ q.why }}</span></li>{% endfor %}</ul>
+  </section>{% endif %}
 
   <section id="criteria">
     <h2>이렇게 걸렀어요</h2>
     <ol>{% for c in p.criteria %}<li>{{ c }}</li>{% endfor %}</ol>
+    <p class="small">직접 써 보지 않고 구매자 후기와 판매 페이지 정보로 골라요.</p>
   </section>
 
   <section id="faq">
-    <h2>자주 묻는 질문</h2>
+    <h2>{{ p.name }} 자주 묻는 질문</h2>
     {% for f in p.faq %}
     <h3>{{ f.q }}</h3>
     <p>{{ f.a }}</p>
     {% endfor %}
   </section>
 
-  {% if p.sources and p.sources_fold %}{{ sources_block() }}{% endif %}
-  {% if p.related %}
-  <section id="related">
-    <h2>같이 보면 좋은 비교</h2>
-    <ul>{% for q in p.related %}<li><a href="{{ root }}{{ q.slug }}/">{{ q.keyword }}</a></li>{% endfor %}</ul>
+  {% if p.sources and (p.sources_fold or not tiers) %}{{ sources_block() }}{% endif %}
+  {% if p.related %}<section id="related">
+    <h2>이어서 보면 좋은 비교</h2>
+    {% if p.vs_links %}<ul class="hlist vsl">{% for v in p.vs_links %}<li><a href="{{ root }}{{ v.slug }}/">{{ v.q }}</a></li>{% endfor %}</ul>{% endif %}
+    <div class="rgrid">{% for q in p.related %}{{ rcard(q, root) }}{% endfor %}</div>
     <p class="small">{% for hb in p.hubs %}<a href="{{ root }}c/{{ hb.slug }}/">{{ hb.h1 }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
-  </section>
-  {% endif %}
+  </section>{% endif %}
   {% if p.related_keywords %}<p class="small">함께 찾는 말: {{ p.related_keywords|join(", ") }}</p>{% endif %}
 </article>
-{% endblock %}
+{% if p.excluded and p.excluded|length > 3 %}<script>(function(){function o(){document.querySelectorAll('#excluded details').forEach(function(d){d.open=true})}
+document.querySelectorAll('a[href="#excluded"]').forEach(function(a){a.addEventListener('click',o)});if(location.hash==='#excluded')o()})()</script>
+{% endif %}{% endblock %}

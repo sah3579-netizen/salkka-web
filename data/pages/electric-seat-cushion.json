@@ -22,7 +22,13 @@
       "note": "전원선이 짧다 1건, 사이즈·옵션 헷갈림 3건. 심각 안전·고장 0건",
       "link": "",
       "link_code": "i4bqVZwGfQ",
-      "image": "https://ads-partners.coupang.com/image1/EWg4anb78dBc1WCzERmX8DL3-isW8GWFkRTHjfm48qk3Ezh2WqwhIN-OykyZOhrvXgXT8tOF9wjFmiNq1XmfWnEUlHBLewXZeb-PIZCKH1m8Z1bcFoMp15gDVFsR7kd14rAoOsE54vGkcJsIOFsdEp4WB4VUIJaByfo7E8PrHIFqeNR7D0WgIG3uyEvSuWbZcvnlNx0ZmKKioI-wmVcaYApg95SgNixdu5SMCrYE452xAFlG8NbTimQF5wh60GyEwsgaxHwB7IkkZisP0ekI4tR318_bE2B5fbQUXddh6Y-8lVJJTelUrBejAgF7bmz-CJCwwtSsYQ0ZQ1MYhwOKR9JOQPYuoIoy4CvYldaImuOEOV5Nm4t822oeU-wm_NyUphvVU3PgE0TYk1bZxN9NPutNicej3NFir7BOD22GOF-8Ob11PNxYs3M_fDptyXASz7sEU1i_h4ZX4m71zjwNstR6mXVF7CG3rvOwdWiZZPU6DBhihV38CkyPg-SZAIxYBqDXOR5-GYIO6rZyWllvd2YKH_6kWdjsS69Lq6594YaUizogZrOftYgjJlJ8oBhNbzhI7WwbhKHZNn2TjmtUI2kq9IdOpAs1DT1mClV9-g=="
+      "image": "https://ads-partners.coupang.com/image1/EWg4anb78dBc1WCzERmX8DL3-isW8GWFkRTHjfm48qk3Ezh2WqwhIN-OykyZOhrvXgXT8tOF9wjFmiNq1XmfWnEUlHBLewXZeb-PIZCKH1m8Z1bcFoMp15gDVFsR7kd14rAoOsE54vGkcJsIOFsdEp4WB4VUIJaByfo7E8PrHIFqeNR7D0WgIG3uyEvSuWbZcvnlNx0ZmKKioI-wmVcaYApg95SgNixdu5SMCrYE452xAFlG8NbTimQF5wh60GyEwsgaxHwB7IkkZisP0ekI4tR318_bE2B5fbQUXddh6Y-8lVJJTelUrBejAgF7bmz-CJCwwtSsYQ0ZQ1MYhwOKR9JOQPYuoIoy4CvYldaImuOEOV5Nm4t822oeU-wm_NyUphvVU3PgE0TYk1bZxN9NPutNicej3NFir7BOD22GOF-8Ob11PNxYs3M_fDptyXASz7sEU1i_h4ZX4m71zjwNstR6mXVF7CG3rvOwdWiZZPU6DBhihV38CkyPg-SZAIxYBqDXOR5-GYIO6rZyWllvd2YKH_6kWdjsS69Lq6594YaUizogZrOftYgjJlJ8oBhNbzhI7WwbhKHZNn2TjmtUI2kq9IdOpAs1DT1mClV9-g==",
+      "photo": "electric-seat-cushion-1.jpg",
+      "who": "사무실·식탁 의자를 데우려면",
+      "good": [
+        "콘센트에 꽂는 방식이라 USB 방석보다 따뜻해요",
+        "본 5개 중 나쁜 후기 비율이 가장 낮아요(2.6%)"
+      ]
     }
   ],
   "excluded_summary": "5개 중 1개가 남았고 4개는 뺐어요.",
@@ -61,6 +67,10 @@
     {
       "q": "전기방석 고장 잘 나요?",
       "a": "이번에 본 5개 중 HanilMedical 카본은 한 달~네 달 만에 고장이 반복됐다는 후기가 많았고, 교환품도 일주일 만에 고장 났다는 후기가 있었어요. 남은 한일의료기 눈꽃사슴은 고장 후기 0건이었어요."
+    },
+    {
+      "q": "전기방석 전기요금 많이 나와요?",
+      "a": "평균 40W로 하루 8시간 쓰면 한 달 약 9.6kWh예요. 한 달 200~400kWh를 쓰는 집이면 2,500원쯤 더 나와요."
     }
   ],
   "criteria": [
@@ -71,21 +81,21 @@
     "최고 별점에 지나치게 몰린(약 94% 이상) 제품은 보류",
     "냄새·소음 같은 불만은 탈락 계산에 넣지 않고 아쉬운 점으로만 적음"
   ],
-  "updated": "2026-12-16",
+  "updated": "2026-12-24",
   "lead_q": "전기방석 뭐 사야 해요? 타거나 고장 나지 않아요?",
   "quotes": [
     {
-      "product": "디누스 탄소(탈락)",
+      "product": "디누스 탄소(뺌)",
       "text": "구멍 날 만큼 탔다",
       "why": "심각 안전 후기"
     },
     {
-      "product": "디누스 탄소(탈락)",
+      "product": "디누스 탄소(뺌)",
       "text": "전기 흐르는 듯 따끔",
       "why": "따끔 후기 3건"
     },
     {
-      "product": "룰루아 LU-C301(탈락)",
+      "product": "룰루아 LU-C301(뺌)",
       "text": "최대로 해도 미지근",
       "why": "같은 불만 15건 이상"
     }
@@ -96,5 +106,136 @@
     "'탔다'·'따끔' 같은 전기 후기가 있는지",
     "USB형이면 충분히 따뜻한지(덜 따뜻하다는 후기)",
     "자동 꺼짐 시간"
-  ]
+  ],
+  "table": [
+    {
+      "n": "한일의료기 눈꽃사슴 전기방석 1인",
+      "p": "17,900원",
+      "b": "2.6%",
+      "bs": "383개 중 10개, 1·2·3인 옵션 합산",
+      "f": "0%",
+      "fs": "10개 중 0개",
+      "i": 0
+    },
+    {
+      "n": "디누스 탄소 전기방석",
+      "p": "24,190원",
+      "b": "2.7%",
+      "bs": "1,866개 중 50개",
+      "f": "-",
+      "vs": "안전 후기 4건"
+    },
+    {
+      "n": "비타그램 USB 온열방석",
+      "p": "9,500원",
+      "b": "8.2%",
+      "bs": "134개 중 11개",
+      "f": "-",
+      "vs": "3% 넘음"
+    },
+    {
+      "n": "HanilMedical 카본 45x45",
+      "p": "14,900원",
+      "b": "4.7%",
+      "bs": "748개 중 35개",
+      "f": "-",
+      "vs": "3% 넘음"
+    },
+    {
+      "n": "룰루아 LU-C301",
+      "p": "15,890원",
+      "b": "3.9%",
+      "bs": "984개 중 38개",
+      "f": "-",
+      "vs": "3% 넘음"
+    }
+  ],
+  "types": {
+    "items": [
+      {
+        "name": "콘센트형 (220V)",
+        "good": "USB형보다 따뜻해요",
+        "bad": "본 4개 중 3개를 뺐어요. ‘구멍 날 만큼 탔다’, 한 달~네 달 만에 고장 후기가 있었어요. 남은 제품도 전원선이 짧다는 말이 있어요",
+        "fit": "콘센트가 가까운 자리"
+      },
+      {
+        "name": "USB형",
+        "good": "1만 원 아래로 싸고 보조배터리로도 써요",
+        "bad": "비타그램은 ‘하나도 안 따뜻하다’, 3시간 자동 꺼짐 불만으로 나쁜 후기가 8.2%라 뺐어요",
+        "fit": "콘센트를 못 쓰는 자리"
+      }
+    ]
+  },
+  "upkeep": [
+    "접어 앉거나 접어서 보관하지 마세요. 열선이 상할 수 있어요",
+    "자리를 비울 때는 끄세요. 자동 꺼짐이 몇 시간인지 먼저 확인하세요",
+    "낮은 온도로 쓰고 맨살에 오래 닿지 않게 하세요. 저온 화상을 입을 수 있어요"
+  ],
+  "power": [
+    {
+      "name": "평균 40W로 도는 전기방석",
+      "w": 40,
+      "h": 8
+    }
+  ],
+  "upkeep_src": {
+    "title": "행정안전부 겨울철 전열기 화재 주의 안내(정책브리핑)",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148975999"
+  },
+  "display_name": "1인용 전기방석",
+  "official_test": {
+    "title": "사고 통계: 전기방석 사고의 절반은 불·과열이었어요",
+    "intro": "한국소비자원에 2020~2024년 들어온 전기방석 사고는 114건이고, 49.1%(56건)가 불·과열이었어요. 전기장판도 불·과열이 58.0%였고, 라텍스나 두꺼운 이불을 올려 두고 쓰다 불이 난 사례가 많았대요. 방석 위에 두꺼운 걸 덮어 두지 마세요.",
+    "head": [
+      "물건",
+      "5년 사고",
+      "불·과열",
+      "제품 불량"
+    ],
+    "rows": [
+      [
+        "전기장판·전기요",
+        "2,666건",
+        "58.0%",
+        "33.3%"
+      ],
+      [
+        "온수매트",
+        "684건",
+        "16.5%",
+        "60.7%"
+      ],
+      [
+        "전기히터(난로)",
+        "276건",
+        "40.9%",
+        "30.8%"
+      ],
+      [
+        "찜질기",
+        "168건",
+        "62.5%",
+        "13.7%"
+      ],
+      [
+        "전기온풍기",
+        "161건",
+        "34.2%",
+        "45.3%"
+      ],
+      [
+        "전기방석",
+        "114건",
+        "49.1%",
+        "5.3%"
+      ]
+    ],
+    "note": "한국소비자원 소비자위해감시시스템에 2020~2024년 들어온 사고예요. 많이 팔린 물건일수록 사고 수도 많아서, 사고 수가 많다고 더 위험하다는 뜻은 아니에요. 비율은 그 물건 사고 안에서 센 값이에요.",
+    "source": {
+      "title": "한국소비자원·공정거래위원회 겨울철 난방용품 소비자안전주의보 (2025.12.7)",
+      "url": "https://www.kca.go.kr/home/sub.do?menukey=4002&mode=view&no=1003973197"
+    },
+    "toc": "사고 통계",
+    "tail": "한국소비자원 사고 통계도 있어요."
+  }
 }

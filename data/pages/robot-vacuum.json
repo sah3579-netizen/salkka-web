@@ -23,7 +23,13 @@
       "note": "발매트·전선에 걸림, 센서·지그재그 불만, 소음. 고장은 '사자마자 인코더 에러' 1건. 심각 안전 0건",
       "link": "",
       "link_code": "i4bqV45yMu",
-      "image": "https://ads-partners.coupang.com/image1/oFxAlGZIyXNzJgiooAceTpfX4xYQBfTFo4HbIuohHl3xJtIt00DauC9CdPofuq0sNrQhEIJuo1PYCoFv1u4viaZpzqJ_BdVk6e_dB2wU85sYLuaPFcbfCoZey5it5AWQcpt5A1vO4yG9s_YUrO-neBDGkwoKYwe_k-qm7VWhM6ii5FtoDhEv1YGmaZOasUwfw7bgXbOz1isoIAiSxWXt2QgFf8kcAVeHOnRQsq-aUekaDX8sGyxntkdfkAVqpFr4FMU8nEGQs_S1iZrN0TLkGFz-MO8YPHbRH5t9SkzRgyHqk_CDOPMXhPBmtdyeSbTlTI8voQVKIW1TZCeHQmXmC47rw4R53BYNbI67EgFHdJy9L7P2LcQdeAZh3rjqTJko9a0NRDzTLL6-swyA-WP3BaqbrzcwaBzaE-Czuqk41gZ_tGjtwK797Nzp1f2fs__760fPcgOusHHbUSlj9kI_EoMi2P444lsKlyC0kwEfFe_RbLb9H0PB5ajTz7lkrLG-CU9_iE33hmDyVwk1CSG9keFDlZhXvBkhpyypjtbOq0Z5i_E="
+      "image": "https://ads-partners.coupang.com/image1/oFxAlGZIyXNzJgiooAceTpfX4xYQBfTFo4HbIuohHl3xJtIt00DauC9CdPofuq0sNrQhEIJuo1PYCoFv1u4viaZpzqJ_BdVk6e_dB2wU85sYLuaPFcbfCoZey5it5AWQcpt5A1vO4yG9s_YUrO-neBDGkwoKYwe_k-qm7VWhM6ii5FtoDhEv1YGmaZOasUwfw7bgXbOz1isoIAiSxWXt2QgFf8kcAVeHOnRQsq-aUekaDX8sGyxntkdfkAVqpFr4FMU8nEGQs_S1iZrN0TLkGFz-MO8YPHbRH5t9SkzRgyHqk_CDOPMXhPBmtdyeSbTlTI8voQVKIW1TZCeHQmXmC47rw4R53BYNbI67EgFHdJy9L7P2LcQdeAZh3rjqTJko9a0NRDzTLL6-swyA-WP3BaqbrzcwaBzaE-Czuqk41gZ_tGjtwK797Nzp1f2fs__760fPcgOusHHbUSlj9kI_EoMi2P444lsKlyC0kwEfFe_RbLb9H0PB5ajTz7lkrLG-CU9_iE33hmDyVwk1CSG9keFDlZhXvBkhpyypjtbOq0Z5i_E=",
+      "photo": "robot-vacuum-1.jpg",
+      "who": "싼 값에 흡입·물걸레를 한 번에 하려면",
+      "good": [
+        "흡입과 물걸레를 같이 해요",
+        "나쁜 후기 비율이 본 10만 원대 기본형 4개 중 가장 낮아요(1.4%)"
+      ]
     }
   ],
   "excluded_summary": "9개 중 1개가 남았고, 6개는 뺐고, 2개는 보류예요.",
@@ -61,7 +67,7 @@
     {
       "name": "홈리아 클린스테이션 (먼지 비움)",
       "bad_ratio": "0.8%",
-      "reason": "보류 — 최고 별점이 95%로 몰려 있음"
+      "reason": "보류 — 최고 별점이 95%로 몰려 있음. 네이버 후기로 본 ‘로봇청소기 비교’에서는 남았어요"
     },
     {
       "name": "프리티케어 L1 Pro (먼지 비움)",
@@ -82,6 +88,14 @@
     {
       "q": "로봇청소기에서 가장 많은 불만은 뭐예요?",
       "a": "집(충전대)을 못 찾고 계속 부딪힌다, 한두 달 만에 충전이 안 된다, 틈새에 끼인다는 후기가 많았어요."
+    },
+    {
+      "q": "30만 원 이하 로봇청소기 사도 돼요?",
+      "a": "본 9개 중 1개만 남았어요. 틴도우 BR151은 12만 원대이고 나쁜 후기가 1.4%예요. 발매트나 전선이 많은 집은 걸린다는 후기가 많으니, 바닥을 치워 둘 수 있을 때 맞아요."
+    },
+    {
+      "q": "로봇청소기 고장 나면 보상받을 수 있어요?",
+      "a": "한국소비자원에 제품 하자로 신청한 사람 가운데 환불·교환·수리로 합의된 건 56.5%였어요(2022년~2025년 6월). 하자인지 쓰는 사람 잘못인지 다툼이 많았대요. 이상이 보이면 바로 영상으로 찍어 두고 판매처에 알리세요."
     }
   ],
   "criteria": [
@@ -92,26 +106,26 @@
     "최고 별점에 지나치게 몰린(약 94% 이상) 제품은 보류",
     "냄새·소음 같은 불만은 탈락 계산에 넣지 않고 아쉬운 점으로만 적음"
   ],
-  "updated": "2026-12-14",
+  "updated": "2026-12-24",
   "lead_q": "30만 원 이하 로봇청소기 뭐 사야 해요?",
   "quotes": [
     {
-      "product": "프리티케어 C2(탈락)",
+      "product": "프리티케어 C2(뺌)",
       "text": "집 못 찾고 계속 부딪힘",
       "why": "나쁜 리뷰 3.2%로 기준 넘음"
     },
     {
-      "product": "틴도우 T12S(탈락)",
+      "product": "틴도우 T12S(뺌)",
       "text": "2개월 만에 충전 안 됨",
       "why": "나쁜 리뷰 3.2%, AS 불만"
     },
     {
-      "product": "에브리봇 엣지2(탈락)",
+      "product": "에브리봇 엣지2(뺌)",
       "text": "빨간불 에러로 멈춤",
       "why": "다시 세어 보니 고장 후기 29%"
     },
     {
-      "product": "틴도우 BR151(통과)",
+      "product": "틴도우 BR151(남음)",
       "text": "발매트·전선에 걸림",
       "why": "고장이 아닌 사용 불편이라 단점으로만"
     }
@@ -121,5 +135,185 @@
     "충전대(도크)로 스스로 돌아가는지 — '집 못 찾음' 후기가 흔해요",
     "소모품(브러시·필터)을 쉽게 살 수 있는지, AS 연결이 되는지",
     "먼지 자동 비움(클린스테이션)이 꼭 필요한지 — 이번엔 그 종류가 모두 빠졌어요"
-  ]
+  ],
+  "types": {
+    "items": [
+      {
+        "name": "기본형 (흡입+물걸레)",
+        "good": "10만 원대로 싸고 두 가지를 같이 해요",
+        "bad": "본 4개 중 3개를 뺐어요(나쁜 후기 3% 넘음). 발매트·전선에 걸린다는 말이 많아요",
+        "fit": "바닥에 물건이 적은 원룸"
+      },
+      {
+        "name": "먼지 자동 비움형",
+        "good": "먼지통을 자주 안 비워도 돼요",
+        "bad": "본 4개를 하나도 못 골랐어요. 2개는 나쁜 후기 3%를 넘었고, 2개는 별점이 한쪽에 몰려 보류했어요",
+        "fit": "매일 돌리는 집"
+      },
+      {
+        "name": "물걸레 전용",
+        "good": "바닥 물걸레질만 맡기기 좋아요",
+        "bad": "에브리봇 엣지2는 빨간불 에러·고장이 읽은 나쁜 후기의 29%라 뺐어요",
+        "fit": "청소기를 따로 쓰는 집"
+      }
+    ]
+  },
+  "upkeep": [
+    "돌리기 전에 전선과 발매트를 치우세요. 걸린다는 후기가 가장 많아요",
+    "브러시·필터·걸레는 갈아 줘야 해요. 소모품을 따로 파는지, 값이 얼마인지 먼저 보세요",
+    "충전대 둘레를 비워 두세요. ‘집을 못 찾는다’는 후기가 흔해요"
+  ],
+  "also": [
+    {
+      "page": "robot-vacuum-compare",
+      "i": 0,
+      "who": "걸레 빨기·말리기까지 맡기려면"
+    }
+  ],
+  "table": [
+    {
+      "n": "틴도우 로봇청소기",
+      "p": "124,060원",
+      "b": "1.4%",
+      "bs": "3,781개 중 53개",
+      "f": "2.5%",
+      "fs": "40개 중 1개",
+      "i": 0
+    },
+    {
+      "n": "에브리봇 엣지2 RS350 (물걸레 전용)",
+      "p": "299,000원",
+      "b": "1.6%",
+      "bs": "1,820개 중 29개",
+      "f": "29%",
+      "fs": "34개 중 10개",
+      "vs": "고장 많음"
+    },
+    {
+      "n": "프리티케어 C2",
+      "p": "121,900원",
+      "b": "3.2%",
+      "bs": "2,536개 중 82개",
+      "f": "-",
+      "vs": "3% 넘음"
+    },
+    {
+      "n": "틴도우 T12S",
+      "p": "132,790원",
+      "b": "3.2%",
+      "bs": "659개 중 21개",
+      "f": "-",
+      "vs": "3% 넘음"
+    },
+    {
+      "n": "샤오미 E10 B112",
+      "p": "167,800원",
+      "b": "8.4%",
+      "bs": "131개 중 11개",
+      "f": "-",
+      "vs": "3% 넘음"
+    },
+    {
+      "n": "틴도우 D10S Max (먼지 비움)",
+      "p": "276,900원",
+      "b": "3.7%",
+      "bs": "765개 중 28개",
+      "f": "-",
+      "vs": "3% 넘음"
+    },
+    {
+      "n": "마이디어 S8+ (먼지 비움)",
+      "p": "266,060원",
+      "b": "3.5%",
+      "bs": "171개 중 6개",
+      "f": "-",
+      "vs": "3% 넘음"
+    },
+    {
+      "n": "홈리아 클린스테이션 (먼지 비움)",
+      "p": "259,820원",
+      "b": "0.8%",
+      "bs": "2,039개 중 16개",
+      "f": "-",
+      "v": "➖ 보류",
+      "vs": "별점 쏠림"
+    },
+    {
+      "n": "프리티케어 L1 Pro (먼지 비움)",
+      "p": "239,000원",
+      "b": "1.0%",
+      "bs": "208개 중 2개",
+      "f": "-",
+      "v": "➖ 보류",
+      "vs": "별점 쏠림"
+    }
+  ],
+  "official_test": {
+    "title": "한국소비자원에 들어온 로봇청소기 고장, 무엇이 많았을까요",
+    "intro": "한국소비자원이 2022년부터 2025년 6월까지 들어온 로봇청소기 피해구제 신청 274건을 2025년 8월에 발표했어요. 204건(74.5%)이 제품 하자였어요. 지도를 못 그리거나 물건을 못 알아보는 센서 문제가 가장 많았고, 멈춤이 그다음이었어요. 하자로 신청한 사람 가운데 환불·교환·수리로 합의된 건 56.5%였어요.",
+    "head": [
+      "고장 내용",
+      "건수",
+      "비율"
+    ],
+    "rows": [
+      [
+        "지도·물건을 못 알아보는 센서 문제",
+        "42건",
+        "24.9%"
+      ],
+      [
+        "안 움직임·멈춤",
+        "30건",
+        "17.8%"
+      ],
+      [
+        "자동 급수·먼지 비움 같은 부가기능",
+        "29건",
+        "17.2%"
+      ],
+      [
+        "소음",
+        "20건",
+        "11.8%"
+      ],
+      [
+        "물 샘",
+        "18건",
+        "10.7%"
+      ],
+      [
+        "스테이션 불량",
+        "13건",
+        "7.7%"
+      ],
+      [
+        "배터리 불량",
+        "12건",
+        "7.1%"
+      ],
+      [
+        "바퀴 고장",
+        "10건",
+        "5.9%"
+      ],
+      [
+        "브러시 고장",
+        "10건",
+        "5.9%"
+      ],
+      [
+        "앱·와이파이 연결",
+        "9건",
+        "5.3%"
+      ]
+    ],
+    "note": "하자 내용이 확인된 169건을 나눈 값이고, 한 대에 고장이 여럿이면 겹쳐 셌어요. 흠집·흡입 불량 같은 나머지는 줄였어요. 회사별 숫자는 발표하지 않았어요.",
+    "source": {
+      "title": "한국소비자원 로봇청소기 피해예방주의보 (2025.8.12)",
+      "url": "https://www.kca.go.kr/home/sub.do?menukey=4002&mode=view&no=1003905732"
+    },
+    "toc": "고장 통계",
+    "tail": "한국소비자원 고장 통계도 있어요."
+  }
 }

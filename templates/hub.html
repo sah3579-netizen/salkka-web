@@ -1,14 +1,18 @@
 {% extends "base.html" %}
+{% from "_macros.html" import rcard %}
 {% block main %}
-<article>
+<article class="cmp">
+  <p class="crumb"><a href="{{ root }}">살까말까</a> › {{ hub.crumb or hub.h1 }}</p>
   <h1>{{ hub.h1 }}</h1>
-  <p>{{ hub.intro }}</p>
-  <ul class="list">
-  {% for p in hub.pages %}
-    <li><a href="{{ root }}{{ p.slug }}/"><strong>{{ p.keyword }}</strong></a> — {{ p.summary.split('. ')[0] }}.<br>
-      <span class="small">{% if p.survivors %}남은 제품: {{ p.survivors|map(attribute="name")|join(", ") }}{% else %}이번엔 남은 제품 없음{% endif %} · 기준일 {{ p.as_of_ko }}</span></li>
-  {% endfor %}
-  </ul>
+  <p class="hintro">{{ hub.intro }}</p>
+  <div class="rgrid hub">
+  {% for p in hub.pages %}{{ rcard(p, root) }}
+  {% endfor %}</div>
+  <section>
+    <h2>남은 제품 이름으로 보기</h2>
+    <ul class="hlist">{% for p in hub.pages %}<li><a href="{{ root }}{{ p.slug }}/"><b>{{ p.label }}</b></a><span class="sub">{% if p.survivors %}{{ p.survivors|map(attribute="name")|join(" · ") }}{% else %}이번엔 남은 제품 없음{% endif %} ({{ p.as_of_ko }} 확인)</span></li>
+    {% endfor %}</ul>
+  </section>
   <p class="small"><a href="{{ root }}method/">어떻게 걸렀나요</a></p>
 </article>
 {% endblock %}

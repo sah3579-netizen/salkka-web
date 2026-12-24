@@ -1,11 +1,13 @@
 [
  {
   "slug": "vs-heated-vs-ultrasonic-humidifier",
-  "page": "heated-humidifier",
+  "page": "humidifier",
   "a": 0,
   "b": 1,
   "q": "가열식 가습기 vs 초음파 가습기, 뭐가 나아요?",
-  "keyword": "가열식 초음파 가습기 차이"
+  "keyword": "가열식 초음파 가습기 차이",
+  "b_page": "kerif-humidifier",
+  "tip": "따뜻한 김이 필요하면 저온 가열식 케어미스트, 싸고 조용하게 쓰려면 초음파 케리프 AIR이에요. 가열식은 전기를 더 쓰고, 초음파는 물통을 자주 씻어야 해요. 초음파는 옆에 둔 공기청정기가 반응한다는 후기도 있어요."
  },
  {
   "slug": "vs-navien-vs-ilwol-water-mat",
@@ -19,9 +21,11 @@
   "slug": "vs-dry-vs-grind-food-waste",
   "page": "food-waste-disposer",
   "a": 0,
-  "b": 1,
+  "b": 0,
   "q": "음식물처리기 건조형 vs 분쇄형, 뭐가 나아요?",
-  "keyword": "음식물처리기 건조형 분쇄형 차이"
+  "keyword": "음식물처리기 건조형 분쇄형 차이",
+  "a_page": "food-waste-disposer-compare",
+  "tip": "이번에 본 건조형 5개는 고장 후기가 많아 모두 뺐어요. 공사 없이 놓고 쓰려면 미생물형 린클 이지, 싱크대에서 바로 갈아 버리려면 분쇄형 다센 베이직클린이 남았어요. 린클은 넣을 수 있는 음식이 까다롭고, 다센은 설치까지 오래 걸렸다는 후기가 있어요."
  },
  {
   "slug": "vs-samsung-3100-vs-5500",
@@ -131,9 +135,11 @@
   "slug": "vs-glass-5-5l-vs-mini-3l-air-fryer",
   "page": "air-fryer-compare",
   "a": 0,
-  "b": 1,
-  "q": "디온리 글라스 5.5L vs 쿠쿠 3L 미니 에어프라이어, 뭐가 나아요?",
-  "keyword": "유리 에어프라이어 미니 에어프라이어 차이"
+  "b": 0,
+  "q": "에어프라이어 5L vs 3L 미니, 뭐가 나아요?",
+  "keyword": "에어프라이어 5L 3L 차이",
+  "a_page": "air-fryer",
+  "tip": "2~3인이 쓰면 쿠첸 5L, 혼자 쓰면 쿠쿠 3L 미니예요. 둘 다 바스켓형이고 6만 원대예요. 쿠첸은 처음 탄내가 났다는 후기가, 쿠쿠는 완료음이 크다는 후기가 있어요."
  },
  {
   "slug": "vs-chain-vs-silicone-crampons",

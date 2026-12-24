@@ -1,0 +1,34 @@
+{
+  "설명": "이어서 보면 좋은 비교를 고르는 표. 같은 제품군(close)을 먼저, 같이 찾는 제품군(wide)을 그다음에 6개까지 보여 줘요. 새 페이지를 열 때 여기에 slug를 넣어요. 없으면 같은 모음에서 자동으로 골라요.",
+  "close": [
+    ["food-waste-disposer", "food-waste-disposer-compare", "reencle-easy"],
+    ["air-fryer", "air-fryer-compare", "air-fryer-1", "dionly-glass-air-fryer"],
+    ["water-heating-mat", "water-heating-mat-compare", "carbon-mat"],
+    ["humidifier", "heated-humidifier", "kerif-humidifier"],
+    ["cordless-vacuum", "cordless-vacuum-300k", "premium-cordless-vacuum"],
+    ["robot-vacuum", "robot-vacuum-compare", "premium-robot-vacuum"],
+    ["electric-heater", "heater-vs-fan-heater", "bathroom-heater", "office-foot-heater"],
+    ["clothes-dryer", "mini-dryer", "washer-dryer-combo"],
+    ["mini-washer", "underwear-washer"],
+    ["rice-cooker-1", "rice-cooker-6"],
+    ["countertop-dishwasher", "dishwasher-12-14"],
+    ["air-purifier", "small-air-purifier"],
+    ["rechargeable-hand-warmer", "rechargeable-hand-warmer-compare"],
+    ["toothbrush-sterilizer", "toothbrush-cup", "electric-toothbrush"],
+    ["christmas-tree", "wall-christmas-tree", "christmas-wreath", "advent-calendar"],
+    ["crampons", "snow-chain", "windshield-frost-cover"]
+  ],
+  "wide": [
+    ["heating-tent", "water-heating-mat", "electric-seat-cushion", "door-draft-stopper", "electric-heater", "carbon-mat", "bathroom-heater", "humidifier", "water-heating-mat-compare", "heater-vs-fan-heater", "office-foot-heater", "heated-humidifier"],
+    ["mens-winter-boots", "rechargeable-hand-warmer", "crampons", "anti-static-spray", "snow-chain", "rechargeable-hand-warmer-compare", "windshield-frost-cover"],
+    ["rice-cooker-6", "electric-kettle-1", "air-fryer", "capsule-coffee-machine", "electric-grill", "soy-milk-maker", "countertop-dishwasher", "dish-drying-mat", "food-waste-disposer", "rice-cooker-1", "air-fryer-1", "trash-bag-holder", "food-waste-disposer-compare", "dishwasher-12-14", "air-fryer-compare", "reencle-easy"],
+    ["cordless-vacuum", "robot-vacuum", "steam-cleaner", "lint-remover", "cordless-vacuum-300k", "robot-vacuum-compare", "premium-cordless-vacuum", "premium-robot-vacuum"],
+    ["mini-washer", "clothes-dryer", "clothes-care-styler", "underwear-washer", "mini-dryer", "dehumidifier", "lint-remover", "washer-dryer-combo", "anti-static-spray"],
+    ["air-purifier", "humidifier", "dehumidifier", "small-air-purifier", "kerif-humidifier"],
+    ["toothbrush-sterilizer", "toilet-seat-cover", "bathroom-heater", "auto-drain-cover", "toothbrush-cup", "hair-dryer", "electric-toothbrush"],
+    ["electric-shaver", "neck-massager", "hair-dryer", "bone-conduction-earphones", "capsule-coffee-machine", "rechargeable-hand-warmer", "electric-toothbrush"],
+    ["flat-plug-power-strip", "needle-threader", "rust-remover", "trash-bag-holder", "auto-drain-cover", "floor-noise-mat", "cat-house", "dish-drying-mat", "door-draft-stopper", "toilet-seat-cover"],
+    ["christmas-tree", "wall-christmas-tree", "advent-calendar", "christmas-wreath", "neck-massager", "electric-shaver", "flat-plug-power-strip"],
+    ["dishwasher-12-14", "clothes-care-styler", "premium-robot-vacuum", "premium-cordless-vacuum", "washer-dryer-combo", "clothes-dryer"]
+  ]
+}

@@ -17,12 +17,18 @@
       "type": "하루 하나 초콜릿",
       "name": "초콜릿 달력 디데이 285g",
       "model": "",
-      "price": "2만 원대",
+      "price": "24,900원 (2026년 12월 24일 쿠팡)",
       "bad_ratio": "0.7% (134개 중 1개)",
       "note": "나쁜 리뷰는 별점만 있고 글이 없었어요. 시즌 상품이라 리뷰 수가 100개 남짓이에요. 심각 후기 0건",
       "link": "",
-      "link_code": "",
-      "image": ""
+      "link_code": "i9Iuxcxsnk",
+      "image": "",
+      "photo": "advent-calendar-1.jpg",
+      "who": "하루 하나씩 초콜릿을 꺼내는 재미면",
+      "good": [
+        "하루 하나씩 여는 초콜릿 달력이에요(285g)",
+        "최고 별점이 89.6%이고 나쁜 후기는 134개 중 1개뿐이에요"
+      ]
     },
     {
       "type": "대용량",
@@ -33,7 +39,13 @@
       "note": "리뷰가 100개 아래라 근거는 적은 편이에요. 초콜릿이라 따뜻하면 녹을 수 있어요. 심각 후기 0건",
       "link": "",
       "link_code": "jtwRp3Rih2",
-      "image": "https://ads-partners.coupang.com/image1/N7QKEw7xK05gzpBANzWC4FAjM6j4BvvLrU88v1MGJW36-T_KGDZMSjPKPZjNVCu8uWj1bOuAAw-OPg-x678dnID_L9f-iaB32z5ch_qnHG93Es6P2F_FW_s0mmKzOCWspJq8kxtOms4OpOEN21B0kaMz-0iPvaeRZwLlV2O4_S2Yqg4FohHV9XIqcVLDRtT_hR-ULEsZwqfIOVZDxAmklkNcEAFoZ1fXRxkePMKwywys_eDZ-zR23xkCFMdRkhzwRTpjHlhHhgm8NY14cIExWdFRocVF0NN5ogHfdOetjlWAy6N-NCVbwlGe56ePoCLWvTqIvilojhTOib7GQcndE9KZmGgLy5TK2BLeK0RWx5AsEFIm8FvV1KFKMYgFsxxrYiVE8Nvs0mtyVZ863Ngmh--s4Geigr0hpbQJsIObfIp0CXNOtecpOmdVGz8TWL7R5LQBNi0MpL2TMAZMP0HC7956fT5E0rSlDUBHZmCo2bnLv_ZpiYMcBB6Nb6KjtEyA3pQg86EYIi31Loh4SNGH6JpXBKkULrnhba0h6roKMg=="
+      "image": "https://ads-partners.coupang.com/image1/N7QKEw7xK05gzpBANzWC4FAjM6j4BvvLrU88v1MGJW36-T_KGDZMSjPKPZjNVCu8uWj1bOuAAw-OPg-x678dnID_L9f-iaB32z5ch_qnHG93Es6P2F_FW_s0mmKzOCWspJq8kxtOms4OpOEN21B0kaMz-0iPvaeRZwLlV2O4_S2Yqg4FohHV9XIqcVLDRtT_hR-ULEsZwqfIOVZDxAmklkNcEAFoZ1fXRxkePMKwywys_eDZ-zR23xkCFMdRkhzwRTpjHlhHhgm8NY14cIExWdFRocVF0NN5ogHfdOetjlWAy6N-NCVbwlGe56ePoCLWvTqIvilojhTOib7GQcndE9KZmGgLy5TK2BLeK0RWx5AsEFIm8FvV1KFKMYgFsxxrYiVE8Nvs0mtyVZ863Ngmh--s4Geigr0hpbQJsIObfIp0CXNOtecpOmdVGz8TWL7R5LQBNi0MpL2TMAZMP0HC7956fT5E0rSlDUBHZmCo2bnLv_ZpiYMcBB6Nb6KjtEyA3pQg86EYIi31Loh4SNGH6JpXBKkULrnhba0h6roKMg==",
+      "photo": "advent-calendar-2.jpg",
+      "who": "양이 넉넉한 게 좋으면",
+      "good": [
+        "871g으로 초콜릿 달력 디데이(285g)의 세 배예요",
+        "비슷한 값이라 g당 값이 훨씬 싸요"
+      ]
     }
   ],
   "excluded_summary": "6개 중 2개가 남았고 4개는 뺐어요.",
@@ -72,6 +84,10 @@
     {
       "q": "초콜릿 달력 디데이와 스위트스페이스는 뭐가 달라요?",
       "a": "초콜릿 달력 디데이는 285g에 나쁜 리뷰 0.7%(134개 중 1개), 스위트스페이스는 871g 대용량에 1.1%(94개 중 1개)예요. 둘 다 2만 원대이고 시즌 상품이라 리뷰 수는 적어요."
+    },
+    {
+      "q": "어드벤트 캘린더 언제 사야 해요?",
+      "a": "12월 1일부터 하루 하나씩 여는 달력이라 11월 말까지 받는 게 좋아요. 늦게 사면 작년판이 섞여 있을 수 있으니 연도와 유통기한을 보세요."
     }
   ],
   "criteria": [
@@ -82,24 +98,113 @@
     "최고 별점에 지나치게 몰린(약 94% 이상) 제품은 보류",
     "냄새·소음 같은 불만은 탈락 계산에 넣지 않고 아쉬운 점으로만 적음"
   ],
-  "updated": "2026-12-19",
+  "updated": "2026-12-24",
   "lead_q": "어드벤트 캘린더 뭐 사야 해요? 초콜릿이 녹아서 오지 않아요?",
   "quotes": [
     {
-      "product": "오리온 과자세트 9종(판매 1위, 탈락)",
+      "product": "오리온 과자세트 9종(판매 1위, 뺌)",
       "text": "초코송이가 녹아 모양이 망가져 왔다",
       "why": "불량 17%"
     },
     {
-      "product": "카를라 75g(탈락)",
+      "product": "카를라 75g(뺌)",
       "text": "얇고 내용물이 싼 초콜릿",
       "why": "나쁜 리뷰 7.1%"
     }
   ],
   "check_before": [
+    "도착 날짜 — 12월 24일에 보니 12월 30일에 온다고 나왔어요. 크리스마스 전에 쓰려면 11월에 주문하세요",
     "배송 중 녹았다는 후기가 있는지",
     "올해 나온 제품인지(작년판이 섞여 있어요)",
     "용량(50g~871g까지 차이가 커요)",
     "12월 1일부터 쓸 거면 도착 날짜"
+  ],
+  "types": {
+    "title": "크기별로 뭐가 다를까요",
+    "items": [
+      {
+        "name": "초콜릿 달력 (50~285g)",
+        "good": "얇고 싸요. 하루 하나씩 여는 재미가 있어요",
+        "bad": "본 3개 중 2개를 뺐어요. ‘얇고 내용물이 싼 초콜릿’이라는 후기가 있었어요",
+        "fit": "아이 한 명에게 줄 선물"
+      },
+      {
+        "name": "대용량 (871g)",
+        "good": "양이 넉넉해 식구가 나눠 먹어요",
+        "bad": "후기가 100개가 안 돼 근거가 적어요",
+        "fit": "가족이 함께 여는 집"
+      },
+      {
+        "name": "과자 세트형",
+        "good": "여러 과자가 들어 있어요",
+        "bad": "판매 1위 오리온 세트는 ‘초코송이가 녹아 모양이 망가져 왔다’는 후기가 있어 뺐어요",
+        "fit": "이번에는 권하지 않아요"
+      }
+    ]
+  },
+  "upkeep": [
+    "초콜릿이라 받으면 바로 서늘한 곳에 두세요. 난방기 옆은 피하세요",
+    "12월 1일부터 쓰려면 11월 말까지 받아야 해요. 도착 날짜를 보고 주문하세요",
+    "작년판이 섞여 팔려요. 유통기한과 연도를 먼저 확인하세요"
+  ],
+  "table_head": [
+    "제품 · 가격",
+    "나쁜 후기",
+    "그중 불량",
+    "결과"
+  ],
+  "table": [
+    {
+      "n": "초콜릿 달력 디데이 285g",
+      "p": "24,120원",
+      "b": "0.7%",
+      "bs": "134개 중 1개",
+      "f": "-",
+      "fs": "글 없음",
+      "i": 0
+    },
+    {
+      "n": "스위트스페이스 크리스마스 캘린더 871g",
+      "p": "23,500원",
+      "b": "1.1%",
+      "bs": "94개 중 1개",
+      "f": "0%",
+      "fs": "1개 중 0개",
+      "i": 1
+    },
+    {
+      "n": "오리온 크리스마스 어드벤트 캘린더 과자세트 9종",
+      "p": "21,240원",
+      "b": "1.7%",
+      "bs": "351개 중 6개",
+      "f": "17%",
+      "fs": "6개 중 1개",
+      "vs": "녹아서 옴"
+    },
+    {
+      "n": "초콜릿 디데이 50g",
+      "p": "12,800원",
+      "b": "3.4%",
+      "bs": "118개 중 4개",
+      "f": "-",
+      "vs": "3% 넘음"
+    },
+    {
+      "n": "카를라 어드벤트 캘린더 75g",
+      "p": "15,290원",
+      "b": "7.1%",
+      "bs": "112개 중 8개",
+      "f": "0%",
+      "fs": "8개 중 0개",
+      "vs": "3% 넘음"
+    },
+    {
+      "n": "킨더 믹스 3D 하우스",
+      "p": "18,000원",
+      "b": "-",
+      "f": "-",
+      "v": "➖ 제외",
+      "vs": "작년판"
+    }
   ]
 }
