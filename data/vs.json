@@ -252,5 +252,23 @@
   "b": 1,
   "q": "필립스 SkinIQ 5000 vs 3000X 전기면도기, 뭐가 나아요?",
   "keyword": "필립스 면도기 5000 3000 차이"
+ },
+ {
+  "slug": "vs-dreame-l30s-vs-homelia-dustbot",
+  "page": "robot-vacuum-compare",
+  "a": 0,
+  "b": 1,
+  "q": "드리미 L30s Pro Ultra Heat vs 홈리아 더스트봇, 뭐가 나아요?",
+  "keyword": "드리미 L30s 홈리아 로봇청소기 차이",
+  "tip": "걸레 세척·건조까지 맡기려면 드리미 L30s, 먼지통 비우기만 자동이면 되면 홈리아 클린스테이션이에요. 바닥의 전선은 미리 정리해 두세요."
+ },
+ {
+  "slug": "vs-foot-warmer-vs-partition-heater",
+  "page": "office-foot-heater",
+  "a": 0,
+  "b": 1,
+  "q": "발난로 vs 파티션 히터, 뭐가 나아요?",
+  "keyword": "발난로 파티션 히터 차이",
+  "tip": "발바닥이 시리면 온아워, 책상 아래에서 다리 쪽을 데우려면 리웨이예요. 리웨이는 '안 따뜻하다'가 가장 많은 불만이라 큰 기대는 하지 마세요."
  }
 ]
