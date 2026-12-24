@@ -8,7 +8,7 @@
   {% if v.shops %}<p class="ad">[광고] {% if "coupang" in v.shops %}{{ site.disclosure }} {% endif %}{% if "naver" in v.shops %}{{ site.naver_disclosure }}{% endif %}</p>{% endif %}
   <section class="answer" id="answer">
     <h2>결론: 이런 분은 이쪽</h2>
-    <ul class="picks">{% for s in [v.A, v.B] %}<li>{{ photo(s, 'pkimg', false) }}<div class="pkb"><span class="pkw">{{ s.who or s.type }}</span><b class="pkn">{{ s.name }}</b><span class="pkp"><b>{{ s.price_short }}</b> · <span class="nb">{{ s.num_short }}</span></span></div>{{ btns(s) }}</li>{% endfor %}</ul>
+    <ul class="picks">{% for s in [v.A, v.B] %}<li>{{ photo(s, 'pkimg', false) }}<div class="pkb"><span class="pkw">{{ s.who or s.type }}</span><b class="pkn">{{ s.name }}</b><span class="pkp"><b>{{ s.price_short }}</b>&ensp;<span class="nb">{{ s.num_short }}</span></span></div>{{ btns(s) }}</li>{% endfor %}</ul>
     <p>{{ v.tip }}</p>
   </section>
   <section id="table">

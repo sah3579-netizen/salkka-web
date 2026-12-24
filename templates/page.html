@@ -21,7 +21,7 @@
     {% if zero %}<p>{{ p.summary }}</p>{% endif %}
     {% if p.single and p.answer_notes %}{% for t in p.answer_notes %}<p>{{ t }}</p>{% endfor %}{% endif %}
     {% if p.sel %}{% if zero %}<p class="altsh"><b>대신 이런 제품은 남았어요</b></p>{% endif %}<ul class="picks">{% for s in p.sel %}<li>
-      {{ photo(s, 'pkimg', false) }}<div class="pkb"><span class="pkw">{{ s.who or s.type }}</span><b class="pkn">{{ s.name }}</b><span class="pkp"><b>{{ s.price_short }}</b>{% if s.long_n %}<br>{% else %} · {% endif %}<span class="nb">{{ s.num_short }}</span></span></div>{{ btns(s) }}
+      {{ photo(s, 'pkimg', false) }}<div class="pkb"><span class="pkw">{{ s.who or s.type }}</span><b class="pkn">{{ s.name }}</b><span class="pkp"><b>{{ s.price_short }}</b>{% if s.long_n %}<br>{% else %}&ensp;{% endif %}<span class="nb">{{ s.num_short }}</span></span></div>{{ btns(s) }}
     </li>{% endfor %}</ul>{% endif %}
     {% if not zero and not p.single and not tiers and p.excluded %}<p class="drop">❌ 나머지 {{ p.excluded|length }}개는 고르지 않았어요. <a href="#excluded">이유 보기</a></p>{% endif %}
     {% if p.single and p.answer_notes %}{% elif p.answer_notes %}{% for t in p.answer_notes %}<p>{{ t }}</p>{% endfor %}{% elif not zero %}<p>{{ p.brief }}</p>{% endif %}
@@ -74,7 +74,7 @@
   {% if p.also_sel %}<section id="also">
     <h2>다른 비교에서 남은 제품도 있어요</h2>
     <p class="small">같은 기준으로 거르고 남은 제품이에요.</p>
-    <ul class="picks">{% for s in p.also_sel %}<li>{{ photo(s, 'pkimg', true) }}<div class="pkb"><span class="pkw">{{ s.who }}</span><b class="pkn">{{ s.name }}</b><span class="pkp"><b>{{ s.price_short }}</b>{% if s.long_n %}<br>{% else %} · {% endif %}<span class="nb">{{ s.num_short }}</span><br><a href="{{ root }}{{ s.from_page.slug }}/">{{ s.from_page.keyword }} 보기</a></span></div>{{ btns(s) }}</li>{% endfor %}</ul>
+    <ul class="picks">{% for s in p.also_sel %}<li>{{ photo(s, 'pkimg', true) }}<div class="pkb"><span class="pkw">{{ s.who }}</span><b class="pkn">{{ s.name }}</b><span class="pkp"><b>{{ s.price_short }}</b>{% if s.long_n %}<br>{% else %}&ensp;{% endif %}<span class="nb">{{ s.num_short }}</span><br><a href="{{ root }}{{ s.from_page.slug }}/">{{ s.from_page.keyword }} 보기</a></span></div>{{ btns(s) }}</li>{% endfor %}</ul>
   </section>{% endif %}
   {% if tiers and p.sources and not p.sources_fold %}{{ sources_block() }}{% endif %}
 

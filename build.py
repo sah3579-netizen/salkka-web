@@ -4,6 +4,8 @@ data/pages/*.json → _site/<slug>/index.html, 홈, 방법 페이지, sitemap.xm
 실행: python build.py  (필요: jinja2)
 """
 import datetime as dt
+import hashlib
+import html
 import re
 import json
 import pathlib
@@ -837,6 +839,15 @@ def main():
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
         + "</urlset>\n", encoding="utf-8")
+    # 쪽마다 글 지문을 남겨 두면, 배포 뒤 scripts/indexnow.py가 글이 정말 바뀐 쪽만 알림
+    # (12/24: 하루에 다섯 번 배포하며 같은 주소 백여 개를 매번 다시 알리고 있었음). 이어 볼 글 카드와 사진은 빼고 봄
+    def finger(u):
+        h = (OUT / u[len(base):] / "index.html").read_text(encoding="utf-8")
+        h = h[h.find("<main"):h.find("</main>")]
+        h = re.sub(r'<section id="(?:related|more)">.*?</section>|<script[^>]*>.*?</script>|<style[^>]*>.*?</style>', " ", h, flags=re.S)
+        return hashlib.sha1(re.sub(r"[\W_]+", "", html.unescape(re.sub(r"<[^>]+>", " ", h))).encode()).hexdigest()[:12]
+    (ROOT / "data" / "hashes.json").write_text(
+        json.dumps({u[len(base):].strip("/") or "/": finger(u) for u, _ in urls}, ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
     # AI 검색·답변용 크롤러를 명시적으로 허용
     bots = ["*", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "Google-Extended", "Googlebot",
             "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Bingbot", "Yeti"]

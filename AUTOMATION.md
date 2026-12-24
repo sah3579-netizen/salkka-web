@@ -9,6 +9,9 @@
 - `gh repo clone sah3579-netizen/salkka-web` 와 `gh repo clone sah3579-netizen/salkka-data` (이미 있으면 `git pull --rebase`).
 - `pip install --break-system-packages jinja2 markdown pillow beautifulsoup4 playwright` (없을 때만). 크롬은 `/usr/bin/google-chrome`을 써요.
 
+- **허브가 '급함'으로 깨운 추가 실행**이면 우편함에 적힌 일만 하고 끝내요. 옛 페이지 보강(2-1)과 A vs B 추가(2-2)는 13:37 실행에서만 해요(12/24에 추가 실행마다 2개씩 넣어 하루 10개가 됨).
+- 여러 곳에서 동시에 고칠 수 있어요. 올리기 직전에 `git fetch` 하고 새 커밋이 있으면 먼저 합친 뒤 빌드와 검사를 다시 돌려요.
+
 ## 1. 할 일 찾기
 1. `salkka-web/data/source_map.csv`를 읽어요. status: `done`(페이지 있음) · `skip`(만들지 않기로 함) · `backlog`(사용자 판단 대기, 손대지 않음) · `recount`(새 기준 재집계 오면 만듦).
    - `pending`(12/23, 전체 지시 #33): 만들었지만 허브 검수 PASS 전이라 `data/pending/<slug>.json`에 두고 사이트에는 안 나가요. 우편함에 PASS가 오면 `data/pages/`로 옮기고 `done`으로 바꿔 배포해요. '고칠 것'이면 고쳐서 다시 내요. 새 페이지는 모두 이 순서를 거쳐요.
@@ -27,7 +30,8 @@
 - A vs B(data/vs.json): 새 페이지에 남은 제품이 2개이고 종류가 뚜렷이 다르면(예: 건조형/분쇄형) 한 줄 추가해도 돼요. 새 사실은 넣지 않고 그 페이지 데이터만 씀.
 
 ## 1-1. 숙소 비교 갱신
-- `git clone --depth 1 --filter=blob:none --sparse https://github.com/sah3579-netizen/pungdeong-reels` → `git sparse-checkout set sites` (영상이 커서 sites만). 권한 오류(403)가 나면 `add_repo`(owner sah3579-netizen, repo pungdeong-reels, access read)를 부르고 나온 안내대로 다시 받아요. 그래도 안 되면 건너뛰고 기록만 남겨요. `sites/숙소.csv`가 `data/stays.csv`와 다르면 그대로 복사해요(내용은 고치지 않음, 풍덩이 관리). 빌드가 /stays/ 페이지를 만들어요.
+- `git clone --depth 1 --filter=blob:none --sparse https://github.com/sah3579-netizen/pungdeong-reels` → `git sparse-checkout set sites` (영상이 커서 sites만). 공개 저장소라 이 예약 작업에 붙어 있지 않아도 받아져요(12/24 확인). '연결이 없다'고 넘기지 말고 먼저 이 명령을 돌려 봐요. 그래도 권한 오류(403)가 나면 `add_repo`(owner sah3579-netizen, repo pungdeong-reels, access read)를 부르고 나온 안내대로 다시 받아요. 그래도 안 되면 건너뛰고 기록만 남겨요. `sites/숙소.csv`가 `data/stays.csv`와 다르면 그대로 복사해요(내용은 고치지 않음, 풍덩이 관리). 빌드가 /stays/ 페이지를 만들어요.
+- `data/hold/stays.html`이 있으면 숙소는 허브 검수 중이라 지금 공개된 판을 그대로 내보내는 거예요. 우편함이나 muse-hub 검수함/대장.md에 숙소 PASS가 오면 `git rm data/hold/stays.html` 하고 배포해요.
 
 - 숙소 사진(12/15 사용자 '숙소는 사진도 없고'): 새 숙소 번호마다 pungdeong-reels `blog/*/<번호>_1.png`(없으면 `_01`, 그것도 없으면 `_02`부터 탕이나 욕조가 보이는 한 장)를 405x506 비율로 잘라 `static/root/img/stays/<번호>.jpg`(품질 80)로 저장. 그 글 첫 줄에 "사진은 실제 사진 바탕 AI 이미지"가 있는 것만 써요. 풍덩 AI 이미지라 사이트가 'AI 이미지' 표시를 자동으로 붙여요. 사진이 없으면 건너뛰어요(카드는 글만).
   - 사진 고르기(12/24 허브 검수): **탕·욕조·풀이나 '핵심 시설' 칸에 적힌 것이 보이는 사진만** 써요(글에 실내 욕조라고 돼 있는데 야외 탕처럼 나온 그림은 쓰지 않아요). 빈 방·바닥·건물만 나온 사진은 쓰지 않아요(맞는 것이 없으면 사진 없이 둬요). 벽 안내문·현수막처럼 뭉개진 글씨가 나오면 그 부분을 잘라 내요. **이미 있는 `static/root/img/stays/*.jpg`는 다시 만들거나 덮어쓰지 않아요.** 사진 속 시설이 방 안이 아니라 같이 쓰는 곳이거나 따로 돈을 내는 곳이면 `data/stays_extra.json`의 `photo`에 한 줄을 적어요. 적힌 값이 욕조 없는 방 값이면 같은 파일에 `kind`를 `public`으로 적어요.
@@ -74,8 +78,8 @@
 - 재집계로 판정이 바뀌면 그 페이지에서 한꺼번에 고쳐요: summary · survivors/excluded · table · picking_tip · faq · answer_notes · excluded_summary. 그리고 빌드에서 'vs 건너뜀'이 나오면 data/vs.json의 a·b(다른 페이지 제품은 a_page·b_page와 tip)를 고쳐요.
 - `updated`는 내용을 고친 날로 바꿔요.
 
-## 2-2. A vs B 페이지 늘리기 (12/15 사용자 'ㄱㄱ', 매 실행 2개)
-- `data/vs.json`에 매 실행 최대 2줄 추가. 후보 = 남은 제품이 2개 이상이고 아직 vs.json에 없는 페이지. 같은 날 2-1에서 보강한 페이지(quotes·check_before 있음)를 먼저 골라요.
+## 2-2. A vs B 페이지 늘리기 (12/15 사용자 'ㄱㄱ', 하루 2개)
+- `data/vs.json`에 **하루에** 최대 2줄 추가(추가 실행까지 합쳐서). `git log --since=midnight -p -- data/vs.json`에 오늘 넣은 줄이 2개 있으면 더 넣지 않아요. 후보 = 남은 제품이 2개 이상이고 아직 vs.json에 없는 페이지. 같은 날 2-1에서 보강한 페이지(quotes·check_before 있음)를 먼저 골라요.
 - 고르는 쌍: 종류가 다른 두 제품(예: 롤매트 vs 퍼즐매트, 가열식 vs 초음파)이 1순위 — 사람들이 AI에 "A vs B 뭐가 나아요?"로 묻는 모양. 종류가 같으면 가격대가 다른 두 제품.
 - 줄 모양: {"slug":"vs-<영어-하이픈>","page":"<slug>","a":<남은 제품 번호>,"b":<번호>,"q":"<A> vs <B>, 뭐가 나아요?","keyword":"<A B 차이> 형태"}. 숫자·결론은 빌드가 그 페이지 데이터에서 가져와요(새로 쓰지 않음).
 - 한 페이지에서 vs는 1개까지. 후보가 없으면 건너뛰어요. 결정 기록에 'vs N개(slug…)'.
@@ -96,7 +100,7 @@
   Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
   Claude-Session: <이 실행의 세션 주소>
   ```
-- `git push`하면 GitHub Actions가 배포하고 IndexNow(Bing·네이버)까지 자동으로 보내요(오늘 `updated`인 페이지 모두, 20쪽이 넘으면 모음·A vs B까지). 구글 색인 요청은 사람이 하거나 사이트맵으로 자연히 돼요.
+- `git push`하면 GitHub Actions가 배포하고 IndexNow(Bing·네이버)까지 자동으로 보내요. 글이 정말 바뀐 쪽만 알려요(12/24부터). 빌드가 `data/hashes.json`(쪽마다 글 지문)을 새로 쓰니 **올리기 전에 꼭 빌드하고 이 파일도 같이 커밋**해요. 배포는 하루 한두 번으로 모아서 해요. 구글 색인 요청은 사람이 하거나 사이트맵으로 자연히 돼요.
 - 배포 결과 확인: `gh run list -R sah3579-netizen/salkka-web -L 1` 이 success인지.
 
 ## 4. 사진·링크 요청
