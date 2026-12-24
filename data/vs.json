@@ -230,5 +230,21 @@
   "b": 1,
   "q": "펠트 큐브 vs 바구니형 고양이 숨숨집, 뭐가 나아요?",
   "keyword": "고양이 숨숨집 펠트 바구니 차이"
+ },
+ {
+  "slug": "vs-dryer-21kg-vs-washer-dryer-onebody",
+  "page": "clothes-dryer",
+  "a": 1,
+  "b": 2,
+  "q": "단독 건조기 vs 세탁건조 원바디, 뭐가 나아요?",
+  "keyword": "건조기 원바디 차이"
+ },
+ {
+  "slug": "vs-philips-5000-vs-3000x-shaver",
+  "page": "electric-shaver",
+  "a": 0,
+  "b": 1,
+  "q": "필립스 SkinIQ 5000 vs 3000X 전기면도기, 뭐가 나아요?",
+  "keyword": "필립스 면도기 5000 3000 차이"
  }
 ]

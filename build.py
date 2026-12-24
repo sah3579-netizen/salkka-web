@@ -279,6 +279,7 @@ def main():
         url = f"{base}{p['slug']}/"
         t, d = seo_title_desc(p)
         d = p.get("seo_desc") or d
+        t = p.get("seo_title") or t
         if p.get("kind") != "tiers":
             p["fail_counts"] = fail_counts(p)
         render("page.html", OUT / p["slug"] / "index.html", p=p, root="../", title=t,
