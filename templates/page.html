@@ -75,7 +75,7 @@
   </section>
   {% if p.more %}<section id="passed">
     <h2>이것도 기준은 통과했어요</h2>
-    <p class="small">위 제품이 안 맞을 때 볼 {{ p.more|length }}개예요. 가격은 {{ p.as_of_ko }} 값이에요.</p>
+    <p class="small">위 제품이 안 맞을 때 볼 {{ p.more|length }}개예요. {{ p.more_when }}</p>
     <ul class="exlist">{% for s in p.more %}<li id="p{{ s.no }}"><strong>{{ s.name }}</strong> <span class="nb">{{ s.price_short }}</span><br><span class="chip2">{{ s.num_short }}</span>{% if s.k1 %} <span class="chip2">{{ s.k1 }}</span>{% endif %}{% if s.good_list %}<br><span class="exr">👍 {{ s.good_list|join(". ") }}</span>{% endif %}{% if s.bad_list %}<br><span class="exr">👎 {{ s.bad_list|join(". ") }}</span>{% endif %}{% if s.caution %}<br><strong class="exr">주의: {{ s.caution }}</strong>{% endif %}{% if s.link %}{{ btns(s) }}{% endif %}</li>{% endfor %}</ul>
   </section>{% endif %}
   {% if p.also_sel %}<section id="also">

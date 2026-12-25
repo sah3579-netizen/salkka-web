@@ -72,16 +72,17 @@
       "type": "9kg",
       "name": "삼성 인버터 건조기 9kg",
       "model": "DV90T5440KW",
-      "price": "969,000원",
+      "price": "969,000원 (2026년 12월 25일 네이버)",
       "bad_ratio": "0.30% (1,330개 중 4개)",
       "note": "나쁜 후기 4개 중 2개가 고장이에요: 물 샘 1(‘물이 새서 부엌이 물바다’), 도어 분리 1",
       "link": "",
       "link_code": "",
-      "image": "",
+      "image": "https://shop-phinf.pstatic.net/20260714_42/1783995907967wRSj1_JPEG/118128718101165453_1106487322.jpg",
       "good": [
         "남은 넷 중 가장 싸요(12월 16일 96만 9,000원)"
       ],
-      "pick": false
+      "pick": false,
+      "naver_link": "naver.me/Gah3vJOA"
     }
   ],
   "source_label": "네이버 후기 많은 순",

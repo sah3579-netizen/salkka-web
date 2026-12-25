@@ -55,28 +55,30 @@
       "type": "접이식 분리수거대",
       "name": "위드이랑 접이식 분리수거대",
       "model": "",
-      "price": "10,900원",
+      "price": "10,900원 (2026년 12월 25일 네이버)",
       "bad_ratio": "2개 (283개 중)",
       "note": "나쁜 후기 2개는 작다 1, 힘이 없다 1이에요",
       "link": "",
       "link_code": "",
-      "image": "",
+      "image": "https://shop-phinf.pstatic.net/20230313_76/1678686086151Jpwd0_JPEG/79821984854670798_665228728.jpg",
       "good": [
         "본 5개 중 두 번째로 후기가 많아요(283개)"
       ],
-      "pick": false
+      "pick": false,
+      "naver_link": "naver.me/IGs8LPpQ"
     },
     {
       "type": "거치대 3L",
       "name": "나사리빙 음식물거치대 3L",
       "model": "",
-      "price": "8,900원",
+      "price": "8,900원 (2026년 12월 25일 네이버)",
       "bad_ratio": "1개 (64개 중)",
       "note": "하나뿐인 나쁜 후기가 힘이 없고 뚜껑이 안 닫힌다는 내용이에요. 전체 후기가 64개로 적어요",
       "link": "",
       "link_code": "",
-      "image": "",
-      "pick": false
+      "image": "https://shop-phinf.pstatic.net/20220712_141/1657593853945m85pr_JPEG/58729687766626612_2096545045.jpg",
+      "pick": false,
+      "naver_link": "naver.me/5p0pMXL0"
     }
   ],
   "excluded_summary": "5개 중 4개가 남았어요. 후기가 가장 많은 달팽이리빙 푸벨드마망은 밀폐가 안 돼 벌레가 생겼다는 후기 3개와 스프링 고장 1개로 1,000개당 3.1개라 뺐어요.",

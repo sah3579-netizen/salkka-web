@@ -55,28 +55,30 @@
       "type": "스텐",
       "name": "간편한 일상 스텐 거꾸로 양치컵",
       "model": "",
-      "price": "5,900원",
+      "price": "5,900원 (2026년 12월 25일 네이버)",
       "bad_ratio": "0.2% (3,039개 중 6개)",
       "note": "나쁜 후기 6개 중 3개가 떨어졌다는 내용이에요",
       "link": "",
       "link_code": "",
-      "image": "",
+      "image": "https://shop-phinf.pstatic.net/20260102_174/1767331507367IFSeC_PNG/101464279663688178_995882147.png",
       "good": [
         "본 8개 중 후기가 가장 많아요(3,039개)"
       ],
-      "pick": false
+      "pick": false,
+      "naver_link": "naver.me/xwoHPh6L"
     },
     {
       "type": "자석 · 경계선",
       "name": "가사의 시간 자석 거꾸로 양치컵",
       "model": "",
-      "price": "5,400원",
+      "price": "5,400원 (2026년 12월 25일 네이버)",
       "bad_ratio": "0.43% (2,534개 중 11개)",
       "note": "나쁜 후기 11개 중 5개가 떨어짐·자석 약함이에요. 기준(1,000개당 2개)에 걸친 경계선이에요",
       "link": "",
       "link_code": "",
-      "image": "",
-      "pick": false
+      "image": "https://shop-phinf.pstatic.net/20221108_53/1667885054083kQgGz_JPEG/69020949805457964_128093589.jpg",
+      "pick": false,
+      "naver_link": "naver.me/Gy3BU2Ni"
     }
   ],
   "source_label": "네이버 화제 제품",

@@ -610,6 +610,9 @@ def main():
         p["desc"] = d
         p["sel"] = [s for s in p["survivors"] if s.get("pick") is not False]  # 먼저 볼 제품. pick이 false면 '이것도 기준은 통과했어요'에 짧게
         p["more"] = [s for s in p["survivors"] if s.get("pick") is False]
+        ds = sorted({tuple(map(int, m.groups())) for s in p["more"] for m in [re.search(r"(\d{4})년 (\d+)월 (\d+)일", s.get("price_date") or "")] if m})  # 짧은 목록 가격을 확인한 날
+        dk = [f"{y}년 {m}월 {d}일" for y, m, d in ds]
+        p["more_when"] = f"가격은 {dk[0]} 값이에요." if len(dk) == 1 else f"가격은 {dk[0]}~{dk[-1][6:]}에 확인한 값이에요." if dk else ""
         for i, s in enumerate(p["survivors"]):
             s["no"] = i + 1
         if not p["survivors"]:  # 모두 뺀 페이지: 다른 페이지에서 남은 제품을 대신 보여 줌

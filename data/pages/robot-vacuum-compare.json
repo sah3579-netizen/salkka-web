@@ -72,43 +72,46 @@
       "type": "고급형",
       "name": "로보락 Qrevo Curv 2 Flow",
       "model": "",
-      "price": "799,000원",
+      "price": "799,000원 (2026년 12월 25일 네이버)",
       "bad_ratio": "0.5% (3,516개 중 18개)",
       "note": "나쁜 후기 18개 중 2개가 충전 오류·바로 방전이에요",
       "link": "",
       "link_code": "",
-      "image": "",
+      "image": "https://shop-phinf.pstatic.net/20261028_181/17931675382322w5IR_JPEG/18934312333475274_1265033991.jpg",
       "good": [
         "나쁜 후기가 3,516개 중 18개(0.5%)예요"
       ],
-      "pick": false
+      "pick": false,
+      "naver_link": "naver.me/GLhq6FKZ"
     },
     {
       "type": "고급형 · 경계선",
       "name": "드리미 L40s Pro Ultra",
       "model": "",
-      "price": "679,000원",
+      "price": "699,000원 (2026년 12월 25일 네이버)",
       "bad_ratio": "0.5% (3,676개 중 19개)",
       "note": "나쁜 후기 19개 중 약 7개가 처음부터 작동 안 됨·센서 오류·바퀴 빠짐이에요. 기준(1,000개당 2개)에 가까운 경계선이에요",
       "link": "",
       "link_code": "",
-      "image": "",
+      "image": "https://shop-phinf.pstatic.net/20261016_139/1792112055551gNwAJ_JPEG/6821954357512372_940039842.jpg",
       "good": [
         "본 8개 중 후기가 가장 많아요(3,676개)"
       ],
-      "pick": false
+      "pick": false,
+      "naver_link": "naver.me/xD8hlDJb"
     },
     {
       "type": "고급형 · 경계선",
       "name": "드리미 L10s Ultra Gen3",
       "model": "",
-      "price": "549,000원",
+      "price": "549,000원 (2026년 12월 25일 네이버)",
       "bad_ratio": "0.4% (2,539개 중 11개)",
       "note": "나쁜 후기 11개 중 약 5개가 메인브러시 에러·솔·걸레 작동 안 함·자주 멈춤이에요. 기준(1,000개당 2개)에 걸친 경계선이에요",
       "link": "",
       "link_code": "",
-      "image": "",
-      "pick": false
+      "image": "https://shop-phinf.pstatic.net/20261016_15/1792112227331sQLQu_JPEG/55093330112441086_2136869140.jpg",
+      "pick": false,
+      "naver_link": "naver.me/xxorFio7"
     }
   ],
   "excluded_summary": "8개 중 6개가 남았고 2개는 고장 후기가 1,000개당 2개를 넘어 뺐어요.",

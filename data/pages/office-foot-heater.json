@@ -73,25 +73,27 @@
       "type": "파티션형",
       "name": "에어보나 파티션 히터",
       "model": "",
-      "price": "35,000원",
+      "price": "37,940원 (2026년 12월 25일 네이버)",
       "bad_ratio": "1.0% (1,911개 중 19개)",
       "note": "나쁜 후기 19개 중 2개가 고장·불량이에요: 금방 꺼짐 1, 열판 앞면이 들뜸 1",
       "link": "",
       "link_code": "",
-      "image": "",
-      "pick": false
+      "image": "https://shop-phinf.pstatic.net/20220916_232/16633357951692jmDU_PNG/64471629898335359_1340369544.png",
+      "pick": false,
+      "naver_link": "naver.me/5yh5Epy6"
     },
     {
       "type": "파티션형",
       "name": "FeelU 파티션 히터",
       "model": "",
-      "price": "49,800원",
+      "price": "49,800원 (2026년 12월 25일 네이버)",
       "bad_ratio": "0.3% (872개 중 3개)",
       "note": "나쁜 후기 3개 중 1개가 ‘3초 만에 꺼짐’이에요. 발판이 맨발로는 뜨겁다, 덜 따뜻하다는 후기도 1개씩 있어요",
       "link": "",
       "link_code": "",
-      "image": "",
-      "pick": false
+      "image": "https://shop-phinf.pstatic.net/20221018_272/1666061225314IErqv_JPEG/67197123993443185_318221692.jpg",
+      "pick": false,
+      "naver_link": "naver.me/x2YrUvJj"
     }
   ],
   "excluded_summary": "11개 중 5개가 남았어요. 한양 발따숨은 고장 후기가 1,000개당 4.4개, 이놀은 나쁜 후기가 3%를 넘어 뺐어요. 신일 석영관형 2개는 안전 걱정, 오아는 거짓 후기 과징금 때문에, 신일 파티션 히터는 리웨이와 같은 종류인데 더 비싸서 고르지 않았어요.",
