@@ -326,7 +326,7 @@ def dress(p, s):
     """제품 하나를 화면에 보여 줄 모양으로(새 사실은 만들지 않음)"""
     m = re.match(r"^\s*([^()]+?)\s*(?:\((.*)\))?\s*$", s.get("price", ""))
     short, extra = (m.group(1), m.group(2) or "") if m else (s.get("price", ""), "")
-    where = "네이버" if s.get("shop") == "naver" or (not s.get("shop") and "네이버" in (p.get("source_label") or "")) else "쿠팡"
+    where = "네이버" if "네이버" in extra or s.get("shop") == "naver" or (not s.get("shop") and "네이버" in (p.get("source_label") or "")) else "쿠팡"
     ship = extra if "배송" in extra or "포함" in extra else ""
     s["price_short"] = short + (f" + {ship}" if "따로" in ship else "")
     s["price_date"] = f"{extra} 확인" if re.search(r"\d{4}년", extra) else f"{ship + ' · ' if ship and '따로' not in ship else ''}{p['as_of_ko']} {where} 확인"

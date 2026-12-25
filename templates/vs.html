@@ -48,7 +48,7 @@
   </section>{% endif %}
   <section id="more">
     <h2>전체 비교 보기</h2>
-    <p>이 두 제품은 {{ v.p.sample_size }}개를 낮은 별점 후기로 거르고 남은 거예요. 고르지 않은 {{ v.p.excluded|length }}개와 이유는 <a href="{{ root }}{{ v.p.slug }}/#excluded">{{ v.p.keyword }}</a>에 있어요.</p>
+    <p>이 두 제품은 {{ v.p.sample_size }}개를 낮은 별점 후기로 거르고 남은 거예요. {% if v.p.excluded %}고르지 않은 {{ v.p.excluded|length }}개와 이유는 <a href="{{ root }}{{ v.p.slug }}/#excluded">{{ v.p.keyword }}</a>에 있어요.{% else %}나머지 제품과 사기 전 확인할 것은 <a href="{{ root }}{{ v.p.slug }}/">{{ v.p.keyword }}</a>에 있어요.{% endif %}</p>
     <div class="rgrid">{{ rcard(v.p, root) }}{% for q in v.p.related[:3] %}{{ rcard(q, root) }}{% endfor %}</div>
   </section>
 </article>
