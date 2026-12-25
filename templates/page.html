@@ -126,7 +126,7 @@
     <h3>다른 이유로 고르지 않은 제품 {{ others|length }}개</h3>
     <ul class="exlist">{% for e in others %}<li><strong>{{ e.name }}</strong><br><span class="exr">{{ e.reason }} · 나쁜 후기 {{ e.bad_ratio }}</span></li>{% endfor %}</ul>
     {% elif p.excluded %}
-    <ul class="exlist">{% for e in p.excluded %}<li><strong>{{ e.name }}</strong>{% if e.k1 %} <span class="chip2 bad">{{ e.k1 }}</span>{% elif e.why %} <span class="chip2{% if not e.soft %} bad{% endif %}">{{ e.why }}</span>{% endif %}{% if e.bad_ratio and e.bad_ratio != '-' %} <span class="chip2{% if not e.k1 and not e.why %} bad{% endif %}">나쁜 후기 {{ e.bad_ratio }}</span>{% endif %}<br><span class="exr">{{ e.reason }}</span></li>{% endfor %}</ul>
+    <ul class="exlist">{% for e in p.excluded %}<li><strong>{{ e.name }}</strong>{% if e.k1 %} <span class="chip2 bad">{{ e.k1 }}</span>{% elif e.why %} <span class="chip2{% if not e.soft %} bad{% endif %}">{{ e.why }}</span>{% endif %}{% if e.bad_ratio and e.bad_ratio != '-' %} <span class="chip2{% if e.b3 or (not e.k1 and not e.why) %} bad{% endif %}">나쁜 후기 {{ e.bad_ratio }}</span>{% endif %}<br><span class="exr">{{ e.reason }}</span></li>{% endfor %}</ul>
     {% endif %}
     {% if p.excluded|length > 3 %}</details>{% endif %}
     {% if p.refs %}<p class="small">근거 기사: {% for r in p.refs %}<a href="{{ r.url }}" rel="nofollow noopener" target="_blank">{{ r.title }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}

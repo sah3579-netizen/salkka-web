@@ -157,7 +157,7 @@ _NOT_SAFE_RE = _re_seo.compile("초코|만에 녹\\)")  # 초콜릿이 녹은 �
 
 
 NO_POWER = {"advent-calendar", "auto-drain-cover", "cat-house", "christmas-wreath", "crampons", "dish-drying-mat", "door-draft-stopper", "floor-noise-mat",
-            "mens-winter-boots", "needle-threader", "rust-remover", "snow-chain", "toothbrush-cup", "trash-bag-holder", "windshield-frost-cover"}  # 전기가 없는 물건(새 페이지면 여기 더함)
+            "mens-winter-boots", "needle-threader", "rust-remover", "snow-chain", "toilet-cleaner", "toothbrush-cup", "trash-bag-holder", "windshield-frost-cover"}  # 전기가 없는 물건(새 페이지면 여기 더함)
 
 
 def safe_words(p):
@@ -654,6 +654,7 @@ def main():
                 e["k1"] = f"{w} 1,000개당 {k['text']}" if k and k["over"] else ""
                 m = re.search(r"([\d.]+)\s*%", str(e.get("bad_ratio") or ""))
                 e["why"] = "" if e["k1"] or (m and float(m[1]) > 3) else r.get("chip") or r.get("vs", "")  # 왜 뺐는지 한마디(안전 후기 2건, 별점 쏠림…)
+                e["b3"] = bool(m and float(m[1]) > 3)  # 3%를 넘은 것은 고장이 많아도 같이 빨갛게
                 e["soft"] = str(r.get("v", "")).startswith("➖")  # 보류·안 고름은 빨간색으로 보이지 않게
         for r in p.get("table", []):
             if r.get("i") is not None and r["i"] < len(p["survivors"]) and p.get("metric") != "share":
