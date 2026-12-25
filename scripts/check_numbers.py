@@ -92,6 +92,16 @@ def check(p):
             out.append(f"{n}: 남은 제품인데 나쁜 후기 {a}%로 기준 3% 넘음")
         if keep and f is None and re.search(r"고장|파손|누수|불량", txt) and not re.search(r"0건|0개|없", txt):
             out.append(f"{n}: 고장 이야기가 있는데 표에 비율이 없음 ‹{txt[:50]}›")
+    tot = {}
+    for r in T:  # 같은 제품의 전체 후기 N개를 말하면서 나쁜 후기 수를 다르게 적은 글(12/25 허브: 40개와 41개)
+        k = rule.per1k(r)
+        if k and k["total"] >= 100 and k["bad"] is not None:
+            tot.setdefault(k["total"], set()).update({k["bad"], k["read"], k["fail"]} | ({frac(r["bs"])[1]} if frac(r.get("bs")) else set()))
+    for path, x in texts({k: v for k, v in p.items() if k != "sources"}):
+        for m in re.finditer(r"(\d[\d,]*)개(?: 중| 가운데) (?:약 |1~2점이? ?|낮은 별점(?: 후기)?(?:은|는)? ?|나쁜 후기(?:는|가)? ?)*(\d[\d,]*)개", x):
+            n, b = (int(z.replace(",", "")) for z in m.groups())
+            if n in tot and b not in tot[n]:
+                out.append(f"전체 {n:,}개 중 나쁜 후기는 {sorted(tot[n])}인데 글은 {b}개 ‹{x[max(0, m.start() - 10):m.end() + 14]}› {path}")
     if p.get("kind") != "tiers" and p.get("metric") != "share":  # 쪽 전체 글의 '1,000개당 N개'가 표에 있는 값인지
         ks = [k for k in (rule.per1k(r) for r in T) if k]
         have = {"2"}.union(*(k["says"] for k in ks))

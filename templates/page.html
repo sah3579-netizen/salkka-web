@@ -21,7 +21,7 @@
     {% if zero %}<p>{{ p.summary }}</p>{% endif %}
     {% if p.single and p.answer_notes %}{% for t in p.answer_notes %}<p>{{ t }}</p>{% endfor %}{% endif %}
     {% if p.sel %}{% if zero %}<p class="altsh"><b>대신 이런 제품은 남았어요</b></p>{% endif %}<ul class="picks">{% for s in p.sel %}<li>
-      {{ photo(s, 'pkimg', false) }}<div class="pkb"><span class="pkw">{{ s.who or s.type }}</span><b class="pkn">{{ s.name }}</b><span class="pkp"><b>{{ s.price_short }}</b>{% if s.price_note %} <span class="nb">({{ s.price_note }})</span><br>{% elif s.long_n %}<br>{% else %}&ensp;{% endif %}<span class="nb">{{ s.num_short }}</span>{% if tiers %}<br>고장으로도 검색해 모은 글{% endif %}</span></div>{{ btns(s) }}
+      {{ photo(s, 'pkimg', false) }}<div class="pkb"><span class="pkw">{{ s.who or s.type }}</span><b class="pkn">{{ s.name }}</b><span class="pkp"><b>{{ s.price_short }}</b>{% if s.price_note %} <span class="nb">({{ s.price_note }})</span><br>{% elif s.long_n %}<br>{% else %}&ensp;{% endif %}<span class="nb">{{ s.num_short }}</span>{% if tiers %}<br>고장으로도 검색해 모은 글{% endif %}</span></div>{% if s.caution_short %}<p class="pkc">주의: {{ s.caution_short }}</p>{% endif %}{{ btns(s) }}
     </li>{% endfor %}</ul>{% endif %}
     {% if p.more %}{% set mn = p.more|map(attribute="name")|list %}<p class="drop">✅ {{ mn[:2]|join(", ") }}{% if mn|length > 2 %} 등 {{ mn|length }}개{% endif %}도 기준은 통과했어요. <a href="#passed">보기</a></p>{% endif %}
     {% if not zero and not p.single and not tiers and p.excluded %}<p class="drop">❌ 나머지 {{ p.excluded|length }}개는 고르지 않았어요. <a href="#excluded">이유 보기</a></p>{% endif %}
@@ -99,7 +99,7 @@
   {% if p.upkeep %}<section id="upkeep">
     <h2>쓰는 동안 드는 돈과 관리</h2>
     <ul>{% for c in p.upkeep %}<li>{{ c }}</li>{% endfor %}</ul>
-    {% if p.upkeep_src %}<p class="small">{{ p.upkeep_src.label or '안전 수칙 출처' }}: <a href="{{ p.upkeep_src.url }}" rel="nofollow noopener" target="_blank">{{ p.upkeep_src.title }}</a></p>{% endif %}
+    {% for u in ([p.upkeep_src] if p.upkeep_src is mapping else p.upkeep_src or []) %}<p class="small">{{ u.label or '안전 수칙 출처' }}: <a href="{{ u.url }}" rel="nofollow noopener" target="_blank">{{ u.title }}</a></p>{% endfor %}
     {% if p.power %}<p class="small">전기요금은 한 달 200~400kWh를 쓰는 집 기준 1kWh 약 260원(2026년 4분기·2027년 1분기, 부가세 포함)으로 계산했어요. <a href="{{ root }}tools/heating-cost/">우리 집 사용량으로 계산하기</a></p>{% endif %}
   </section>{% endif %}
 
@@ -119,7 +119,7 @@
   </section>{% else %}<p class="small">{{ p.excluded_summary }}</p>{% endif %}
   {% elif not tiers %}<section id="excluded">
     {% set others = p.excluded|selectattr("other")|list %}<h2>{% if others %}고르지 않은 {{ p.name }} {{ p.excluded|length }}개{% elif p.excluded %}{{ '고르지 않은' if p.excluded|selectattr("soft")|list else '뺀' }} {{ p.name }} {{ p.excluded|length }}개와 이유{% else %}뺀 제품은 없어요{% endif %}</h2>
-    <p>{{ p.excluded_summary }}{% if p.excluded %} <span class="small">고장 수는 전체 후기 1,000개 기준이에요(<a href="{{ root }}method/#count">셈하는 법</a>).</span>{% endif %}</p>
+    <p>{{ p.excluded_summary }}{% if p.excluded %} <span class="small">{{ p.metric_w or "고장 수는" }} 전체 후기 1,000개 기준이에요(<a href="{{ root }}method/#count">셈하는 법</a>).</span>{% endif %}</p>
     {% if p.excluded|length > 3 %}<details class="fold exfold"><summary>제품마다 이유 보기 ({{ p.excluded|length }}개)</summary>{% endif %}
     {% if others %}{% set badones = p.excluded|rejectattr("other")|list %}
     <h3>{{ p.bad_heading or "나쁜 후기가 3%를 넘은 제품" }} {{ badones|length }}개</h3>

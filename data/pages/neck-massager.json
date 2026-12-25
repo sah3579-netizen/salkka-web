@@ -10,7 +10,7 @@
   ],
   "title": "목어깨 안마기 추천 — 많이 팔린 9개 중 낮은 별점으로 거르고 남은 제품",
   "h1": "목어깨 안마기 추천: 많이 팔린 9개를 낮은 별점 리뷰로 걸렀어요",
-  "summary": "쿠팡에서 많이 팔린 전동 목·어깨 안마기 9개의 낮은 별점 리뷰를 읽고 걸렀어요. 풀리오 목 어깨 두드림 온열 마사지기 V3(11만 원대, 나쁜 리뷰 2.81%)와 무선 휴플러스 CORDZERO-750(12만 원대, 1.21%) 2개가 남았어요. 리뷰가 가장 많은 제스파 ZP187을 비롯한 2~4만 원대 7개는 고장 후기가 많거나 나쁜 리뷰가 3%를 넘어 모두 빠졌어요.",
+  "summary": "쿠팡에서 많이 팔린 전동 목·어깨 안마기 9개의 낮은 별점 리뷰를 읽고 걸렀어요. 풀리오 목 어깨 두드림 온열 마사지기 V3(11만 원대, 나쁜 리뷰 2.81%)와 무선 휴플러스 CORDZERO-750(12만 원대, 1.24%) 2개가 남았어요. 리뷰가 가장 많은 제스파 ZP187을 비롯한 2~4만 원대 7개는 고장 후기가 많거나 나쁜 리뷰가 3%를 넘어 모두 빠졌어요.",
   "as_of": "2026-12-16",
   "sample_size": 9,
   "survivors": [
@@ -22,7 +22,7 @@
       "bad_ratio": "2.81% (961개 중 27개)",
       "note": "나쁜 후기 27개 중 글이 있는 건 4개뿐이에요: '세게 누르면 두드림 모드로 바뀐다' 1(고장으로 셈), 개봉 흔적 상품 1, 시원하지 않다 2예요. 글이 있는 후기가 적어 근거가 약하니 참고만 하세요. 심각 안전 0건. 2025년 9월 출시라 리뷰가 아직 1천 개 아래예요",
       "link": "",
-      "link_code": "",
+      "link_code": "jLiaYsO8ke",
       "image": "",
       "photo": "neck-massager-1.jpg",
       "who": "두드림과 온열을 같이 받으려면",
@@ -36,15 +36,15 @@
       "name": "휴플러스 무선 목어깨 안마기",
       "model": "CORDZERO-750",
       "price": "120,990원",
-      "bad_ratio": "1.21% (3,299개 중 40개)",
+      "bad_ratio": "1.24% (3,299개 중 41개)",
       "note": "나쁜 후기 41개 중 5개가 고장이에요: 바로 고장, 무선이 안 됨, 전원이 안 켜짐. 받은 날 충전과 무선부터 확인하세요",
       "link": "",
-      "link_code": "",
-      "image": "",
+      "link_code": "jLnN5u5jUG",
+      "image": "https://ads-partners.coupang.com/image1/RcoK8AUg-AGw9wW_RepTXcG3G-AP7XN4CTLM1U9lt-PekR-ghQsyzQjtvogKVS9ypc9hsb9U5aeAZYo4Sq_lSIrsK5qJI8C--4BByCc2lRdwy-L1w1OAwQniRxQPXbTSXG1rTLwtCuWt8CQOofzikn1_3Q9V73DMWY8Z5uUvbORzmH17et2-uZYMRsCe-lSz6j763EM9PrI-51WZb60FR9tuLgKCOD9NmI12vuLWPydVIFeNpEyR4ybVeRNMPn16aIRQX9a00uyFtLCtHfZE64ZPkC6gwYYs1XKEAJQ6eO0sad6xCF5v3ztFpow3seto3F7UUTfgxhaw03FDfhrNlot9pKLv-SmqDy3oHQHlb83ihbde7xIX_rL117JCt_alQ6nCwIozQk5iEWabxTG2wwdWks_MDg9jawE2fEx1WPQsF082wPvoMP1CdpLhXfBoYDxB_C1aIiWe7eUb0JtMl1haNu8HI_UwVET5RKfwaBDNeO3lTuNvyJ9YcF6WVJnkjWQcHYGV7q8f-chV",
       "who": "선 없이 옮겨 가며 쓰려면",
       "good": [
         "충전해서 쓰는 무선이라 선이 걸리지 않아요",
-        "나쁜 후기가 3,299개 중 40개로 본 9개 중 비율이 가장 낮아요"
+        "나쁜 후기가 3,299개 중 41개로 본 9개 중 비율이 가장 낮아요"
       ]
     }
   ],
@@ -57,7 +57,7 @@
     },
     {
       "name": "홈플래닛 무선 목 어깨 마사지기 V-NM01",
-      "bad_ratio": "3.17%",
+      "bad_ratio": "3.21%",
       "reason": "나쁜 리뷰 3% 초과, 고장 80개 중 12개('3일만에 충전안되고 고장')"
     },
     {
@@ -186,8 +186,8 @@
     {
       "n": "휴플러스 무선 목어깨 안마기 CORDZERO-750",
       "p": "120,990원",
-      "b": "1.21%",
-      "bs": "3,299개 중 40개",
+      "b": "1.24%",
+      "bs": "3,299개 중 41개",
       "f": "12%",
       "fs": "41개 중 5개",
       "i": 1
@@ -204,8 +204,8 @@
     {
       "n": "홈플래닛 무선 목 어깨 마사지기 V-NM01",
       "p": "29,890원",
-      "b": "3.17%",
-      "bs": "2,489개 중 79개",
+      "b": "3.21%",
+      "bs": "2,489개 중 80개",
       "f": "15%",
       "fs": "80개 중 12개",
       "vs": "3% 넘음"

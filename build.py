@@ -180,7 +180,10 @@ def yeyo(w):
 
 
 def src_words(p):
-    return "네이버에서 후기 많은" if "네이버" in (p.get("source_label") or "") else "쿠팡에서 많이 팔린"
+    s = p.get("source_label") or ""
+    if "네이버" in s and "쿠팡" in s:
+        return "쿠팡·네이버에서 많이 팔린"
+    return "네이버에서 후기 많은" if "네이버" in s else "쿠팡에서 많이 팔린"
 
 
 def seo_title_desc(p):
@@ -201,7 +204,7 @@ def seo_title_desc(p):
         r = _re_seo.search(r"\d+(?:\.\d+)?%", str(s["bad_ratio"]).split("(")[0])
         return s["name"] + (f"({'나쁜 후기 ' if first else ''}{r.group(0)})" if r else "")
     picks = ", ".join(one(s, i == 0) for i, s in enumerate(p["survivors"][:2]))
-    safe = sum(1 for e in p.get("excluded", []) if is_safety(e.get("reason")))
+    safe = p.get("safe_n") or sum(1 for e in p.get("excluded", []) if is_safety(e.get("reason")))
     read = f" {p['read_n']}개" if p.get("read_n") else ""
     if not m:
         parts = [f"{name} {n}개를 모두 뺐어요.", f"{src_words(p)} {n}개의 낮은 별점 후기{read}를 읽었더니 안전·고장 후기가 많았어요."]
@@ -328,7 +331,7 @@ def dress(p, s):
     s["price_short"] = short + (f" + {ship}" if "따로" in ship else "")
     s["price_date"] = f"{extra} 확인" if re.search(r"\d{4}년", extra) else f"{ship + ' · ' if ship and '따로' not in ship else ''}{p['as_of_ko']} {where} 확인"
     if p.get("kind") == "tiers":
-        s["num_short"] = f"후기 {s.get('long_n')}건 중 고장 {s.get('fail_m')}건"
+        s["num_short"] = f"{s.get('pool') or '후기'} {s.get('long_n')}건 중 고장 {s.get('fail_m')}건"
         s["good_list"] = s["good"] if isinstance(s.get("good"), list) else sentences(s.get("good"))
         s["bad_list"] = s["bad"] if isinstance(s.get("bad"), list) else sentences(s.get("bad"))
     else:
@@ -338,6 +341,8 @@ def dress(p, s):
         bad = [re.sub(r"^아쉬운 점: ", "", x) for x in bad]
         if bad and bad[0].startswith("주의:") and not s.get("caution"):  # 안전 후기 1건은 빨간 줄로
             s["caution"] = bad.pop(0)[3:].strip()
+        if s.get("caution"):
+            s["caution_short"] = re.sub(r"\s*\([^)]*\)", "", s["caution"]).strip()
         plus = []  # '고장 0건' 같은 줄은 아쉬운 점이 아니라 좋은 점이라 옮김
         for x in list(bad):
             m = re.match(r"^((?:심각|안전|고장|불·|화상|떨어짐|안 마름|한쪽)[^,]{0,40}?)\s*(?:후기\s*)?(?:는\s*)?0[건개](\s*\(.*\))?$", x)
@@ -396,8 +401,14 @@ def metric_note(p):
     rk = [(r, k) for r, k in ((r, rule.per1k(r)) for r in p.get("table", []) if "n" in r) if k]
     ks = [k for _, k in rk]
     t = f"‘1,000개당 {w}’은 {w} 후기 수를 전체 후기 1,000개 기준으로 바꾼 값이고, 2개를 넘으면 빼요."
-    if any(k["grow"] and r.get("src") == "n" for r, k in rk):
+    grown = any(k["grow"] and r.get("src") == "n" for r, k in rk)
+    rough = any(not k["grow"] and k["text"].startswith("약 ") for r, k in rk)  # 다 읽었지만 고장인지 애매한 글이 있어 어림으로 센 것
+    if grown and rough:
+        t += " ‘약’은 센 수가 어림이거나, 나쁜 후기를 다 읽지 않아 읽은 비율만큼 늘려 셈한 값이에요."
+    elif grown:
         t += " ‘약’은 나쁜 후기를 다 읽지 않아 읽은 비율만큼 늘려 셈한 값이라 실제보다 클 수 있어요."
+    elif rough:
+        t += f" ‘약’은 {w}인지 애매한 글이 있어 어림으로 센 값이에요."
     c = [k for r, k in rk if k["grow"] and r.get("src") != "n"]
     if any("~" in k["text"] for k in c):
         x = next(k["text"] for k in c if "~" in k["text"])
@@ -657,6 +668,8 @@ def main():
                     line = f"나쁜 후기 중 {w} <b>{r['f']}</b> ({r['fs']})" if r["f"] != "-" else f"나쁜 후기에 글이 없어 {w}은 세지 못했어요" if re.search(r"글(이|도)? ?없", r["fs"]) else ""
                 p["survivors"][r["i"]]["fail_line"] = line
         note = metric_note(p) if p.get("table") else ""
+        w = re.sub(r"^(?:그중|1,000개당) ", "", p["table_head"][2])
+        p["metric_w"] = f"{w} 수는" if w == "고장" else f"‘{w}’ 개수는"
         drop = [r for r in p.get("table", []) if r.get("i") is None]
         if len(drop) == len(p.get("excluded", [])) and p.get("metric") != "share":  # 뺀 이유 옆에 고장 수를 자동으로(표와 늘 같게)
             w = re.sub(r"^(?:그중|1,000개당) ", "", p["table_head"][2])
@@ -672,7 +685,7 @@ def main():
                 k = rule.per1k(r)
                 p["survivors"][r["i"]]["k1"] = f"{re.sub(r'^(?:그중|1,000개당) ', '', p['table_head'][2])} " + ("0개" if not k["fail"] else "1건뿐" if k["one"] else f"1,000개당 {k['text']}") if k else ""
         p["table"] = rows
-        p["table_note"] = p.get("table_note") or f"{p['as_of_ko']} 확인 · 나쁜 후기는 {'별점 1~2점' if '네이버' in (p.get('source_label') or '') else '쿠팡 별점 ‘나쁨’'}이고, 뺀 제품 가격은 그날 값이에요. {note}" + (' ' + p['table_extra'] if p.get('table_extra') else '')
+        p["table_note"] = p.get("table_note") or f"{p['as_of_ko']} 확인 · 나쁜 후기는 {'쿠팡 별점 ‘나쁨’과 네이버 별점 1~2점' if '쿠팡' in (p.get('source_label') or '') else '별점 1~2점' if '네이버' in (p.get('source_label') or '') else '쿠팡 별점 ‘나쁨’'}이고, 뺀 제품 가격은 그날 값이에요. {note}" + (' ' + p['table_extra'] if p.get('table_extra') else '')
         for w in p.get("power", []):  # 전기요금: 1kWh 약 260원(200~400kWh 구간, 2026년 4분기, 부가세·기금 포함)
             k = w["w"] * w["h"] * 30 / 1000
             won = round(k * 260 / 100) * 100
