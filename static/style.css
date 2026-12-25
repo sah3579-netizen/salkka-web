@@ -155,6 +155,7 @@ details summary{cursor:pointer;padding:10px 14px;background:var(--soft);border-r
 .ctable td{white-space:normal!important;padding:10px 6px;word-break:keep-all;overflow-wrap:anywhere}
 .ctable .keep td{background:#eef6f2}.ctable .out td{color:#555}
 .ctable.rs th:first-child{width:74%}
+.ctable.k4 th:first-child{width:39%}.ctable.k4 th:nth-child(3){width:23.5%}
 .sub{display:block;font-size:13px;color:var(--muted);line-height:1.45}
 .cmp .post{border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;margin:0 0 16px}
 .cmp .post:last-child{border-bottom:1px solid var(--line)}

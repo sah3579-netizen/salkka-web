@@ -652,6 +652,9 @@ def main():
             for r, e in zip(drop, p["excluded"]):
                 k = rule.per1k(r)
                 e["k1"] = f"{w} 1,000개당 {k['text']}" if k and k["over"] else ""
+                m = re.search(r"([\d.]+)\s*%", str(e.get("bad_ratio") or ""))
+                e["why"] = "" if e["k1"] or (m and float(m[1]) > 3) else r.get("chip") or r.get("vs", "")  # 왜 뺐는지 한마디(안전 후기 2건, 별점 쏠림…)
+                e["soft"] = str(r.get("v", "")).startswith("➖")  # 보류·안 고름은 빨간색으로 보이지 않게
         for r in p.get("table", []):
             if r.get("i") is not None and r["i"] < len(p["survivors"]) and p.get("metric") != "share":
                 k = rule.per1k(r)
