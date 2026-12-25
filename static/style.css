@@ -199,3 +199,4 @@ details summary{cursor:pointer;padding:10px 14px;background:var(--soft);border-r
 
 .exfold{margin:.4em 0 1em}.exfold summary{list-style:none;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#fff}.exfold summary::-webkit-details-marker{display:none}.exfold summary::after{content:"펼치기 ▾";font-size:14px;color:#667}.exfold[open] summary::after{content:"접기 ▴"}.exfold[open] summary{margin-bottom:.4em}
 .picks li .pkc{grid-column:1/-1;margin:0;padding:6px 10px;border-radius:8px;background:#fdecea;color:#b3261e;font-size:15px;font-weight:700;line-height:1.5}
+.ctable.k4b th:first-child{width:31%}.ctable.k4b th:nth-child(2){width:21%}.ctable.k4b th:nth-child(3){width:24%}.ctable.k4b th:nth-child(4){width:24%}

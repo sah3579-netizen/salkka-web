@@ -21,7 +21,7 @@
     {% if zero %}<p>{{ p.summary }}</p>{% endif %}
     {% if p.single and p.answer_notes %}{% for t in p.answer_notes %}<p>{{ t }}</p>{% endfor %}{% endif %}
     {% if p.sel %}{% if zero %}<p class="altsh"><b>대신 이런 제품은 남았어요</b></p>{% endif %}<ul class="picks">{% for s in p.sel %}<li>
-      {{ photo(s, 'pkimg', false) }}<div class="pkb"><span class="pkw">{{ s.who or s.type }}</span><b class="pkn">{{ s.name }}</b><span class="pkp"><b>{{ s.price_short }}</b>{% if s.price_note %} <span class="nb">({{ s.price_note }})</span><br>{% elif s.long_n %}<br>{% else %}&ensp;{% endif %}<span class="nb">{{ s.num_short }}</span>{% if tiers %}<br>고장으로도 검색해 모은 글{% endif %}</span></div>{% if s.caution_short %}<p class="pkc">주의: {{ s.caution_short }}</p>{% endif %}{{ btns(s) }}
+      {{ photo(s, 'pkimg', false) }}<div class="pkb"><span class="pkw">{{ s.who or s.type }}</span><b class="pkn">{{ s.name }}</b><span class="pkp"><b>{{ s.price_short }}</b>{% if s.price_note %} <span class="nb">({{ s.price_note }})</span><br>{% elif s.long_n %}<br>{% else %}&ensp;{% endif %}{% if s.card_num %}<br>{{ s.card_num }}{% else %}<span class="nb">{{ s.num_short }}</span>{% endif %}{% if tiers %}<br>고장으로도 검색해 모은 글{% endif %}</span></div>{% if s.caution_short %}<p class="pkc">주의: {{ s.caution_short }}</p>{% endif %}{{ btns(s) }}
     </li>{% endfor %}</ul>{% endif %}
     {% if p.more %}{% set mn = p.more|map(attribute="name")|list %}<p class="drop">✅ {{ mn[:2]|join(", ") }}{% if mn|length > 2 %} 등 {{ mn|length }}개{% endif %}도 기준은 통과했어요. <a href="#passed">보기</a></p>{% endif %}
     {% if not zero and not p.single and not tiers and p.excluded %}<p class="drop">❌ 나머지 {{ p.excluded|length }}개는 고르지 않았어요. <a href="#excluded">이유 보기</a></p>{% endif %}
@@ -33,7 +33,7 @@
 
   {% if p.table %}<section id="table">
     <h2>{{ p.name }} {{ p.sample_size if not tiers else p.table|length }}개 한눈에 비교</h2>
-    <div class="tablewrap"><table class="ctable{% if p.table_head[2].startswith('1,000개당') %} k4{% endif %}">
+    <div class="tablewrap"><table class="ctable{% if p.table_head|length > 3 and p.table_head[3].startswith('1,000개당') %} k4b{% elif p.table_head[2].startswith('1,000개당') %} k4{% endif %}">
       <thead><tr>{% for h in p.table_head %}<th>{{ h }}</th>{% endfor %}</tr></thead>
       <tbody>{% for r in p.table %}<tr class="{{ 'keep' if r.keep else 'out' }}"><td><b>{{ r.n }}</b><span class="sub">{{ r.p }}</span></td>{% for c in r.c %}<td>{{ c[0] }}{% if c[1] %}<span class="sub">{{ c[1] }}</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
     </table></div>
