@@ -99,7 +99,7 @@
   {% if p.upkeep %}<section id="upkeep">
     <h2>쓰는 동안 드는 돈과 관리</h2>
     <ul>{% for c in p.upkeep %}<li>{{ c }}</li>{% endfor %}</ul>
-    {% if p.upkeep_src %}<p class="small">{{ p.upkeep_src.label or '안전 수칙 출처' }}: <a href="{{ p.upkeep_src.url }}" rel="nofollow noopener" target="_blank">{{ p.upkeep_src.title }}</a></p>{% endif %}
+    {% for u in ([p.upkeep_src] if p.upkeep_src is mapping else p.upkeep_src or []) %}<p class="small">{{ u.label or '안전 수칙 출처' }}: <a href="{{ u.url }}" rel="nofollow noopener" target="_blank">{{ u.title }}</a></p>{% endfor %}
     {% if p.power %}<p class="small">전기요금은 한 달 200~400kWh를 쓰는 집 기준 1kWh 약 260원(2026년 4분기·2027년 1분기, 부가세 포함)으로 계산했어요. <a href="{{ root }}tools/heating-cost/">우리 집 사용량으로 계산하기</a></p>{% endif %}
   </section>{% endif %}
 
