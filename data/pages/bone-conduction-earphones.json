@@ -28,7 +28,7 @@
       "model": "S803",
       "price": "17만 원대",
       "bad_ratio": "1.9% (3,327개 중 64개)",
-      "note": "나쁜 리뷰 64개 중 고장·충전 고장 4건. 심각 안전 0건",
+      "note": "나쁜 후기 64개 중 고장·충전 고장이 4건이에요(10일·한 달 만에 먹통이 되거나 충전이 안 됐다는 후기). 잡음이 난다는 후기도 1건 있어요. 심각 안전 0건",
       "link": "",
       "link_code": "i4bqVIWQDs",
       "image": "https://ads-partners.coupang.com/image1/T96kAllgMzsgFLg3T4vUoDsYO7iDFOWVyjuEpfPHktHYo2xDL6s2uIyTAGy1xX8uUBFWY6saff0RzHwfeCoJ8_6X05qT2KBCiuzMJhasnidgbakil-x78w4BCPpho7DxXONfE-K9O0Ql7OG5cKtIwqrhPPgUInlet2-zMoov2Cks1wDfiX0cYkcSpY3mtEMTveyLFxYcKOlBC-VdYLS0qRcXe62DOj9aC_Hc_6pzoGtJpcuJaOo3cQivLhj5v95bk6PjBWmoyai2-s8khU3Dc8XTRnaMYaeYI522neHu4MbILKdN1iGXGmpj1440q5u8tKgzTuiXTJWZ0W2w59pf6MTahUFRuEqqHShoqUaj3UJv86Gq33yCqdJwxxMhrYDGxa6tn6DU-1KyfXIErPY3twGpdQaYh_B8GghZxRgpx3ooEWLBFs9W8XS93A6hveNSTKHMwWE7WRo6bzM3nF-WEnrgF38mMLNDJTleAqdx-g3g4NPGLsVF0thsm2GiTFBDc2IJhLhk80TvMaT-5hrmld_JKfng7e9j_ZSXfwWEHHDnAGLxzg5xmZ6Z4fJ1rGtK8NKb3B-w_rS39Hvfw8g2rhFv",
@@ -99,7 +99,7 @@
   "faq": [
     {
       "q": "골전도 이어폰은 고장이 잦나요?",
-      "a": "이번에 본 9개 중 리뷰가 수천 개인 제품은 대부분 나쁜 리뷰에 고장 후기가 여러 건 있었어요. 특히 아이리버 IB-GX1은 땀이 들어간 뒤 고장 났다는 후기가 많았어요. 그래서 고장 건수 대신 '나쁜 리뷰 중 고장이 차지하는 비율'로 걸렀어요."
+      "a": "이번에 본 9개 중 리뷰가 수천 개인 제품은 대부분 나쁜 리뷰에 고장 후기가 여러 건 있었어요. 특히 아이리버 IB-GX1은 땀이 들어간 뒤 고장 났다는 후기가 많았어요. 그래서 고장 후기가 전체 후기 1,000개당 2개를 넘는 제품은 뺐어요. 남은 샥즈 오픈런 국내 정품은 1.2개, 맨큐 X22는 1.4개예요."
     },
     {
       "q": "샥즈 오픈런은 어느 판매처에서 사야 해요?",
@@ -116,6 +116,11 @@
   ],
   "lead_q": "골전도 이어폰 뭐 사야 해요? 고장 잘 나요?",
   "quotes": [
+    {
+      "product": "샥즈 오픈런 국내 정품(남음)",
+      "text": "한 달 만에 먹통이 됐다",
+      "why": "고장·충전 고장은 나쁜 후기 64개 중 4건"
+    },
     {
       "product": "맨큐 X22(남음)",
       "text": "수영장에서 쓰다 고장 났다",
