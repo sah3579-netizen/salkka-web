@@ -343,6 +343,8 @@ def dress(p, s):
             s["caution"] = bad.pop(0)[3:].strip()
         if s.get("caution"):
             s["caution_short"] = re.sub(r"\s*\([^)]*\)", "", s["caution"]).strip()
+            if len(s["caution_short"]) > 45:  # 결론 카드에는 첫 문장만
+                s["caution_short"] = re.split(r"(?<=[요다])\. ", s["caution_short"])[0]
         plus = []  # '고장 0건' 같은 줄은 아쉬운 점이 아니라 좋은 점이라 옮김
         for x in list(bad):
             m = re.match(r"^((?:심각|안전|고장|불·|화상|떨어짐|안 마름|한쪽)[^,]{0,40}?)\s*(?:후기\s*)?(?:는\s*)?0[건개](\s*\(.*\))?$", x)
@@ -685,7 +687,7 @@ def main():
                 k = rule.per1k(r)
                 p["survivors"][r["i"]]["k1"] = f"{re.sub(r'^(?:그중|1,000개당) ', '', p['table_head'][2])} " + ("0개" if not k["fail"] else "1건뿐" if k["one"] else f"1,000개당 {k['text']}") if k else ""
         p["table"] = rows
-        p["table_note"] = p.get("table_note") or f"{p['as_of_ko']} 확인 · 나쁜 후기는 {'쿠팡 별점 ‘나쁨’과 네이버 별점 1~2점' if '쿠팡' in (p.get('source_label') or '') else '별점 1~2점' if '네이버' in (p.get('source_label') or '') else '쿠팡 별점 ‘나쁨’'}이고, 뺀 제품 가격은 그날 값이에요. {note}" + (' ' + p['table_extra'] if p.get('table_extra') else '')
+        p["table_note"] = p.get("table_note") or f"{p['as_of_ko']} 확인 · 나쁜 후기는 {'쿠팡 별점 ‘나쁨’과 네이버 별점 1~2점' if '쿠팡' in (p.get('source_label') or '') else '별점 1~2점' if '네이버' in (p.get('source_label') or '') else '쿠팡 별점 ‘나쁨’'}이고, {'뺀 제품 ' if p.get('excluded') else ''}가격은 그날 값이에요. {note}" + (' ' + p['table_extra'] if p.get('table_extra') else '')
         for w in p.get("power", []):  # 전기요금: 1kWh 약 260원(200~400kWh 구간, 2026년 4분기, 부가세·기금 포함)
             k = w["w"] * w["h"] * 30 / 1000
             won = round(k * 260 / 100) * 100
