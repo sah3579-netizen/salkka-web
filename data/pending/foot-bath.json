@@ -33,7 +33,9 @@
       "note": "1~2점 42개 중 약 7개가 고장이에요. 한 달 안에 고장, 열이 안 오름, 샘, 불량 교환 같은 내용이에요. ‘땀이 안 난다’, ‘데우는 데 오래 걸린다’는 후기도 있어요",
       "link": "",
       "link_code": "",
-      "image": ""
+      "image": "",
+      "naver_link": "naver.me/xm0MT3hn",
+      "photo": "foot-bath-1.jpg"
     },
     {
       "type": "물 족욕기",
@@ -49,7 +51,9 @@
       "note": "‘데우는 데 오래 걸린다’, ‘마사지가 약하다’는 후기가 있어요. 쓸 때마다 물을 채우고 버려야 해요",
       "link": "",
       "link_code": "",
-      "image": ""
+      "image": "",
+      "naver_link": "naver.me/F8lkT2IF",
+      "photo": "foot-bath-2.jpg"
     },
     {
       "type": "족욕통",
@@ -66,7 +70,9 @@
       "note": "지압봉이 깨졌다는 후기 1개, 받침 바퀴가 안 구른다는 후기 2개가 있어요. ‘폭이 좁다’, ‘물이 빨리 식는다’는 말이 있으니 발 크기를 먼저 재 보세요",
       "link": "",
       "link_code": "",
-      "image": ""
+      "image": "",
+      "naver_link": "naver.me/5g4jcZlj",
+      "photo": "foot-bath-3.jpg"
     },
     {
       "type": "접이식 물 족욕기",
@@ -82,7 +88,9 @@
       "note": "후기가 498개로 적어서 고장이 더 있을 수 있어요. ‘전자파가 느껴진다’는 후기가 1건 있어요. 같은 회사의 버블풋 접이식은 물이 안 데워진다는 후기 때문에 뺐으니 모델 이름을 꼭 확인하세요",
       "link": "",
       "link_code": "",
-      "image": ""
+      "image": "",
+      "naver_link": "naver.me/xIFazRr2",
+      "photo": "foot-bath-4.jpg"
     },
     {
       "type": "건식",
@@ -97,7 +105,9 @@
       "note": "1~2점 8개 중 5개가 ‘안 뜨겁다’는 내용이에요. 고장 이야기는 없었어요",
       "link": "",
       "link_code": "",
-      "image": ""
+      "image": "",
+      "naver_link": "naver.me/G3vEYjEA",
+      "photo": "foot-bath-5.jpg"
     },
     {
       "type": "건식 (편백)",
@@ -112,7 +122,9 @@
       "note": "본 10개 중 가장 비싸요. ‘땀이 안 난다’는 후기가 있어요. 표시된 온도보다 실제 온도가 5도쯤 낮을 수 있다고 회사가 안내해요",
       "link": "",
       "link_code": "",
-      "image": ""
+      "image": "",
+      "naver_link": "naver.me/FAAKn4hB",
+      "photo": "foot-bath-6.jpg"
     }
   ],
   "excluded_summary": "10개 중 6개가 남았고 4개는 뺐어요. 2개는 전기가 통하는 느낌, 발을 다침, 화상 같은 안전 후기가 3건씩이라, 2개는 물이 새거나 안 데워진다는 고장 후기가 1,000개당 2개를 넘어서 뺐어요.",
@@ -298,12 +310,12 @@
   ],
   "power": [
     {
-      "name": "소비전력 150W 건식 제품",
+      "name": "소비전력 150W짜리 건식 제품",
       "w": 150,
       "h": 1
     },
     {
-      "name": "소비전력 500W 물 족욕기 제품",
+      "name": "소비전력 500W짜리 물 족욕기 제품",
       "w": 500,
       "h": 0.5
     }

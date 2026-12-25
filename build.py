@@ -328,7 +328,7 @@ def dress(p, s):
     s["price_short"] = short + (f" + {ship}" if "따로" in ship else "")
     s["price_date"] = f"{extra} 확인" if re.search(r"\d{4}년", extra) else f"{ship + ' · ' if ship and '따로' not in ship else ''}{p['as_of_ko']} {where} 확인"
     if p.get("kind") == "tiers":
-        s["num_short"] = f"후기 {s.get('long_n')}건 중 고장 {s.get('fail_m')}건"
+        s["num_short"] = f"{s.get('pool') or '후기'} {s.get('long_n')}건 중 고장 {s.get('fail_m')}건"
         s["good_list"] = s["good"] if isinstance(s.get("good"), list) else sentences(s.get("good"))
         s["bad_list"] = s["bad"] if isinstance(s.get("bad"), list) else sentences(s.get("bad"))
     else:
