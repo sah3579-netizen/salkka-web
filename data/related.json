@@ -1,7 +1,7 @@
 {
   "설명": "이어서 보면 좋은 비교를 고르는 표. 같은 제품군(close)을 먼저, 같이 찾는 제품군(wide)을 그다음에 6개까지 보여 줘요. 새 페이지를 열 때 여기에 slug를 넣어요. 없으면 같은 모음에서 자동으로 골라요.",
   "close": [
-    ["neck-massager", "foot-bath"],
+    ["neck-massager", "foot-bath", "heating-pad"],
     ["food-waste-disposer", "food-waste-disposer-compare", "reencle-easy"],
     ["air-fryer", "air-fryer-compare", "air-fryer-1", "dionly-glass-air-fryer"],
     ["water-heating-mat", "water-heating-mat-compare", "carbon-mat"],
@@ -20,7 +20,7 @@
     ["crampons", "snow-chain", "windshield-frost-cover"]
   ],
   "wide": [
-    ["foot-bath", "neck-massager", "water-heating-mat", "electric-seat-cushion", "heating-tent", "office-foot-heater"],
+    ["heating-pad", "foot-bath", "neck-massager", "water-heating-mat", "electric-seat-cushion", "heating-tent", "office-foot-heater"],
     ["heating-tent", "water-heating-mat", "electric-seat-cushion", "door-draft-stopper", "electric-heater", "carbon-mat", "bathroom-heater", "humidifier", "water-heating-mat-compare", "heater-vs-fan-heater", "office-foot-heater", "heated-humidifier"],
     ["mens-winter-boots", "rechargeable-hand-warmer", "crampons", "anti-static-spray", "snow-chain", "rechargeable-hand-warmer-compare", "windshield-frost-cover"],
     ["rice-cooker-6", "electric-kettle-1", "air-fryer", "capsule-coffee-machine", "electric-grill", "soy-milk-maker", "countertop-dishwasher", "dish-drying-mat", "food-waste-disposer", "rice-cooker-1", "air-fryer-1", "trash-bag-holder", "food-waste-disposer-compare", "dishwasher-12-14", "air-fryer-compare", "reencle-easy", "portable-induction"],
