@@ -740,8 +740,11 @@ def main():
            description="소비전력·하루 사용 시간·평소 사용량을 넣으면 한전 누진 요금으로 한 달에 더 나오는 전기요금을 계산해요.",
            canonical=f"{base}tools/heating-cost/", jsonld=[json.dumps({"@context": "https://schema.org", "@type": "WebApplication", "name": "난방기구 전기요금 계산기", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "url": f"{base}tools/heating-cost/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}, ensure_ascii=False)])
     groups, shown = [], {q["slug"] for q in recent}
+    now = dt.date.today()
+    late = set() if now.month == 11 or (now.month == 12 and now.day < 25) else {"advent-calendar", "christmas-tree", "wall-christmas-tree", "christmas-wreath"}  # 크리스마스가 지나면 첫 화면에서 뒤로
     for h in hubs:  # 첫 화면: 모음마다 사진 카드 6개
         rest = [q for q in h["pages"] if q["slug"] not in shown and q["thumb"] and not q.get("single")]
+        rest.sort(key=lambda q: q["slug"] in late)
         g = rest[:6]
         shown |= {q["slug"] for q in g}
         groups.append({"slug": h["slug"], "title": h.get("crumb") or h["h1"].split(",")[0], "pages": g, "total": len(h["pages"])})
