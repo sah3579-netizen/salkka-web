@@ -40,6 +40,7 @@ def texts(o, path=""):
 
 def check(p):
     out = []
+    rule.mark(p)
     T = p.get("table", [])
     names = [(s["name"], s.get("bad_ratio", ""), s.get("note", ""), True) for s in p.get("survivors", [])] + \
             [(e["name"], e.get("bad_ratio", ""), e.get("reason", ""), False) for e in p.get("excluded", [])]
@@ -80,10 +81,12 @@ def check(p):
         k = None if p.get("metric") == "share" else rule.per1k(r)
         if keep and k and k["over"]:
             out.append(f"{n}: 남은 제품인데 고장이 1,000개당 {k['num']}개로 기준 2개를 넘음")
-        if not keep and k and not k["over"] and re.search(r"(?:고장|불량|안 마름|찢어짐|파손|효과 없음) 많음$|^잘 떨어짐$", r.get("vs") or "") and not (a is not None and a > 3):
+        if k and k["hold"] and (keep or (re.search(r"많음$|^잘 떨어짐$", r.get("vs") or "") and not str(r.get("v", "")).startswith("➖") and not (a is not None and a > 3))):
+            out.append(f"{n}: 나쁜 후기 {k['bad']}개 중 {k['read']}개만 읽어 {k['lo']:.2f}~{k['hi']:.2f}개 사이라 '➖ 보류 · {k['bad'] - k['read']}개 덜 읽음'이어야 함")
+        elif not keep and k and not k["over"] and re.search(r"(?:고장|불량|안 마름|찢어짐|파손|효과 없음) 많음$|^잘 떨어짐$", r.get("vs") or "") and not (a is not None and a > 3):
             out.append(f"{n}: 뺀 까닭이 고장인데 1,000개당 {k['text']}라 기준을 안 넘음 ‹{r.get('vs')}›")
         for m in re.finditer(r"1,000개당 (약 )?(\d+(?:\.\d+)?)개", txt):  # 제품 글에 적은 값이 표와 같은지
-            if k and m.group(2) not in ("2", k["num"]) and not re.search(r"쿠팡|네이버", txt[max(0, m.start() - 60):m.end() + 40]) and "넣어도" not in txt[max(0, m.start() - 6):m.start()]:
+            if k and m.group(2) not in {"2"} | k["says"] and not re.search(r"쿠팡|네이버", txt[max(0, m.start() - 60):m.end() + 40]) and "넣어도" not in txt[max(0, m.start() - 6):m.start()]:
                 out.append(f"{n}: 1,000개당 값 표 {k['num']} ≠ 글 {m.group(2)}")
         if keep and a is not None and a > 3 and "%" in str(r.get("b")):
             out.append(f"{n}: 남은 제품인데 나쁜 후기 {a}%로 기준 3% 넘음")
@@ -91,13 +94,15 @@ def check(p):
             out.append(f"{n}: 고장 이야기가 있는데 표에 비율이 없음 ‹{txt[:50]}›")
     if p.get("kind") != "tiers" and p.get("metric") != "share":  # 쪽 전체 글의 '1,000개당 N개'가 표에 있는 값인지
         ks = [k for k in (rule.per1k(r) for r in T) if k]
-        have = {k["num"] for k in ks} | {"2"}
+        have = {"2"}.union(*(k["says"] for k in ks))
         for path, x in texts({k: v for k, v in p.items() if k not in ("table", "sources")}):
             if "10%를 넘" in x or "10%보다" in x or "기준 10%" in x:
                 out.append(f"옛 기준(고장 10%)이 남음 ‹{x[:60]}› {path}")
-            for m in re.finditer(r"1,000개당[^.]{0,120}", x):
-                for v in re.findall(r"(?<![\d,~.])(\d+\.\d+)개", m.group(0)):
-                    if ks and v not in have and str(float(v)) not in {str(round(k["rate"], 1)) for k in ks} and not re.search(r"쿠팡|네이버|넣어도", x):
+            for m in re.finditer(r"1,000개당(?:[^.]|\.(?=\d)){0,160}", x):  # 소수점은 문장 끝이 아님(12/25 고침: 전에는 1.5개의 점에서 끊겨 못 봄)
+                for z in re.finditer(r"(?<![\d,~.])(\d+\.\d+)개", m.group(0)):
+                    v, at = z.group(1), m.start() + z.start()
+                    b0 = max([i.end() for i in re.finditer(r"(?<!\d)\.\s|요\.\s", x[:at])] + [0])  # 그 문장만 봄
+                    if ks and v not in have and not re.search(r"쿠팡(?!에서 많이)|네이버(?!에서 후기)|넣어도", x[b0:at + 15]):
                         out.append(f"표에 없는 값 1,000개당 {v}개 ‹{m.group(0)[:50]}› {path}")
     return out
 

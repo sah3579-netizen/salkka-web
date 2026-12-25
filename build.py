@@ -393,10 +393,17 @@ def kind_of(s):
 def metric_note(p):
     """비교표 아래 설명: 1,000개당 값을 어떻게 셈했나(12/25 새 기준)"""
     w = re.sub(r"^(?:그중|1,000개당) ", "", p["table_head"][2])
-    ks = [k for k in (rule.per1k(r) for r in p.get("table", []) if "n" in r) if k]
+    rk = [(r, k) for r, k in ((r, rule.per1k(r)) for r in p.get("table", []) if "n" in r) if k]
+    ks = [k for _, k in rk]
     t = f"‘1,000개당 {w}’은 {w} 후기 수를 전체 후기 1,000개 기준으로 바꾼 값이고, 2개를 넘으면 빼요."
-    if any(k["grow"] for k in ks):
-        t += " ‘약’은 나쁜 후기를 다 읽지 않아 읽은 비율만큼 늘려 셈한 값이에요."
+    if any(k["grow"] and r.get("src") == "n" for r, k in rk):
+        t += " ‘약’은 나쁜 후기를 다 읽지 않아 읽은 비율만큼 늘려 셈한 값이라 실제보다 클 수 있어요."
+    c = [k for r, k in rk if k["grow"] and r.get("src") != "n"]
+    if any("~" in k["text"] for k in c):
+        x = next(k["text"] for k in c if "~" in k["text"])
+        t += f" ‘{x}’처럼 적은 것은 나쁜 후기를 다 읽지 못한 제품이에요. 앞은 읽은 것만, 뒤는 안 읽은 것까지 같은 비율로 본 값이에요."
+    if any("이상" in k["text"] for k in c):
+        t += " ‘이상’은 읽은 것만 센 값이에요." + (" 나머지에 따라 2개를 넘을 수도 있으면 보류했어요." if any(k["hold"] for k in c) else "")
     if any(k["fail"] == 1 and k["rate"] > rule.LIMIT for k in ks):
         t += " 1건뿐이면 이 기준으로는 빼지 않아요."
     return t + " 실제 고장률은 아니에요."
@@ -449,6 +456,7 @@ def main():
     pages, errs = [], []
     for path in sorted((ROOT / "data" / "pages").glob("*.json")):
         p = json.loads(path.read_text(encoding="utf-8"))
+        rule.mark(p)  # 줄마다 쿠팡·네이버 표시(다 못 읽었을 때 셈하는 법이 달라요)
         if p.get("kind") == "tiers":  # 대형가전 L편: 가격대별 '이런 집엔 이것' (탈락/통과 없음)
             flat = []
             for t in p.get("tiers", []):
@@ -496,7 +504,7 @@ def main():
             dress(p, sv)
         p["picking_tip"] = clarify(p.get("picking_tip"))
         if p.get("read_n"):  # '후기 N개를 읽고'는 표에서 다시 더함(표를 고치면 같이 바뀌게)
-            p["read_n"] = sum(int(m.group(1).replace(",", "")) for r in p.get("table", []) for m in [re.search(r"(\d[\d,]*)개 중 (?:약 )?\d", r.get("fs") or "")] if m)
+            p["read_n"] = sum(int(m.group(1).replace(",", "")) for r in p.get("table", []) for m in [re.search(r"(\d[\d,]*)개 중 (?:약 )?\d", r.get("fs") or "")] if m) - p.get("read_less", 0)  # read_less: 읽지 않고 검색으로만 확인한 수
         if p["slug"] in NO_POWER:  # 전기가 없는 물건은 기준 줄도 알맞은 말로
             p["criteria"] = [re.sub(r"^불꽃·스파크(?:·발화·감전)?·녹음 같은 심각한 안전 후기", "다치거나 위험했다는 심각한 안전 후기", c) for c in p["criteria"]]
         if p.get("kind") != "tiers" and not p.get("single") and SMALL not in p["criteria"]:
@@ -661,7 +669,7 @@ def main():
                 k = rule.per1k(r)
                 p["survivors"][r["i"]]["k1"] = f"{re.sub(r'^(?:그중|1,000개당) ', '', p['table_head'][2])} " + ("0개" if not k["fail"] else "1건뿐" if k["one"] else f"1,000개당 {k['text']}") if k else ""
         p["table"] = rows
-        p["table_note"] = p.get("table_note") or f"{p['as_of_ko']} 확인 · 나쁜 후기는 {'별점 1~2점' if '네이버' in (p.get('source_label') or '') else '쿠팡 별점 ‘나쁨’'}이고, 뺀 제품 가격은 그날 값이에요. {note}"
+        p["table_note"] = p.get("table_note") or f"{p['as_of_ko']} 확인 · 나쁜 후기는 {'별점 1~2점' if '네이버' in (p.get('source_label') or '') else '쿠팡 별점 ‘나쁨’'}이고, 뺀 제품 가격은 그날 값이에요. {note}" + (' ' + p['table_extra'] if p.get('table_extra') else '')
         for w in p.get("power", []):  # 전기요금: 1kWh 약 260원(200~400kWh 구간, 2026년 4분기, 부가세·기금 포함)
             k = w["w"] * w["h"] * 30 / 1000
             won = round(k * 260 / 100) * 100

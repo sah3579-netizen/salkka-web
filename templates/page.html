@@ -21,10 +21,11 @@
     {% if zero %}<p>{{ p.summary }}</p>{% endif %}
     {% if p.single and p.answer_notes %}{% for t in p.answer_notes %}<p>{{ t }}</p>{% endfor %}{% endif %}
     {% if p.sel %}{% if zero %}<p class="altsh"><b>대신 이런 제품은 남았어요</b></p>{% endif %}<ul class="picks">{% for s in p.sel %}<li>
-      {{ photo(s, 'pkimg', false) }}<div class="pkb"><span class="pkw">{{ s.who or s.type }}</span><b class="pkn">{{ s.name }}</b><span class="pkp"><b>{{ s.price_short }}</b>{% if s.long_n %}<br>{% else %}&ensp;{% endif %}<span class="nb">{{ s.num_short }}</span></span></div>{{ btns(s) }}
+      {{ photo(s, 'pkimg', false) }}<div class="pkb"><span class="pkw">{{ s.who or s.type }}</span><b class="pkn">{{ s.name }}</b><span class="pkp"><b>{{ s.price_short }}</b>{% if s.long_n %}<br>{% else %}&ensp;{% endif %}<span class="nb">{{ s.num_short }}</span>{% if tiers %}<br>고장으로도 검색해 모은 글{% endif %}</span></div>{{ btns(s) }}
     </li>{% endfor %}</ul>{% endif %}
     {% if p.more %}{% set mn = p.more|map(attribute="name")|list %}<p class="drop">✅ {{ mn[:2]|join(", ") }}{% if mn|length > 2 %} 등 {{ mn|length }}개{% endif %}도 기준은 통과했어요. <a href="#passed">보기</a></p>{% endif %}
     {% if not zero and not p.single and not tiers and p.excluded %}<p class="drop">❌ 나머지 {{ p.excluded|length }}개는 고르지 않았어요. <a href="#excluded">이유 보기</a></p>{% endif %}
+    {% if p.changed_note %}<p class="small chg">{{ p.changed_note }} <a href="{{ root }}method/#changed">바뀐 까닭 보기</a></p>{% endif %}
     {% if p.single and p.answer_notes %}{% elif p.answer_notes %}{% for t in p.answer_notes %}<p>{{ t }}</p>{% endfor %}{% elif not zero %}<p>{{ p.brief }}</p>{% endif %}
   </section>
 
@@ -117,7 +118,7 @@
     <p class="small">{{ p.excluded_summary }}</p>
   </section>{% else %}<p class="small">{{ p.excluded_summary }}</p>{% endif %}
   {% elif not tiers %}<section id="excluded">
-    {% set others = p.excluded|selectattr("other")|list %}<h2>{% if others %}고르지 않은 {{ p.name }} {{ p.excluded|length }}개{% elif p.excluded %}뺀 {{ p.name }} {{ p.excluded|length }}개와 이유{% else %}뺀 제품은 없어요{% endif %}</h2>
+    {% set others = p.excluded|selectattr("other")|list %}<h2>{% if others %}고르지 않은 {{ p.name }} {{ p.excluded|length }}개{% elif p.excluded %}{{ '고르지 않은' if p.excluded|selectattr("soft")|list else '뺀' }} {{ p.name }} {{ p.excluded|length }}개와 이유{% else %}뺀 제품은 없어요{% endif %}</h2>
     <p>{{ p.excluded_summary }}{% if p.excluded %} <span class="small">고장 수는 전체 후기 1,000개 기준이에요(<a href="{{ root }}method/#count">셈하는 법</a>).</span>{% endif %}</p>
     {% if p.excluded|length > 3 %}<details class="fold exfold"><summary>제품마다 이유 보기 ({{ p.excluded|length }}개)</summary>{% endif %}
     {% if others %}{% set badones = p.excluded|rejectattr("other")|list %}
