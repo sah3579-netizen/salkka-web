@@ -77,6 +77,10 @@ def per1k(r):
         one = fl == 1 and rate > LIMIT
         approx = grow or (fl > 0 and bool(re.search(r"약 |~", fs)))
         text = "1건뿐" if one else ("약 " if approx and not least else "") + num + "개" + (" 이상" if least else "")
+        rng = re.search(r"개 중 (\d[\d,]*)~(\d[\d,]*)개", fs)  # '36개 중 4~5개' → 0.5~0.7개
+        if rng and not grow and not one:
+            hi = _n(rng[2]) / t * 1000
+            text = f"약 {round((lo + hi) / 2)}개" if lo >= 10 else f"{num}~{fmt(hi)}개" if fmt(hi) != num else f"약 {num}개"
     return {"rate": rate, "num": num, "text": text, "one": one, "over": rate > LIMIT and fl >= 2, "hold": hold, "fail": fl, "read": rd, "bad": bad, "total": t,
             "grow": grow, "lo": lo, "hi": hi, "says": {num, fmt(hi)} if "~" in text else {num}}
 

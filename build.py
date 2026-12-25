@@ -341,6 +341,8 @@ def dress(p, s):
         bad = [re.sub(r"^아쉬운 점: ", "", x) for x in bad]
         if bad and bad[0].startswith("주의:") and not s.get("caution"):  # 안전 후기 1건은 빨간 줄로
             s["caution"] = bad.pop(0)[3:].strip()
+        if s.get("caution"):
+            s["caution_short"] = re.sub(r"\s*\([^)]*\)", "", s["caution"]).strip()
         plus = []  # '고장 0건' 같은 줄은 아쉬운 점이 아니라 좋은 점이라 옮김
         for x in list(bad):
             m = re.match(r"^((?:심각|안전|고장|불·|화상|떨어짐|안 마름|한쪽)[^,]{0,40}?)\s*(?:후기\s*)?(?:는\s*)?0[건개](\s*\(.*\))?$", x)
@@ -399,8 +401,14 @@ def metric_note(p):
     rk = [(r, k) for r, k in ((r, rule.per1k(r)) for r in p.get("table", []) if "n" in r) if k]
     ks = [k for _, k in rk]
     t = f"‘1,000개당 {w}’은 {w} 후기 수를 전체 후기 1,000개 기준으로 바꾼 값이고, 2개를 넘으면 빼요."
-    if any(k["grow"] and r.get("src") == "n" for r, k in rk):
+    grown = any(k["grow"] and r.get("src") == "n" for r, k in rk)
+    rough = any(not k["grow"] and k["text"].startswith("약 ") for r, k in rk)  # 다 읽었지만 고장인지 애매한 글이 있어 어림으로 센 것
+    if grown and rough:
+        t += " ‘약’은 센 수가 어림이거나, 나쁜 후기를 다 읽지 않아 읽은 비율만큼 늘려 셈한 값이에요."
+    elif grown:
         t += " ‘약’은 나쁜 후기를 다 읽지 않아 읽은 비율만큼 늘려 셈한 값이라 실제보다 클 수 있어요."
+    elif rough:
+        t += f" ‘약’은 {w}인지 애매한 글이 있어 어림으로 센 값이에요."
     c = [k for r, k in rk if k["grow"] and r.get("src") != "n"]
     if any("~" in k["text"] for k in c):
         x = next(k["text"] for k in c if "~" in k["text"])
@@ -660,6 +668,8 @@ def main():
                     line = f"나쁜 후기 중 {w} <b>{r['f']}</b> ({r['fs']})" if r["f"] != "-" else f"나쁜 후기에 글이 없어 {w}은 세지 못했어요" if re.search(r"글(이|도)? ?없", r["fs"]) else ""
                 p["survivors"][r["i"]]["fail_line"] = line
         note = metric_note(p) if p.get("table") else ""
+        w = re.sub(r"^(?:그중|1,000개당) ", "", p["table_head"][2])
+        p["metric_w"] = f"{w} 수는" if w == "고장" else f"‘{w}’ 개수는"
         drop = [r for r in p.get("table", []) if r.get("i") is None]
         if len(drop) == len(p.get("excluded", [])) and p.get("metric") != "share":  # 뺀 이유 옆에 고장 수를 자동으로(표와 늘 같게)
             w = re.sub(r"^(?:그중|1,000개당) ", "", p["table_head"][2])
