@@ -19,7 +19,7 @@ jobs:
         with: {fetch-depth: 2}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install jinja2 markdown
+      - run: pip install jinja2 markdown pillow
       - run: python build.py
         env:
           FETCH_IMAGES: "1"

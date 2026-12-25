@@ -20,7 +20,7 @@
         {% for r in v.rows %}<tr><th>{{ r.h }}</th>{% for c in r.c %}<td>{{ c[0] }}{% if c[1] %}<span class="sub">{{ c[1] }}</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}
       </tbody>
     </table>
-    <p class="small">‘{{ v.p.table_head[2] }}’은 읽은 나쁜 후기 안에서 센 비율이에요. 실제 고장률이 아니에요.</p>
+    <p class="small">‘{{ v.p.table_head[2] }}’은 그런 후기 수를 전체 후기 1,000개 기준으로 바꾼 값이에요. 실제 고장률은 아니에요.</p>
   </section>
   <section id="compare">
     <h2>좋은 점과 아쉬운 점</h2>

@@ -16,6 +16,8 @@ import markdown
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+import rule
+
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "_site"
 BANNED = ["써보니", "써봤다", "써 봤", "써본", "내 기준", "우리 집 기준"]
@@ -155,7 +157,7 @@ _NOT_SAFE_RE = _re_seo.compile("초코|만에 녹\\)")  # 초콜릿이 녹은 �
 
 
 NO_POWER = {"advent-calendar", "auto-drain-cover", "cat-house", "christmas-wreath", "crampons", "dish-drying-mat", "door-draft-stopper", "floor-noise-mat",
-            "mens-winter-boots", "needle-threader", "rust-remover", "snow-chain", "toothbrush-cup", "trash-bag-holder", "windshield-frost-cover"}  # 전기가 없는 물건(새 페이지면 여기 더함)
+            "mens-winter-boots", "needle-threader", "rust-remover", "snow-chain", "toilet-cleaner", "toothbrush-cup", "trash-bag-holder", "windshield-frost-cover"}  # 전기가 없는 물건(새 페이지면 여기 더함)
 
 
 def safe_words(p):
@@ -373,7 +375,7 @@ def dress(p, s):
         s["bad_list"] = bad
 
 
-SMALL = "나쁜 후기가 10개가 안 되는 제품은 고장·안전 이야기가 하나도 없을 때만 남기고 ‘표본이 적다’고 밝힘. 하나라도 있으면 고르지 않음"
+SMALL = "나쁜 후기가 10개가 안 되는 제품은 ‘표본이 적다’고 밝힘"
 
 
 def bad_count(r):
@@ -388,6 +390,25 @@ def kind_of(s):
     return " · ".join(x for x in t if x and not re.fullmatch(r"\d+(?:만|천)(?: \d천)? 원대", x)) or s["name"]
 
 
+def metric_note(p):
+    """비교표 아래 설명: 1,000개당 값을 어떻게 셈했나(12/25 새 기준)"""
+    w = re.sub(r"^(?:그중|1,000개당) ", "", p["table_head"][2])
+    rk = [(r, k) for r, k in ((r, rule.per1k(r)) for r in p.get("table", []) if "n" in r) if k]
+    ks = [k for _, k in rk]
+    t = f"‘1,000개당 {w}’은 {w} 후기 수를 전체 후기 1,000개 기준으로 바꾼 값이고, 2개를 넘으면 빼요."
+    if any(k["grow"] and r.get("src") == "n" for r, k in rk):
+        t += " ‘약’은 나쁜 후기를 다 읽지 않아 읽은 비율만큼 늘려 셈한 값이라 실제보다 클 수 있어요."
+    c = [k for r, k in rk if k["grow"] and r.get("src") != "n"]
+    if any("~" in k["text"] for k in c):
+        x = next(k["text"] for k in c if "~" in k["text"])
+        t += f" ‘{x}’처럼 적은 것은 나쁜 후기를 다 읽지 못한 제품이에요. 앞은 읽은 것만, 뒤는 안 읽은 것까지 같은 비율로 본 값이에요."
+    if any("이상" in k["text"] for k in c):
+        t += " ‘이상’은 읽은 것만 센 값이에요." + (" 나머지에 따라 2개를 넘을 수도 있으면 보류했어요." if any(k["hold"] for k in c) else "")
+    if any(k["fail"] == 1 and k["rate"] > rule.LIMIT for k in ks):
+        t += " 1건뿐이면 이 기준으로는 빼지 않아요."
+    return t + " 실제 고장률은 아니에요."
+
+
 def hour(h):
     return f"{round(h * 60)}분" if h < 1 else f"{h:g}시간"
 
@@ -398,7 +419,8 @@ def table_rows(p):
     for r in p.get("table", []):
         i = r.get("i")
         price = p["survivors"][i]["price_short"] if i is not None and i < len(p["survivors"]) else r.get("p", "")
-        cells = r.get("c") or [[r.get("b", "-"), r.get("bs", "")], [r.get("f", "-"), r.get("fs", "")], [r.get("v") or ("✅ 남음" if i is not None else "❌ 뺌"), r.get("vs", "")]]
+        k = None if p.get("metric") == "share" else rule.per1k(r)  # 12/25: 고장은 후기 1,000개당 개수로
+        cells = r.get("c") or [[r.get("b", "-"), r.get("bs", "")], [k["text"], rule.sub(r)] if k else [r.get("f", "-"), r.get("fs", "")], [r.get("v") or ("✅ 남음" if i is not None else "❌ 뺌"), r.get("vs", "")]]
         if i is not None and i < len(p["survivors"]):
             p["survivors"][i]["cells"] = cells
         out.append({"n": r["n"], "p": price, "c": cells, "keep": i is not None})
@@ -434,6 +456,7 @@ def main():
     pages, errs = [], []
     for path in sorted((ROOT / "data" / "pages").glob("*.json")):
         p = json.loads(path.read_text(encoding="utf-8"))
+        rule.mark(p)  # 줄마다 쿠팡·네이버 표시(다 못 읽었을 때 셈하는 법이 달라요)
         if p.get("kind") == "tiers":  # 대형가전 L편: 가격대별 '이런 집엔 이것' (탈락/통과 없음)
             flat = []
             for t in p.get("tiers", []):
@@ -481,7 +504,7 @@ def main():
             dress(p, sv)
         p["picking_tip"] = clarify(p.get("picking_tip"))
         if p.get("read_n"):  # '후기 N개를 읽고'는 표에서 다시 더함(표를 고치면 같이 바뀌게)
-            p["read_n"] = sum(int(m.group(1).replace(",", "")) for r in p.get("table", []) for m in [re.search(r"(\d[\d,]*)개 중 (?:약 )?\d", r.get("fs") or "")] if m)
+            p["read_n"] = sum(int(m.group(1).replace(",", "")) for r in p.get("table", []) for m in [re.search(r"(\d[\d,]*)개 중 (?:약 )?\d", r.get("fs") or "")] if m) - p.get("read_less", 0)  # read_less: 읽지 않고 검색으로만 확인한 수
         if p["slug"] in NO_POWER:  # 전기가 없는 물건은 기준 줄도 알맞은 말로
             p["criteria"] = [re.sub(r"^불꽃·스파크(?:·발화·감전)?·녹음 같은 심각한 안전 후기", "다치거나 위험했다는 심각한 안전 후기", c) for c in p["criteria"]]
         if p.get("kind") != "tiers" and not p.get("single") and SMALL not in p["criteria"]:
@@ -585,7 +608,13 @@ def main():
                 d = ". ".join(d.split(". ")[:-1]) + "." + extra
         t = p.get("seo_title") or t
         p["desc"] = d
-        p["sel"] = p["survivors"]
+        p["sel"] = [s for s in p["survivors"] if s.get("pick") is not False]  # 먼저 볼 제품. pick이 false면 '이것도 기준은 통과했어요'에 짧게
+        p["more"] = [s for s in p["survivors"] if s.get("pick") is False]
+        ds = sorted({tuple(map(int, m.groups())) for s in p["more"] for m in [re.search(r"(\d{4})년 (\d+)월 (\d+)일", s.get("price_date") or "")] if m})  # 짧은 목록 가격을 확인한 날
+        dk = [f"{y}년 {m}월 {d}일" for y, m, d in ds]
+        p["more_when"] = f"가격은 {dk[0]} 값이에요." if len(dk) == 1 else f"가격은 {dk[0]}~{dk[-1][6:]}에 확인한 값이에요." if dk else ""
+        for i, s in enumerate(p["survivors"]):
+            s["no"] = i + 1
         if not p["survivors"]:  # 모두 뺀 페이지: 다른 페이지에서 남은 제품을 대신 보여 줌
             p["sel"] = []
             for a in p.get("alts", []):
@@ -614,14 +643,36 @@ def main():
         # 위쪽 상자: 고른 제품 줄에 이미 있는 이름·값·비율은 되풀이하지 않고 나머지 문장만
         rest = [x for x in sentences(p["summary"]) if not re.search(r"남았어요$|남겼어요$|예요$.*남", x)]
         p["brief"] = ". ".join(rest) + "." if rest and p["survivors"] else p["summary"]
-        p["table_head"] = p.get("table_head") or ["제품 · 가격", "나쁜 후기", "그중 고장", "결과"]
+        p["table_head"] = p.get("table_head") or ["제품 · 가격", "나쁜 후기", "1,000개당 고장", "결과"]
         rows = table_rows(p)
         for r in p.get("table", []):  # 남은 제품 카드에도 같은 고장 숫자를 한 줄로
             if r.get("i") is not None and r.get("fs") and r["i"] < len(p["survivors"]):
-                w = p["table_head"][2].replace("그중 ", "")
-                p["survivors"][r["i"]]["fail_line"] = f"나쁜 후기 중 {w} <b>{r['f']}</b> ({r['fs']})" if r["f"] != "-" else f"나쁜 후기에 글이 없어 {w}은 세지 못했어요" if re.search(r"글(이|도)? ?없", r["fs"]) else ""
+                w = re.sub(r"^(?:그중|1,000개당) ", "", p["table_head"][2])
+                k = None if p.get("metric") == "share" else rule.per1k(r)
+                if k and k["fail"]:
+                    line = f"{w} 후기는 <b>1건뿐</b>이에요 ({rule.sub(r)})" if k["one"] else f"{w} 후기는 1,000개당 <b>{k['text']}</b> ({rule.sub(r)})"
+                elif k:
+                    line = f"{w} 후기 <b>0개</b> ({rule.sub(r)})" if k["read"] else ""
+                else:
+                    line = f"나쁜 후기 중 {w} <b>{r['f']}</b> ({r['fs']})" if r["f"] != "-" else f"나쁜 후기에 글이 없어 {w}은 세지 못했어요" if re.search(r"글(이|도)? ?없", r["fs"]) else ""
+                p["survivors"][r["i"]]["fail_line"] = line
+        note = metric_note(p) if p.get("table") else ""
+        drop = [r for r in p.get("table", []) if r.get("i") is None]
+        if len(drop) == len(p.get("excluded", [])) and p.get("metric") != "share":  # 뺀 이유 옆에 고장 수를 자동으로(표와 늘 같게)
+            w = re.sub(r"^(?:그중|1,000개당) ", "", p["table_head"][2])
+            for r, e in zip(drop, p["excluded"]):
+                k = rule.per1k(r)
+                e["k1"] = f"{w} 1,000개당 {k['text']}" if k and k["over"] else ""
+                m = re.search(r"([\d.]+)\s*%", str(e.get("bad_ratio") or ""))
+                e["why"] = "" if e["k1"] or (m and float(m[1]) > 3) else r.get("chip") or r.get("vs", "")  # 왜 뺐는지 한마디(안전 후기 2건, 별점 쏠림…)
+                e["b3"] = bool(m and float(m[1]) > 3)  # 3%를 넘은 것은 고장이 많아도 같이 빨갛게
+                e["soft"] = str(r.get("v", "")).startswith("➖")  # 보류·안 고름은 빨간색으로 보이지 않게
+        for r in p.get("table", []):
+            if r.get("i") is not None and r["i"] < len(p["survivors"]) and p.get("metric") != "share":
+                k = rule.per1k(r)
+                p["survivors"][r["i"]]["k1"] = f"{re.sub(r'^(?:그중|1,000개당) ', '', p['table_head'][2])} " + ("0개" if not k["fail"] else "1건뿐" if k["one"] else f"1,000개당 {k['text']}") if k else ""
         p["table"] = rows
-        p["table_note"] = p.get("table_note") or f"{p['as_of_ko']} 확인 · 나쁜 후기는 {'별점 1~2점' if '네이버' in (p.get('source_label') or '') else '쿠팡 별점 ‘나쁨’'}, ‘{p['table_head'][2]}’은 읽은 나쁜 후기 안에서 센 비율이에요 · 뺀 제품 가격은 그날 값이에요"
+        p["table_note"] = p.get("table_note") or f"{p['as_of_ko']} 확인 · 나쁜 후기는 {'별점 1~2점' if '네이버' in (p.get('source_label') or '') else '쿠팡 별점 ‘나쁨’'}이고, 뺀 제품 가격은 그날 값이에요. {note}" + (' ' + p['table_extra'] if p.get('table_extra') else '')
         for w in p.get("power", []):  # 전기요금: 1kWh 약 260원(200~400kWh 구간, 2026년 4분기, 부가세·기금 포함)
             k = w["w"] * w["h"] * 30 / 1000
             won = round(k * 260 / 100) * 100
@@ -701,8 +752,11 @@ def main():
            description="소비전력·하루 사용 시간·평소 사용량을 넣으면 한전 누진 요금으로 한 달에 더 나오는 전기요금을 계산해요.",
            canonical=f"{base}tools/heating-cost/", jsonld=[json.dumps({"@context": "https://schema.org", "@type": "WebApplication", "name": "난방기구 전기요금 계산기", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "url": f"{base}tools/heating-cost/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}, ensure_ascii=False)])
     groups, shown = [], {q["slug"] for q in recent}
+    now = dt.date.today()
+    late = set() if now.month == 11 or (now.month == 12 and now.day < 25) else {"advent-calendar", "christmas-tree", "wall-christmas-tree", "christmas-wreath"}  # 크리스마스가 지나면 첫 화면에서 뒤로
     for h in hubs:  # 첫 화면: 모음마다 사진 카드 6개
         rest = [q for q in h["pages"] if q["slug"] not in shown and q["thumb"] and not q.get("single")]
+        rest.sort(key=lambda q: q["slug"] in late)
         g = rest[:6]
         shown |= {q["slug"] for q in g}
         groups.append({"slug": h["slug"], "title": h.get("crumb") or h["h1"].split(",")[0], "pages": g, "total": len(h["pages"])})
@@ -788,6 +842,14 @@ def main():
     held = ROOT / "data" / "hold" / "stays.html"  # 허브 검수에서 숙소만 다시 볼 때: 통과할 때까지 지금 공개된 판을 그대로 둠(통과하면 이 파일을 지움)
     if held.exists():
         (OUT / "stays" / "index.html").write_text(held.read_text(encoding="utf-8"), encoding="utf-8")
+    rf = ROOT / "data" / "redirects.json"  # 없앤 쪽의 옛 주소는 이어지는 쪽으로 보냄(사이트맵에는 안 넣음)
+    for old, new in (json.loads(rf.read_text(encoding="utf-8")) if rf.exists() else {}).items():
+        to = f"{base}{new}/"
+        (OUT / old).mkdir(parents=True, exist_ok=True)
+        (OUT / old / "index.html").write_text(
+            f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>주소가 바뀌었어요 — {site["name"]}</title>'
+            f'<link rel="canonical" href="{to}"><meta http-equiv="refresh" content="0; url={to}"><meta name="viewport" content="width=device-width,initial-scale=1"></head>'
+            f'<body><p>주소가 바뀌었어요. <a href="{to}">새 페이지로 가기</a></p></body></html>\n', encoding="utf-8")
     render("404.html", OUT / "404.html", root="/", title=f"찾는 페이지가 없어요 — {site['name']}", description="", canonical=base, noindex=True, hubs=hubs, jsonld=[])
     render("method.html", OUT / "method" / "index.html", root="../", title=f"거르는 방법 — {site['name']}",
            description="많이 팔린 제품을 낮은 별점 리뷰로 거르는 방법", canonical=f"{base}method/", jsonld=[])

@@ -19,14 +19,14 @@
       "model": "CR-0155",
       "price": "4만 원대",
       "bad_ratio": "2.6% (1,462개 중 38개)",
-      "note": "고장 1건(2.6%, '보온 자꾸 꺼짐'). '1인분도 안 될 만큼 작다' 3건, 설익음 3건, 보온 꺼짐 2건. 심각 안전 0건",
+      "note": "고장 1건('보온 자꾸 꺼짐'). '1인분도 안 될 만큼 작다' 3건, 설익음 3건, 보온 꺼짐 2건. 심각 안전 0건",
       "link": "",
       "link_code": "i9oq3qqRSm",
       "image": "https://ads-partners.coupang.com/image1/q9AVL4MZ6S02teG-q3wxEwFu5d8OYY7uhZ6zXqOet-wm78ExSaAKOYmbROvBQ0IB-Xn3JbqhZ5ejDWvzkpZ-lPX1a5R_j7BcaLzC4Tn7fZM6PZzqKvlZ3leaPAc40Ojrlk1wrC6tUelD032LeAaAAL66PnhPGR1m1BOKgr919zJWC-2x_4aUZBD2t3PIpU16TFyYPqbH7ymgudqhEx4k4UCIfItyvjdd0G8UfqA44bqBXkvO4RTEwoYLNCHkrr4aZqFQBZr9rYiml9wl3HzdUrpmU6w6hAA1fNuIvufthblOQLSHiLTWmWiDEAHe4zVXM8MSKwZYtOXTgppcJff06YVwIXYk5FbkP4CEVhEdSTYVHloQbwQki4FyKqhLO41b2yOpSdH1LFvAFoU_kGgEWs_9ho2FyTx-nYPe6FvMCVVTSFRGzYluIvdBJ7nhBMqBtyge4gul--1tM8t0g6dSEj4gcBhqs4xbpPn28HTSf2k7N0TPc3LgrHDGDYV3akXtPqCNJNy91kCAH3z8TmLJiEX7qSr8",
       "photo": "rice-cooker-1-1.jpg",
       "who": "딱 한 끼, 1인분만 지으려면",
       "good": [
-        "고장 후기가 읽은 38개 중 1개(2.6%)로 본 4개 중 가장 적어요",
+        "고장 후기가 읽은 38개 중 1개로 본 4개 중 가장 적어요",
         "나쁜 후기가 1,462개 중 38개(2.6%)예요"
       ]
     },
@@ -36,7 +36,7 @@
       "model": "PRAKA-200B",
       "price": "4만 원대",
       "bad_ratio": "2.85% (1,928개 중 55개)",
-      "note": "고장 3건(5.5%): '두 번 쓰고 고장', '한 번 되고 고장', 코팅 조금 벗겨짐. 보온하면 밥이 마른다는 후기 약 10건, 설익음. 심각 안전 0건",
+      "note": "고장 3건: '두 번 쓰고 고장', '한 번 되고 고장', 코팅 조금 벗겨짐. 보온하면 밥이 마른다는 후기 약 10건, 설익음. 심각 안전 0건",
       "link": "",
       "link_code": "i9oq3vTRYW",
       "image": "https://ads-partners.coupang.com/image1/N-V9pZywKCXa52-AN1oQXCrKgaHYP3g7LP4oYPF_kf75dONd42LWREc4iqK3cuhqfm7_VzNM-ZGr60DV8MOXAtr4_k3GcIgfJodXaPTwR4jIPrw26bDLBzdHfVb_obD63MkxlNNU8jwHfmF4bZO6N6uOvpEOrZy-2okCUTt2BzBkCca7xKLXrctF1fIBXrhcn3C04MMlRrGxwOxiwsXX3m9bHXMV90Bg1wcN2O5F0PaMFB7BshXqzV9DZ4voS89IWODlai_5RhEhYBczkkBHqZ7zB6DV5huWJ4fjvvkjkguCiU2iXpCgKv2uXjCNU43CcV6LpLQW3wPwg9DoLA7ZwBo4GeCbRoWDPKalwnJUmP4vG7qwRpPrTjGbrVFRyPxvAn-7ZgN_8hXpeQyHMdiujI6PveBOFmS5Jar5SiCPTbQZLKMDDi4qYJcmf8RJRtdEkD1ueXZkO-2e5fiw6srHMkCMWnOcRmii-NpTEihc4td03e9BSO7t10QT6pjyFz5G3BulTOYNYHA=",
@@ -44,7 +44,7 @@
       "who": "한두 공기 지어 두고 먹으려면",
       "good": [
         "소담보다 넉넉해서 한두 공기를 지을 수 있어요",
-        "고장 후기가 읽은 55개 중 3개(5.5%)로 기준 10%보다 적어요"
+        "고장 후기가 1,000개당 1.6개로 기준(2개) 안이에요"
       ]
     }
   ],
@@ -88,12 +88,12 @@
     "많이 팔린 제품의 낮은 별점(나쁨) 리뷰를 직접 읽음",
     "불꽃·스파크·발화·감전·녹음 같은 심각한 안전 후기: 1건이면 '주의' 표시, 2건 이상이면 탈락",
     "전체 리뷰 중 나쁜 리뷰 비율이 3%를 넘으면 탈락",
-    "고장·누수 같은 문제가 나쁜 리뷰 중 10%를 넘으면 탈락",
+    "고장·누수 후기가 전체 후기 1,000개당 2개를 넘으면 탈락. 1건뿐이면 이 기준으로는 빼지 않음",
     "최고 별점에 지나치게 몰린(약 94% 이상) 제품은 보류",
     "냄새·소음 같은 불만은 탈락 계산에 넣지 않고 아쉬운 점으로만 적음",
     "밥솥은 안 켜짐·에러·몇 번 쓰고 고장·내솥 코팅 벗겨짐을 고장으로 셈(설익음·밥맛·크기·보온 시간은 아쉬운 점으로만)"
   ],
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "lead_q": "1인용 전기밥솥 뭐 사야 해요? 싼 건 금방 고장 나지 않아요?",
   "quotes": [
     {
@@ -109,12 +109,12 @@
     {
       "product": "풍년 마이밀(남음)",
       "text": "두 번 쓰고 고장",
-      "why": "고장 5.5%"
+      "why": "고장 55개 중 3개"
     },
     {
       "product": "쿠쿠 소담(남음)",
       "text": "보온 자꾸 꺼짐",
-      "why": "고장 2.6%"
+      "why": "고장 38개 중 1개"
     }
   ],
   "check_before": [
