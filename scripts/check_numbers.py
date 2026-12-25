@@ -86,7 +86,7 @@ def check(p):
         elif not keep and k and not k["over"] and re.search(r"(?:고장|불량|안 마름|찢어짐|파손|효과 없음) 많음$|^잘 떨어짐$", r.get("vs") or "") and not (a is not None and a > 3):
             out.append(f"{n}: 뺀 까닭이 고장인데 1,000개당 {k['text']}라 기준을 안 넘음 ‹{r.get('vs')}›")
         for m in re.finditer(r"1,000개당 (약 )?(\d+(?:\.\d+)?)개", txt):  # 제품 글에 적은 값이 표와 같은지
-            if k and m.group(2) not in {"2"} | k["says"] and not re.search(r"쿠팡|네이버", txt[max(0, m.start() - 60):m.end() + 40]) and "넣어도" not in txt[max(0, m.start() - 6):m.start()]:
+            if k and m.group(2) not in {"2"} | k["says"] and not re.search(r"쿠팡|네이버", txt[max(0, m.start() - 60):m.end() + 40]) and not re.search(r"넣어도|세도|세면", txt[max(0, m.start() - 6):m.start()]):
                 out.append(f"{n}: 1,000개당 값 표 {k['num']} ≠ 글 {m.group(2)}")
         if keep and a is not None and a > 3 and "%" in str(r.get("b")):
             out.append(f"{n}: 남은 제품인데 나쁜 후기 {a}%로 기준 3% 넘음")
@@ -102,7 +102,7 @@ def check(p):
                 for z in re.finditer(r"(?<![\d,~.])(\d+\.\d+)개", m.group(0)):
                     v, at = z.group(1), m.start() + z.start()
                     b0 = max([i.end() for i in re.finditer(r"(?<!\d)\.\s|요\.\s", x[:at])] + [0])  # 그 문장만 봄
-                    if ks and v not in have and not re.search(r"쿠팡(?!에서 많이)|네이버(?!에서 후기)|넣어도", x[b0:at + 15]):
+                    if ks and v not in have and not re.search(r"쿠팡(?!에서 많이)|네이버(?!에서 후기)|넣어도|빼고 세도", x[b0:at + 15]):
                         out.append(f"표에 없는 값 1,000개당 {v}개 ‹{m.group(0)[:50]}› {path}")
     return out
 
