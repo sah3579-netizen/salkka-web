@@ -105,6 +105,8 @@ def check(p):
     if p.get("kind") != "tiers" and p.get("metric") != "share":  # 쪽 전체 글의 '1,000개당 N개'가 표에 있는 값인지
         ks = [k for k in (rule.per1k(r) for r in T) if k]
         have = {"2"}.union(*(k["says"] for k in ks))
+        if len(p.get("table_head") or []) > 3 and p["table_head"][3].startswith("1,000개당"):  # 넷째 칸도 1,000개당 값인 표(예: 안 빨림)
+            have |= {z for r in T for z in re.findall(r"\d+(?:\.\d+)?", str(r.get("v") or ""))}
         for path, x in texts({k: v for k, v in p.items() if k not in ("table", "sources")}):
             if "10%를 넘" in x or "10%보다" in x or "기준 10%" in x:
                 out.append(f"옛 기준(고장 10%)이 남음 ‹{x[:60]}› {path}")

@@ -33,7 +33,7 @@
 
   {% if p.table %}<section id="table">
     <h2>{{ p.name }} {{ p.sample_size if not tiers else p.table|length }}개 한눈에 비교</h2>
-    <div class="tablewrap"><table class="ctable{% if p.table_head[2].startswith('1,000개당') %} k4{% endif %}">
+    <div class="tablewrap"><table class="ctable{% if p.table_head|length > 3 and p.table_head[3].startswith('1,000개당') %} k4b{% elif p.table_head[2].startswith('1,000개당') %} k4{% endif %}">
       <thead><tr>{% for h in p.table_head %}<th>{{ h }}</th>{% endfor %}</tr></thead>
       <tbody>{% for r in p.table %}<tr class="{{ 'keep' if r.keep else 'out' }}"><td><b>{{ r.n }}</b><span class="sub">{{ r.p }}</span></td>{% for c in r.c %}<td>{{ c[0] }}{% if c[1] %}<span class="sub">{{ c[1] }}</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
     </table></div>
