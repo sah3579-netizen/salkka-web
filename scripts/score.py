@@ -71,7 +71,7 @@ def selected(p, by):
     if p.get("kind") == "tiers":
         return [m for t in p["tiers"] for m in t["models"]], "tiers"
     if p.get("survivors"):
-        return p["survivors"], "single" if p.get("single") else "normal"
+        return [x for x in p["survivors"] if x.get("pick") is not False], "single" if p.get("single") else "normal"  # 카드로 보여 주는 제품만(12/25)
     alts = []
     for a in p.get("alts", []):
         q = by.get(a["page"])

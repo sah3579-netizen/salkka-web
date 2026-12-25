@@ -10,13 +10,13 @@
   ],
   "title": "골전도 이어폰 추천 — 많이 팔린 9개 중 고장 후기로 거르고 남은 제품",
   "h1": "골전도 이어폰 추천: 많이 팔린 9개를 낮은 별점 리뷰로 걸렀어요",
-  "summary": "쿠팡에서 많이 팔린 골전도 이어폰 9개의 낮은 별점 리뷰를 읽고, 나쁜 리뷰가 3%를 넘거나 나쁜 리뷰 중 고장 후기가 10%를 넘는 제품을 뺐어요. 샥즈 오픈런 S803 국내 정품(17만 원대, 나쁜 리뷰 1.9%)과 맨큐 X22 수영용 MP3(3만 9천 원대, 2.0%)가 남았어요. 9개 모두 피부 트러블 후기는 0건이었어요.",
+  "summary": "쿠팡에서 많이 팔린 골전도 이어폰 9개의 낮은 별점 리뷰를 읽고, 나쁜 리뷰가 3%를 넘거나 고장 후기가 1,000개당 2개를 넘는 제품을 뺐어요. 샥즈 오픈런 S803 국내 정품(17만 원대, 나쁜 리뷰 1.9%)과 맨큐 X22 수영용 MP3(3만 9천 원대, 2.0%)가 남았어요. 9개 모두 피부 트러블 후기는 0건이었어요.",
   "as_of": "2026-11-29",
   "sample_size": 9,
   "criteria": [
     "쿠팡 '골전도 이어폰' 판매량순 상위 9개의 낮은 별점(나쁨) 리뷰를 직접 읽음 (귀걸이형 공기전도 제품은 제외)",
     "전체 리뷰 중 나쁜 리뷰 비율이 3%를 넘으면 탈락",
-    "나쁜 리뷰 중 고장(안 켜짐·먹통·작동 안 됨·충전 고장) 후기가 10%를 넘으면 탈락",
+    "고장(안 켜짐·먹통·작동 안 됨·충전 고장) 후기가 전체 후기 1,000개당 2개를 넘으면 탈락. 1건뿐이면 이 기준으로는 빼지 않음",
     "한쪽 소리 안 남·피부 트러블 후기도 함께 셈",
     "최고 별점에 지나치게 몰린 제품은 보류",
     "냄새·소음 같은 불만은 탈락 계산에 넣지 않고 아쉬운 점으로만 적음"
@@ -28,7 +28,7 @@
       "model": "S803",
       "price": "17만 원대",
       "bad_ratio": "1.9% (3,327개 중 64개)",
-      "note": "나쁜 리뷰 64개 중 고장·충전 고장 4건(6%). 심각 안전 0건",
+      "note": "나쁜 리뷰 64개 중 고장·충전 고장 4건. 심각 안전 0건",
       "link": "",
       "link_code": "i4bqVIWQDs",
       "image": "https://ads-partners.coupang.com/image1/T96kAllgMzsgFLg3T4vUoDsYO7iDFOWVyjuEpfPHktHYo2xDL6s2uIyTAGy1xX8uUBFWY6saff0RzHwfeCoJ8_6X05qT2KBCiuzMJhasnidgbakil-x78w4BCPpho7DxXONfE-K9O0Ql7OG5cKtIwqrhPPgUInlet2-zMoov2Cks1wDfiX0cYkcSpY3mtEMTveyLFxYcKOlBC-VdYLS0qRcXe62DOj9aC_Hc_6pzoGtJpcuJaOo3cQivLhj5v95bk6PjBWmoyai2-s8khU3Dc8XTRnaMYaeYI522neHu4MbILKdN1iGXGmpj1440q5u8tKgzTuiXTJWZ0W2w59pf6MTahUFRuEqqHShoqUaj3UJv86Gq33yCqdJwxxMhrYDGxa6tn6DU-1KyfXIErPY3twGpdQaYh_B8GghZxRgpx3ooEWLBFs9W8XS93A6hveNSTKHMwWE7WRo6bzM3nF-WEnrgF38mMLNDJTleAqdx-g3g4NPGLsVF0thsm2GiTFBDc2IJhLhk80TvMaT-5hrmld_JKfng7e9j_ZSXfwWEHHDnAGLxzg5xmZ6Z4fJ1rGtK8NKb3B-w_rS39Hvfw8g2rhFv",
@@ -45,7 +45,7 @@
       "model": "X22",
       "price": "3만 9천 원대",
       "bad_ratio": "2.0% (2,954개 중 59개)",
-      "note": "나쁜 리뷰 57개를 읽어 고장 4건(7%): 수영장에서 쓰다 고장 2, 버튼 고장 1, 충전 고장 1. 판매자 연락·AS가 어렵다는 말도 있어요. 심각 안전 0건",
+      "note": "나쁜 리뷰 57개를 읽어 고장 4건: 수영장에서 쓰다 고장 2, 버튼 고장 1, 충전 고장 1. 판매자 연락·AS가 어렵다는 말도 있어요. 심각 안전 0건",
       "link": "",
       "link_code": "i4bqVNCT2i",
       "image": "https://ads-partners.coupang.com/image1/wqQVcPjdbfiUoMTqwj0IXTX_AlgMZqWpqVybmJ51m9BmPwBljPV0qJ3e3rMOHQLRdtv3rT1F9mGBhCJwUDah6bK5D5XyXzUz922Nv5e67u_9iIzKvm15sX8HzuLGiX3846EQ1iktHcKDyXYR6PevfHF7FxZmNqJIx32yBnpzSeZfAD2tqQqDx2pa5IBipadrp5ts3C6oA58wwiKo9Z_vDz09HMeKcvoU29abJNl9-C8Lua5Zl2aNT7yimenVyO5OkcmCCe-qVKqKI55U9NtyolR9A1PzxM1y23ufSHs1uVL9s5ZoC4z92_Pmah0GXm_YOnfIrm6ZwOHJpoDaigBzqgy_6urTPGt3Ub74Ayw2CKV0bdc1w_nU8QYcbiB-J5M-C40nMAzjCBomwTbvtx1rdP-H8_dEen0czCgfDa2Y48yrYw0NkoYLYePdLIVrN3bf-JbM9ikAA293t_tXETCntApKYno-GrWBQxMsatLhiDGJEaxkdOOqLYFBQs4Ga1GCrCu9j84-QfEjM7ogC_3pxUO2pAtPsurg90iVFj1bcmX0Pg==",
@@ -57,7 +57,7 @@
       ]
     }
   ],
-  "excluded_summary": "9개 중 7개를 뺐어요(보류 1개 포함). 나쁜 리뷰가 3%를 넘거나, 나쁜 리뷰 중 고장 후기가 10%를 넘거나, 별점이 한쪽에 몰린 제품이에요.",
+  "excluded_summary": "9개 중 7개를 뺐어요(보류 1개 포함). 나쁜 리뷰가 3%를 넘거나, 고장 후기가 1,000개당 2개를 넘거나, 별점이 한쪽에 몰린 제품이에요.",
   "excluded": [
     {
       "name": "아이리버 IB-GX1",
@@ -87,7 +87,7 @@
     {
       "name": "샥즈 오픈런 프로 2 S820",
       "bad_ratio": "2.1%",
-      "reason": "나쁜 리뷰 68개 중 고장 14건(21%), 판매자 상품이라 'AS가 안 된다'는 후기 여러 건"
+      "reason": "나쁜 리뷰 68개 중 고장 14건, 판매자 상품이라 'AS가 안 된다'는 후기 여러 건"
     },
     {
       "name": "맨큐 IPX8-b1 방수",
@@ -103,7 +103,7 @@
     },
     {
       "q": "샥즈 오픈런은 어느 판매처에서 사야 해요?",
-      "a": "이번 비교에서 국내 정품 S803은 남았고, 로켓직구판(나쁜 리뷰 4.9%)과 오픈런 프로 2 판매자 상품(고장 후기 비율 21%, AS 불만)은 빠졌어요. 같은 모델명이어도 판매처를 확인하세요."
+      "a": "이번 비교에서 국내 정품 S803은 남았고, 로켓직구판(나쁜 리뷰 4.9%)과 오픈런 프로 2 판매자 상품(고장 후기 1,000개당 4.4개, AS 불만)은 빠졌어요. 같은 모델명이어도 판매처를 확인하세요."
     },
     {
       "q": "골전도 이어폰을 오래 끼면 피부 트러블이 생기나요?",
@@ -123,7 +123,7 @@
     "수영용이면 방수와 내장 메모리(MP3) — 맨큐 X22도 수영장에서 쓰다 고장 났다는 후기 2건",
     "땀 — 아이리버 IB-GX1은 땀이 들어가면 고장·한쪽 안 들림이 많았음"
   ],
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "types": {
     "items": [
       {

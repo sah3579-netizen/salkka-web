@@ -27,7 +27,7 @@
       "photo": "hair-dryer-1.jpg",
       "who": "안전 후기가 하나도 없는 쪽을 원하면",
       "good": [
-        "고장 후기가 읽은 45개 중 1개(2.2%)예요",
+        "고장 후기가 읽은 45개 중 1개예요",
         "나쁜 후기가 3,355개 중 45개(1.3%)예요"
       ]
     },
@@ -38,7 +38,7 @@
       "price": "5만 원대",
       "bad_ratio": "1.4% (2,922개 중 41개)",
       "caution": "'전선이 타버렸다' 1건",
-      "note": "한 달·1주 만에 고장 2건, 몸체가 뜨겁다 1건(나쁜 리뷰 중 7%)",
+      "note": "한 달·1주 만에 고장 2건, 몸체가 뜨겁다 1건",
       "link": "",
       "link_code": "i4bqWeqe8O",
       "image": "https://ads-partners.coupang.com/image1/0s-iYftdWh432gVa0vv8bXXQ82N8-t8k02I384wuqLWRv3fz55bMGaG2w09WpxOLSOkWrw1abjx91wBVm86CYQWodfeuQnW8YFR_YC4b_ZzwIXJBKPfcr5XKSfTUW6F4LjnADKBuKUrd2lMcDouLzK7mNRKKfUxyfnLcQUcXMJ3TCZh6i6ZRI63jgANKRK5MWBgEMDTznKOpZX4WFexFwvEkpnM9oKRqRm_Yl1_M5r_cwhfcBeuJ-kbx4v7lDioiqiJCzbX0Q3ZBX26bMeFUTU-ltSVvnZrZiRiDRXEhw0Dhm5FIIjs4O2J9sqFedYgE7SeBPTcHLK_bEi0sjkTTb-CiQtSPyrptVCmLDzr0yH_PCwTuf_L-wqT6b9UczwCTmxXU7JRtAMNe7wGPeOkpW5PDJdWwR5EUFG2rYfo4f0m0Wn__3YXtd9PtBbY0FVxk0eMyihR2BHjfDtWaGIHmwMxEmLOVLzGlyhittVli6qCq0hhzG7vcxTjHuCFnPdiOy8h5To3HjHIDAcWI8gt2qX0ZWJr6r90=",
@@ -75,17 +75,17 @@
     {
       "name": "유닉스 에어스피더 UN-A7610",
       "bad_ratio": "1.7%",
-      "reason": "고장 후기가 나쁜 리뷰 34개 중 4건(12%)"
+      "reason": "나쁜 리뷰 34개 중 고장 4개(일주일·2주·두 달 만에 고장, 온풍 안 나옴). '탄 내 나요, 화재 나는 거 아닌가'라는 후기도 1건 있어요"
     },
     {
       "name": "벤하임 에어젯 BBD001",
       "bad_ratio": "2.1%",
-      "reason": "고장 후기가 나쁜 리뷰 중 10% 초과, 리뷰 이벤트 표시 다수"
+      "reason": "찬바람만 나옴 2, 두 달·일주일·석 달 만에 고장 3으로 읽은 나쁜 리뷰 50개 중 5개. '탄내 나더니 작동 안 됨' 1건도 있고, 쿠팡캐시를 주는 후기 행사 표시가 많았어요"
     },
     {
       "name": "Rotima YEY-GS87",
       "bad_ratio": "0.9%",
-      "reason": "전원이 안 꺼짐·'퍽 소리' 등 고장 후기가 읽은 나쁜 리뷰 64개 중 7건(10.9%)"
+      "reason": "안전 쪽 후기가 3건이에요: '콘센트 쪽에서 퍽 소리, 불날 뻔' 1, 전원이 안 꺼져 코드를 뽑았다 2. 고장 후기는 읽은 나쁜 리뷰 64개 중 7개였어요"
     },
     {
       "name": "TROKY Y7",
@@ -135,11 +135,11 @@
     "많이 팔린 제품의 낮은 별점(나쁨) 리뷰를 직접 읽음",
     "불꽃·스파크·발화·감전·녹음 같은 심각한 안전 후기: 1건이면 '주의' 표시, 2건 이상이면 탈락",
     "전체 리뷰 중 나쁜 리뷰 비율이 3%를 넘으면 탈락",
-    "고장·누수 같은 문제가 나쁜 리뷰 중 10%를 넘으면 탈락",
+    "고장·누수 후기가 전체 후기 1,000개당 2개를 넘으면 탈락. 1건뿐이면 이 기준으로는 빼지 않음",
     "최고 별점에 지나치게 몰린(약 94% 이상) 제품은 보류",
     "냄새·소음 같은 불만은 탈락 계산에 넣지 않고 아쉬운 점으로만 적음"
   ],
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "lead_q": "드라이기 뭐 사야 해요? 싼 건 불나지 않아요?",
   "quotes": [
     {
@@ -258,8 +258,9 @@
       "p": "29,800원",
       "b": "2.1%",
       "bs": "2,334개 중 49개",
-      "f": "-",
-      "vs": "고장 많음"
+      "f": "10%",
+      "vs": "고장 많음",
+      "fs": "50개 중 5개"
     },
     {
       "n": "Rotima YEY-GS87",
@@ -268,7 +269,7 @@
       "bs": "6,810개 중 59개",
       "f": "10.9%",
       "fs": "64개 중 7개",
-      "vs": "고장 많음"
+      "vs": "안전 후기 3건"
     },
     {
       "n": "TROKY Y7",

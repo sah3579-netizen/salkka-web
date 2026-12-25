@@ -8,6 +8,8 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+import rule  # 거르는 기준 ②(후기 1,000개당 고장 2개)
 
 
 def num(s):
@@ -75,15 +77,28 @@ def check(p):
             if f is not None and abs(f - q) > 1.1 and q not in (3.0, 10.0):
                 out.append(f"{n}: 고장 비율 표 {f} ≠ 글 {q} ‹{m.group(0)[:30]}›")
         head = (p.get("table_head") or ["", "", "고장"])[2]
-        if keep and f is not None and f > 10 and "%" in str(r.get("f")) and "효과" not in head:
-            out.append(f"{n}: 남은 제품인데 고장 {f}%로 기준 10% 넘음")
-        z = frac(r.get("fs"))
-        if keep and z and z[0] < 10 and z[1] > 0:
-            out.append(f"{n}: 나쁜 후기를 {z[0]}개만 읽었는데 고장 {z[1]}개 — 작은 표본 규칙으로는 보류")
+        k = None if p.get("metric") == "share" else rule.per1k(r)
+        if keep and k and k["over"]:
+            out.append(f"{n}: 남은 제품인데 고장이 1,000개당 {k['num']}개로 기준 2개를 넘음")
+        if not keep and k and not k["over"] and re.search(r"(?:고장|불량|안 마름|찢어짐|파손|효과 없음) 많음$|^잘 떨어짐$", r.get("vs") or "") and not (a is not None and a > 3):
+            out.append(f"{n}: 뺀 까닭이 고장인데 1,000개당 {k['text']}라 기준을 안 넘음 ‹{r.get('vs')}›")
+        for m in re.finditer(r"1,000개당 (약 )?(\d+(?:\.\d+)?)개", txt):  # 제품 글에 적은 값이 표와 같은지
+            if k and m.group(2) not in ("2", k["num"]) and not re.search(r"쿠팡|네이버", txt[max(0, m.start() - 60):m.end() + 40]) and "넣어도" not in txt[max(0, m.start() - 6):m.start()]:
+                out.append(f"{n}: 1,000개당 값 표 {k['num']} ≠ 글 {m.group(2)}")
         if keep and a is not None and a > 3 and "%" in str(r.get("b")):
             out.append(f"{n}: 남은 제품인데 나쁜 후기 {a}%로 기준 3% 넘음")
         if keep and f is None and re.search(r"고장|파손|누수|불량", txt) and not re.search(r"0건|0개|없", txt):
             out.append(f"{n}: 고장 이야기가 있는데 표에 비율이 없음 ‹{txt[:50]}›")
+    if p.get("kind") != "tiers" and p.get("metric") != "share":  # 쪽 전체 글의 '1,000개당 N개'가 표에 있는 값인지
+        ks = [k for k in (rule.per1k(r) for r in T) if k]
+        have = {k["num"] for k in ks} | {"2"}
+        for path, x in texts({k: v for k, v in p.items() if k not in ("table", "sources")}):
+            if "10%를 넘" in x or "10%보다" in x or "기준 10%" in x:
+                out.append(f"옛 기준(고장 10%)이 남음 ‹{x[:60]}› {path}")
+            for m in re.finditer(r"1,000개당[^.]{0,120}", x):
+                for v in re.findall(r"(?<![\d,~.])(\d+\.\d+)개", m.group(0)):
+                    if ks and v not in have and str(float(v)) not in {str(round(k["rate"], 1)) for k in ks} and not re.search(r"쿠팡|네이버|넣어도", x):
+                        out.append(f"표에 없는 값 1,000개당 {v}개 ‹{m.group(0)[:50]}› {path}")
     return out
 
 
