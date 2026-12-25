@@ -23,12 +23,16 @@ def _n(s):
 
 
 def fmt(x):
-    return f"{x:.2f}" if abs(x - LIMIT) < 0.05 else f"{max(x, 0.1):.1f}"
+    if abs(x - LIMIT) < 0.05:  # 경계에서는 자리를 더 보여 줌(2.0048 → 2.005)
+        s = f"{x:.2f}"
+        return f"{x:.3f}" if s == f"{LIMIT:.2f}" and x != LIMIT else s
+    return f"{max(x, 0.1):.1f}"
 
 
 def mark(p):
     """줄마다 후기를 읽은 곳: 'n' 네이버 · 'c' 쿠팡"""
-    d = "n" if "네이버" in (p.get("source_label") or "") else "c"
+    s0 = p.get("source_label") or ""
+    d = "n" if "네이버" in s0 and "쿠팡" not in s0 else "c"
     for r in p.get("table") or []:
         s = r.get("bs") or ""
         r["src"] = "c" if "쿠팡" in s else "n" if "네이버" in s else d
