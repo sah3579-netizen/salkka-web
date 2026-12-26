@@ -156,7 +156,7 @@ _SAFE_RE = _re_seo.compile("불꽃|스파크|감전|화재|불이 났|불탔|불
 _NOT_SAFE_RE = _re_seo.compile("초코|만에 녹\\)")  # 초콜릿이 녹은 것, 녹슨 것은 안전 후기가 아님
 
 
-NO_POWER = {"advent-calendar", "auto-drain-cover", "cat-house", "christmas-wreath", "crampons", "dish-drying-mat", "door-draft-stopper", "floor-noise-mat",
+NO_POWER = {"advent-calendar", "auto-drain-cover", "cat-house", "christmas-wreath", "crampons", "dish-drying-mat", "door-draft-stopper", "folding-bathtub", "floor-noise-mat",
             "mens-winter-boots", "needle-threader", "rust-remover", "snow-chain", "toilet-cleaner", "toothbrush-cup", "trash-bag-holder", "windshield-frost-cover"}  # 전기가 없는 물건(새 페이지면 여기 더함)
 
 
