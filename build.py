@@ -491,7 +491,7 @@ def main():
             sv["link"] = f"https://link.coupang.com/a/{sv['link_code']}" if live_links and sv.get("link_code") else ""
             sv["shop"] = "coupang" if sv["link"] else ""
             pr = prices.get(sv.get("link_code", ""))
-            if pr and sv["link"]:
+            if pr and sv["link"] and not sv.get("price_keep"):  # price_keep: 파트너스 값이 어느 옵션인지 몰라 상품 페이지에서 본 값을 씀
                 won = int(float(pr["price_won"]))
                 b0 = next((r.get("p", "") for r in p.get("table", []) if r.get("i") == p["survivors"].index(sv)), "")
                 b0 = int(re.sub(r"\D", "", b0)) if re.fullmatch(r"[\d,]+원", b0) else 0
