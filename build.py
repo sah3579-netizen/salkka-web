@@ -792,6 +792,7 @@ def main():
             st["img"] = (ROOT / "static" / "root" / "img" / "stays" / f"{st['번호']}.jpg").exists()
             ex = extra.get(st["번호"], {})
             st["imgnote"], st["ournote"] = ex.get("photo", "") if st["img"] else "", ex.get("note", "")
+            st["확인한 가격"] = _re.sub(r"(\d+)만 ?(\d)천 ?원", r"\1.\2만원", st["확인한 가격"])  # '13만2천원' → '13.2만원'(값을 못 읽어 999로 셈하던 것)
             nums = [float(x) for x in _re.findall(r"(\d+(?:\.\d+)?)만원", st["확인한 가격"])]
             st["min_price"] = min(nums) if nums else 999
             st["price_short"] = f"{st['min_price']:g}만원부터, {st['가격 날짜·조건'].split(' ')[0]} 기준"
@@ -804,7 +805,7 @@ def main():
                           else "room" if _re.search(r"제트스파|스파룸|자쿠지|월풀|히노끼|개인풀|객실[^,]{0,8}스파|객실 욕조", w) else "public")
             st["kind"] = extra.get(st["번호"], {}).get("kind", st["kind"])  # 값이 욕조 없는 방 값이면 '같이 쓰는 곳'으로
             st["onsen_room"] = bool(_re.search(r"욕조[^,]{0,14}온천수", w))
-            st["onsen_public"] = bool(_re.search(r"대온천탕|대온천장|온천장|온천사우나|스파월드|스파밸리|솔샘온천", w))
+            st["onsen_public"] = bool(_re.search(r"노천온천탕|대온천탕|대온천장|온천장|온천사우나|스파월드|스파밸리|솔샘온천", w))
             # 물놀이가 되는 방의 값: '노천탕 없는 객실'·일반실 값을 가장 싼 값으로 쓰지 않음
             seg = [x.strip() for x in st["확인한 가격"].split(" / ")]
             want = {"roten": r"노천탕 객실", "room": r"스파|히노끼|개인풀"}.get(st["kind"])
@@ -828,6 +829,9 @@ def main():
                 if m:
                     won = int(m.group(1).replace(",", "")) * {"만": 10000, "천": 1000}.get(m.group(2), 1)
                     fee, st["water_extra"] = won * 2 / 10000, f"온천 한 사람 {won:,}원"
+            won = extra.get(st["번호"], {}).get("fee")  # 글에서 못 읽는 따로 내는 온천 요금(한 사람, 원)
+            if won:
+                fee, st["water_extra"] = won * 2 / 10000, f"온천 한 사람 {won:,}원"
             st["water_total"] = st["water_price"] + fee  # 두 사람이 물놀이까지 할 때 값
         kinds = [("roten", "객실 안에 노천탕이 있는 곳", "방에서 바로 나가 쓰는 노천탕이에요. 온수 요금이 따로 붙는 곳이 많아요."),
                  ("room", "객실 안에 스파·개인풀·온천수 욕조가 있는 곳", "방 안에서 우리끼리만 써요. 스파룸은 일부 객실에만 있는 곳이 있으니 예약할 때 방 이름을 확인하세요."),
