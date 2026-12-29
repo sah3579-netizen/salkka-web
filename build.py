@@ -642,7 +642,16 @@ def main():
             if not p["survivors"] and any(x["page"] == a["page"] and x["i"] == a["i"] for x in p.get("alts", [])):
                 continue  # 위에서 대신 볼 제품으로 이미 보여 준 것
             if q and len(q["survivors"]) > a["i"]:
-                p["also_sel"].append(dict(q["survivors"][a["i"]], who=a["who"], from_page=q))
+                z = dict(q["survivors"][a["i"]], who=a["who"], from_page=q)
+                if a.get("card"):
+                    z["card_num"] = a["card"]
+                if a.get("sel"):  # 결론에서 같이 권하는 다른 쪽 제품(before: 앞, after: 뒤)
+                    p["joined"] = True
+                    k = sum(1 for x in p["sel"] if x.get("_b")) if a["sel"] == "before" else len(p["sel"])
+                    p["sel"].insert(k, dict(z, _b=a["sel"] == "before"))
+                else:
+                    p["also_sel"].append(z)
+        p["shops"] = sorted({x for x in list(p["shops"]) + [y for z in p["sel"] for y in (z.get("shop"), z.get("shop2"))] if x})
         p["shops"] = sorted({x for x in list(p["shops"]) + [y for z in p["also_sel"] for y in (z.get("shop"), z.get("shop2"))] if x})
         p["naver_only"] = p["shops"] == ["naver"]
         n = p.get("sample_size") or 0
