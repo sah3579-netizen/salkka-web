@@ -10,7 +10,7 @@
 {% block main %}
 {% set tiers = p.kind == 'tiers' %}{% set zero = not p.survivors %}
 {% macro table_block() %}  {% if p.table %}<section id="table">
-    <h2>{{ p.name }} {{ p.sample_size if not tiers else p.table|length }}개 한눈에 비교</h2>
+    <h2>{{ p.mixed_name or p.name }} {{ p.sample_size if not tiers else p.table|length }}개 한눈에 비교</h2>
     <div class="tablewrap"><table class="ctable{% if p.table_head|length > 3 and p.table_head[3].startswith('1,000개당') %} k4b{% elif p.table_head[2].startswith('1,000개당') %} k4{% endif %}">
       <thead><tr>{% for h in p.table_head %}<th>{{ h }}</th>{% endfor %}</tr></thead>
       <tbody>{% for r in p.table %}<tr class="{{ 'keep' if r.keep else 'out' }}"><td><b>{{ r.n }}</b><span class="sub">{{ r.p }}</span></td>{% for c in r.c %}<td>{{ c[0] }}{% if c[1] %}<span class="sub">{{ c[1] }}</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
@@ -59,7 +59,7 @@
 
   {% if tiers %}<p class="tip"><strong>{{ p.review_note or ('협찬·체험단 글은 빼고 실제 사용 후기 ' ~ p.review_n ~ '건만 모아 비교했어요') }}</strong></p>{% endif %}
   <section id="compare">
-    <h2>{% if zero %}{% if p.sel %}대신 볼 만한 제품{% else %}그래도 산다면{% endif %}{% elif p.single %}{{ p.name }} 자세히{% elif tiers %}{{ p.name }} 하나씩 볼게요{% elif p.more or p.joined %}{{ p.name }} 먼저 볼 제품 {{ p.sel|length }}개, {{ '자세히' if p.sel|length == 1 else '하나씩' }} 볼게요{% else %}{{ p.name }} 남은 제품 {{ p.survivors|length }}개, {{ '자세히' if p.survivors|length == 1 else '하나씩' }} 볼게요{% endif %}</h2>
+    <h2>{% if zero %}{% if p.sel %}대신 볼 만한 제품{% else %}그래도 산다면{% endif %}{% elif p.single %}{{ p.mixed_name or p.name }} 자세히{% elif tiers %}{{ p.mixed_name or p.name }} 하나씩 볼게요{% elif p.more or p.joined %}{{ p.mixed_name or p.name }} 먼저 볼 제품 {{ p.sel|length }}개, {{ '자세히' if p.sel|length == 1 else '하나씩' }} 볼게요{% else %}{{ p.mixed_name or p.name }} 남은 제품 {{ p.survivors|length }}개, {{ '자세히' if p.survivors|length == 1 else '하나씩' }} 볼게요{% endif %}</h2>
     {% if zero and p.no_survivor_note %}<p>{{ p.no_survivor_note }}</p>{% endif %}
     <div class="posts">
     {% for s in p.sel %}
@@ -134,7 +134,7 @@
     <p class="small">{{ p.excluded_summary }}</p>
   </section>{% else %}<p class="small">{{ p.excluded_summary }}</p>{% endif %}
   {% elif not tiers %}<section id="excluded">
-    {% set others = p.excluded|selectattr("other")|list %}<h2>{% if others %}고르지 않은 {{ p.name }} {{ p.excluded|length }}개{% elif p.excluded %}{{ '고르지 않은' if p.excluded|selectattr("soft")|list else '뺀' }} {{ p.name }} {{ p.excluded|length }}개와 이유{% else %}뺀 제품은 없어요{% endif %}</h2>
+    {% set others = p.excluded|selectattr("other")|list %}<h2>{% if others %}고르지 않은 {{ p.mixed_name or p.name }} {{ p.excluded|length }}개{% elif p.excluded %}{{ '고르지 않은' if p.excluded|selectattr("soft")|list else '뺀' }} {{ p.mixed_name or p.name }} {{ p.excluded|length }}개와 이유{% else %}뺀 제품은 없어요{% endif %}</h2>
     <p>{{ p.excluded_summary }}{% if p.excluded %} <span class="small">{{ p.metric_w or "고장 수는" }} 전체 후기 1,000개 기준이에요(<a href="{{ root }}method/#count">셈하는 법</a>).</span>{% endif %}</p>
     {% if p.excluded|length > 3 %}<details class="fold exfold"><summary>제품마다 이유 보기 ({{ p.excluded|length }}개)</summary>{% endif %}
     {% if others %}{% set badones = p.excluded|rejectattr("other")|list %}
