@@ -128,7 +128,7 @@ def jsonld_page(site, p, url):
              **({"image": s["image"]} if s.get("image") else {}),
              "url": f"{url}#p{i + 1}",
              "description": " · ".join(x for x in (kind_of(s), s["price"], ("" if p.get("kind") == "tiers" or not s.get("bad_ratio") else "나쁜 리뷰 ") + (s.get("bad_ratio") or ""), ". ".join(s["note"]) if isinstance(s.get("note"), list) else s.get("note")) if x)}
-            for i, s in enumerate(p["survivors"])
+            for i, s in enumerate(p["sel"] if p.get("joined") else p["survivors"])  # 결론에 보이는 제품과 같게(12/29)
         ],
     }
     faq = {
@@ -436,7 +436,7 @@ def table_rows(p):
         cells = r.get("c") or [[r.get("b", "-"), r.get("bs", "")], [k["text"], rule.sub(r)] if k else [r.get("f", "-"), r.get("fs", "")], [r.get("v") or ("✅ 남음" if i is not None else "❌ 뺌"), r.get("vs", "")]]
         if i is not None and i < len(p["survivors"]):
             p["survivors"][i]["cells"] = cells
-        out.append({"n": r["n"], "p": price, "c": cells, "keep": i is not None})
+        out.append({"n": r["n"], "p": price, "c": cells, "keep": i is not None and not r.get("wait")})  # wait: 후기는 통과했지만 아직 권하지 않는 것(인증 확인 전 등)
     return out
 
 
@@ -606,6 +606,8 @@ def main():
                            else f"{n_}개를 모두 뺌" if not m_ else f"{n_}개 모두 남음" if m_ == n_ else f"{n_}개 중 <b>{m_}개</b> 남음")
         th = next((x["image_src"] for x in p["survivors"] if x.get("image_src")), "")
         p["thumb"] = th
+    for p in pages:  # 다른 쪽 제품을 결론에 같이 놓을 때 그 제품의 표 줄을 빌려 쓰려고 먼저 만들어 둠
+        table_rows(p)
     for p in pages:
         url = f"{base}{p['slug']}/"
         t, d = seo_title_desc(p)
@@ -642,7 +644,16 @@ def main():
             if not p["survivors"] and any(x["page"] == a["page"] and x["i"] == a["i"] for x in p.get("alts", [])):
                 continue  # 위에서 대신 볼 제품으로 이미 보여 준 것
             if q and len(q["survivors"]) > a["i"]:
-                p["also_sel"].append(dict(q["survivors"][a["i"]], who=a["who"], from_page=q))
+                z = dict(q["survivors"][a["i"]], who=a["who"], from_page=q)
+                if a.get("card"):
+                    z["card_num"] = a["card"]
+                if a.get("sel"):  # 결론에서 같이 권하는 다른 쪽 제품(before: 앞, after: 뒤)
+                    p["joined"] = True
+                    k = sum(1 for x in p["sel"] if x.get("_b")) if a["sel"] == "before" else len(p["sel"])
+                    p["sel"].insert(k, dict(z, _b=a["sel"] == "before"))
+                else:
+                    p["also_sel"].append(z)
+        p["shops"] = sorted({x for x in list(p["shops"]) + [y for z in p["sel"] for y in (z.get("shop"), z.get("shop2"))] if x})
         p["shops"] = sorted({x for x in list(p["shops"]) + [y for z in p["also_sel"] for y in (z.get("shop"), z.get("shop2"))] if x})
         p["naver_only"] = p["shops"] == ["naver"]
         n = p.get("sample_size") or 0
@@ -687,11 +698,14 @@ def main():
                 k = rule.per1k(r)
                 p["survivors"][r["i"]]["k1"] = f"{re.sub(r'^(?:그중|1,000개당) ', '', p['table_head'][2])} " + ("0개" if not k["fail"] else "1건뿐" if k["one"] else f"1,000개당 {k['text']}") if k else ""
         p["table"] = rows
+        p["join_rows"] = [{"n": s["name"], "p": s["price_short"], "c": s["cells"], "from": s["from_page"]} for s in p["sel"] if p.get("joined") and s.get("from_page") and s.get("cells")]
         p["table_note"] = p.get("table_note") or f"{p['as_of_ko']} 확인 · 나쁜 후기는 {'쿠팡 별점 ‘나쁨’과 네이버 별점 1~2점' if '쿠팡' in (p.get('source_label') or '') else '별점 1~2점' if '네이버' in (p.get('source_label') or '') else '쿠팡 별점 ‘나쁨’'}이고, {'뺀 제품 ' if p.get('excluded') else ''}가격은 그날 값이에요. {note}" + (' ' + p['table_extra'] if p.get('table_extra') else '')
         for w in p.get("power", []):  # 전기요금: 1kWh 약 260원(200~400kWh 구간, 2026년 4분기, 부가세·기금 포함)
             k = w["w"] * w["h"] * 30 / 1000
             won = round(k * 260 / 100) * 100
             p.setdefault("upkeep", []).insert(0, f"{w['name'] if re.search(r'[0-9]W', w['name']) else w['name'] + '(' + format(w['w'], ',') + 'W)'}을 하루 {hour(w['h'])} 쓰면 한 달 약 {round(k, 1):g}kWh, 전기요금은 약 {won:,}원 더 나와요")
+        if p.get("joined"):  # 결론에서 뺀 제품 사진이 대표 그림이 되지 않게
+            p["thumb"] = next((x["image_src"] for x in p["sel"] if x.get("image_src")), p["thumb"])
         og = p["thumb"] or next((x["image_src"] for x in p["sel"] if x.get("image_src")), "") or "/img/og.png"
         render("page.html", OUT / p["slug"] / "index.html", p=p, root="../", title=t, og_image=base.rstrip("/") + og,
                description=d, canonical=url, jsonld=jsonld_page(site, p, url))

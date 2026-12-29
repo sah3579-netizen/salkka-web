@@ -71,7 +71,8 @@ def selected(p, by):
     if p.get("kind") == "tiers":
         return [m for t in p["tiers"] for m in t["models"]], "tiers"
     if p.get("survivors"):
-        return [x for x in p["survivors"] if x.get("pick") is not False], "single" if p.get("single") else "normal"  # 카드로 보여 주는 제품만(12/25)
+        join = [by[a["page"]]["survivors"][a["i"]] for a in p.get("also", []) if a.get("sel") and a["page"] in by]  # 결론에 같이 놓은 다른 비교의 제품(12/29)
+        return [x for x in p["survivors"] if x.get("pick") is not False] + join, "single" if p.get("single") else "normal"  # 카드로 보여 주는 제품만(12/25)
     alts = []
     for a in p.get("alts", []):
         q = by.get(a["page"])
