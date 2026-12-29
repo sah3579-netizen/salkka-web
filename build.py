@@ -436,7 +436,7 @@ def table_rows(p):
         cells = r.get("c") or [[r.get("b", "-"), r.get("bs", "")], [k["text"], rule.sub(r)] if k else [r.get("f", "-"), r.get("fs", "")], [r.get("v") or ("✅ 남음" if i is not None else "❌ 뺌"), r.get("vs", "")]]
         if i is not None and i < len(p["survivors"]):
             p["survivors"][i]["cells"] = cells
-        out.append({"n": r["n"], "p": price, "c": cells, "keep": i is not None})
+        out.append({"n": r["n"], "p": price, "c": cells, "keep": i is not None and not r.get("wait")})  # wait: 후기는 통과했지만 아직 권하지 않는 것(인증 확인 전 등)
     return out
 
 

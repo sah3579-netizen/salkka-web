@@ -41,8 +41,8 @@
     {% if p.more and not p.more_line %}{% set mn = p.more|map(attribute="name")|list %}<p class="drop">✅ {{ mn[:2]|join(", ") }}{% if mn|length > 2 %} 등 {{ mn|length }}개{% endif %}도 기준은 통과했어요. <a href="#passed">보기</a></p>{% endif %}
     {% if p.more_line %}<p class="drop">{{ p.more_line }} <a href="#passed">보기</a></p>{% endif %}
     {% if p.good_first %}<p class="drop">✅ 나쁜 후기까지 읽고 골랐어요. <a href="#table">비교한 표 보기</a></p>{% elif not zero and not p.single and not tiers and p.excluded %}<p class="drop">❌ 나머지 {{ p.excluded|length }}개는 고르지 않았어요. <a href="#excluded">이유 보기</a></p>{% endif %}
-    {% if p.changed_note %}<p class="small chg">{{ p.changed_note }} <a href="{{ root }}method/#changed">바뀐 까닭 보기</a></p>{% endif %}
     {% if p.single and p.answer_notes %}{% elif p.answer_notes %}{% for t in p.answer_notes %}<p>{{ t }}</p>{% endfor %}{% elif not zero %}<p>{{ p.brief }}</p>{% endif %}
+    {% if p.changed_note %}<p class="small chg">{{ p.changed_note }} <a href="{{ root }}method/#changed">바뀐 까닭 보기</a></p>{% endif %}
   </section>
 
   <nav class="toc" aria-label="바로 가기">{% if p.table or p.reasons %}<a href="#table">{{ '이유별 개수' if p.single else '비교표' }}</a>{% endif %}{% if p.sel %}<a href="#compare">{{ '제품 보기' if p.single else '하나씩 보기' }}</a>{% endif %}{% for x in p.extra or [] %}<a href="#{{ x.id }}">{{ x.toc }}</a>{% endfor %}{% if p.types %}<a href="#types">종류 차이</a>{% endif %}{% if p.check_before %}<a href="#check">사기 전 확인</a>{% endif %}{% if p.upkeep %}<a href="#upkeep">드는 돈·관리</a>{% endif %}{% if p.official_test %}<a href="#official-test">{{ p.official_test.toc or (p.test_org ~ ' 시험') }}</a>{% endif %}<a href="#faq">질문</a></nav>
@@ -91,7 +91,7 @@
   {% if p.good_first %}{{ table_block() }}{% endif %}
   {% if p.more %}<section id="passed">
     <h2>이것도 기준은 통과했어요</h2>
-    <p class="small">위 제품이 안 맞을 때 볼 {{ p.more|length }}개예요. {{ p.more_when }}</p>
+    <p class="small">{{ p.more_lead or "위 제품이 안 맞을 때 볼 " ~ p.more|length ~ "개예요." }} {{ p.more_when }}</p>
     <ul class="exlist">{% for s in p.more %}<li id="p{{ s.no }}"><strong>{{ s.name }}</strong> <span class="nb">{{ s.price_short }}</span><br><span class="chip2">{{ s.num_short }}</span>{% if s.k1 %} <span class="chip2">{{ s.k1 }}</span>{% endif %}{% if s.good_list %}<br><span class="exr">👍 {{ s.good_list|join(". ") }}</span>{% endif %}{% if s.bad_list %}<br><span class="exr">👎 {{ s.bad_list|join(". ") }}</span>{% endif %}{% if s.caution %}<br><strong class="exr">주의: {{ s.caution }}</strong>{% endif %}{% if s.link %}{{ btns(s) }}{% endif %}</li>{% endfor %}</ul>
   </section>{% endif %}
   {% if p.also_sel %}<section id="also">
