@@ -16,6 +16,12 @@
       <tbody>{% for r in p.table %}<tr class="{{ 'keep' if r.keep else 'out' }}"><td><b>{{ r.n }}</b><span class="sub">{{ r.p }}</span></td>{% for c in r.c %}<td>{{ c[0] }}{% if c[1] %}<span class="sub">{{ c[1] }}</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
     </table></div>
     <p class="small">{{ p.table_note }}</p>
+    {% if p.join_rows %}<h3>따로 본 비교에서 고른 {{ p.join_rows|length }}개</h3>
+    <div class="tablewrap"><table class="ctable{% if p.table_head[2].startswith('1,000개당') %} k4{% endif %}">
+      <thead><tr>{% for h in p.table_head %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for r in p.join_rows %}<tr class="keep"><td><b>{{ r.n }}</b><span class="sub">{{ r.p }}</span></td>{% for c in r.c %}<td>{{ c[0] }}{% if c[1] %}<span class="sub">{{ c[1] }}</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table></div>
+    <p class="small">같은 기준으로 네이버 후기를 읽은 다른 비교예요. {% for r in p.join_rows %}{% if loop.first or r.from.slug != p.join_rows[loop.index0 - 1].from.slug %}<a href="{{ root }}{{ r.from.slug }}/#table">{{ r.from.label }}({{ r.from.sample_size }}개, {{ r.from.as_of_ko }} 확인)</a> {% endif %}{% endfor %}</p>{% endif %}
   </section>{% endif %}
 {% endmacro %}
 <article class="cmp">
@@ -32,7 +38,8 @@
     {% if p.sel %}{% if zero %}<p class="altsh"><b>대신 이런 제품은 남았어요</b></p>{% endif %}<ul class="picks">{% for s in p.sel %}<li>
       {{ photo(s, 'pkimg', false) }}<div class="pkb"><span class="pkw">{{ s.who or s.type }}</span><b class="pkn">{{ s.name }}</b><span class="pkp"><b>{{ s.price_short }}</b>{% if s.price_note %} <span class="nb">({{ s.price_note }})</span><br>{% elif s.long_n %}<br>{% else %}&ensp;{% endif %}{% if s.card_num %}<br>{{ s.card_num }}{% else %}<span class="nb">{{ s.num_short }}</span>{% endif %}{% if tiers %}<br>{{ p.pick_note or '고장으로도 검색해 모은 글' }}{% endif %}{% if s.card_more %}<br>{{ s.card_more }}{% endif %}</span></div>{% if s.caution_short %}<p class="pkc">주의: {{ s.caution_short }}</p>{% endif %}{{ btns(s) }}
     </li>{% endfor %}</ul>{% endif %}
-    {% if p.more %}{% set mn = p.more|map(attribute="name")|list %}<p class="drop">✅ {{ mn[:2]|join(", ") }}{% if mn|length > 2 %} 등 {{ mn|length }}개{% endif %}도 기준은 통과했어요. <a href="#passed">보기</a></p>{% endif %}
+    {% if p.more and not p.more_line %}{% set mn = p.more|map(attribute="name")|list %}<p class="drop">✅ {{ mn[:2]|join(", ") }}{% if mn|length > 2 %} 등 {{ mn|length }}개{% endif %}도 기준은 통과했어요. <a href="#passed">보기</a></p>{% endif %}
+    {% if p.more_line %}<p class="drop">{{ p.more_line }} <a href="#passed">보기</a></p>{% endif %}
     {% if p.good_first %}<p class="drop">✅ 나쁜 후기까지 읽고 골랐어요. <a href="#table">비교한 표 보기</a></p>{% elif not zero and not p.single and not tiers and p.excluded %}<p class="drop">❌ 나머지 {{ p.excluded|length }}개는 고르지 않았어요. <a href="#excluded">이유 보기</a></p>{% endif %}
     {% if p.changed_note %}<p class="small chg">{{ p.changed_note }} <a href="{{ root }}method/#changed">바뀐 까닭 보기</a></p>{% endif %}
     {% if p.single and p.answer_notes %}{% elif p.answer_notes %}{% for t in p.answer_notes %}<p>{{ t }}</p>{% endfor %}{% elif not zero %}<p>{{ p.brief }}</p>{% endif %}
@@ -68,7 +75,7 @@
         {% if s.bad_list %}<div class="cons"><p>👎 아쉬운 점</p><ul>{% for g in s.bad_list %}<li>{{ g }}</li>{% endfor %}</ul></div>{% endif %}
         {% if s.as_note %}<p class="asn">🔧 <b>AS 이야기</b> {{ s.as_note }}</p>{% endif %}
         {{ btns(s) }}
-        {% if s.from_page %}<p class="small"><a href="{{ root }}{{ s.from_page.slug }}/">{{ s.from_page.keyword }} 전체 비교 보기</a></p>{% endif %}
+        {% if s.from_page %}<p class="small"><a href="{{ root }}{{ s.from_page.slug }}/">{{ s.from_page.label }} 모두 보기</a></p>{% endif %}
       </div>
     {% endfor %}
     </div>
