@@ -822,7 +822,7 @@ def main():
             st["onsen_public"] = bool(_re.search(r"노천온천탕|대온천탕|대온천장|온천장|온천사우나|스파월드|스파밸리|솔샘온천", w))
             # 물놀이가 되는 방의 값: '노천탕 없는 객실'·일반실 값을 가장 싼 값으로 쓰지 않음
             seg = [x.strip() for x in st["확인한 가격"].split(" / ")]
-            want = {"roten": r"노천탕 객실", "room": r"스파|히노끼|개인풀"}.get(st["kind"])
+            want = extra.get(st["번호"], {}).get("want") or {"roten": r"노천탕 객실", "room": r"스파|히노끼|개인풀"}.get(st["kind"])  # want: 탕이 있는 방 이름(글에서 못 고를 때)
             use = [x for x in seg if want and _re.search(want, x) and "없는" not in x] or seg
 
             def _w(x):
