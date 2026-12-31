@@ -391,6 +391,16 @@ def bad_count(r):
     return int(m.group(1).replace(",", "")) if m else None
 
 
+def stays_count():
+    """첫 화면에 적는 숙소 수: stays_extra.json에서 skip인 곳은 빼고 셈"""
+    import csv
+    sp, ep = ROOT / "data" / "stays.csv", ROOT / "data" / "stays_extra.json"
+    if not sp.exists():
+        return 0
+    extra = json.loads(ep.read_text(encoding="utf-8")) if ep.exists() else {}
+    return sum(1 for r in csv.DictReader(sp.open(encoding="utf-8-sig")) if not extra.get(r["번호"], {}).get("skip"))
+
+
 def kind_of(s):
     """종류 이름에서 값('4만 원대')을 뺌 — 값은 매일 바뀌니까"""
     t = [x.strip() for x in str(s.get("type", "")).split("·")]
@@ -791,7 +801,7 @@ def main():
         g = rest[:6]
         shown |= {q["slug"] for q in g}
         groups.append({"slug": h["slug"], "title": h.get("crumb") or h["h1"].split(",")[0], "pages": g, "total": len(h["pages"])})
-    render("index.html", OUT / "index.html", pages=pages, hubs=hubs, vss=vss, st=st, season=season, recent=recent, groups=groups, stays_n=(len((ROOT / "data" / "stays.csv").read_text(encoding="utf-8-sig").strip().splitlines()) - 1) if (ROOT / "data" / "stays.csv").exists() else 0, root="", title=f"{site['name']} — {site['tagline']}",
+    render("index.html", OUT / "index.html", pages=pages, hubs=hubs, vss=vss, st=st, season=season, recent=recent, groups=groups, stays_n=stays_count(), root="", title=f"{site['name']} — {site['tagline']}",
            description=f"쿠팡과 네이버에서 많이 팔린 제품의 낮은 별점 후기를 읽고 고장·안전 후기가 많은 제품을 뺐어요. 난방텐트·가습기·온수매트·로봇청소기 등 {len(pages)}가지 비교에 한국소비자원 시험 결과도 같이 정리했어요.",
            canonical=base, jsonld=[json.dumps({"@context": "https://schema.org", "@graph": [org(site), {"@type": "WebSite", "@id": base + "#site", "name": site["name"], "alternateName": base.split("//")[1].strip("/"),
                                                "url": base, "inLanguage": "ko-KR", "description": site["tagline"], "publisher": {"@id": base + "#org"}}]}, ensure_ascii=False)])
@@ -803,6 +813,7 @@ def main():
         import re as _re
         note_f = ROOT / "data" / "stays_extra.json"  # 우리가 덧붙이는 말(번호: photo 사진이 어느 시설인지, note 알아 둘 점, kind 묶음 고침). stays.csv는 풍덩이 관리해 고치지 않음
         extra = json.loads(note_f.read_text(encoding="utf-8")) if note_f.exists() else {}
+        stays = [st for st in stays if not extra.get(st["번호"], {}).get("skip")]  # skip: 숙소 안에 온천·온수풀이 없는 곳은 이 비교에 넣지 않음
         for st in stays:
             st["link"] = st["링크(pdweb)"]
             st["img"] = (ROOT / "static" / "root" / "img" / "stays" / f"{st['번호']}.jpg").exists()
