@@ -21,7 +21,7 @@
       <thead><tr>{% for h in p.table_head %}<th>{{ h }}</th>{% endfor %}</tr></thead>
       <tbody>{% for r in p.join_rows %}<tr class="keep"><td><b>{{ r.n }}</b><span class="sub">{{ r.p }}</span></td>{% for c in r.c %}<td>{{ c[0] }}{% if c[1] %}<span class="sub">{{ c[1] }}</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
     </table></div>
-    <p class="small">같은 기준으로 네이버 후기를 읽은 다른 비교예요. {% for r in p.join_rows %}{% if loop.first or r.from.slug != p.join_rows[loop.index0 - 1].from.slug %}<a href="{{ root }}{{ r.from.slug }}/#table">{{ r.from.label }}({{ r.from.sample_size }}개, {{ r.from.as_of_ko }} 확인)</a> {% endif %}{% endfor %}</p>{% endif %}
+    <p class="small">같은 기준으로 거른 다른 비교예요. {% for r in p.join_rows %}{% if loop.first or r.from.slug != p.join_rows[loop.index0 - 1].from.slug %}<a href="{{ root }}{{ r.from.slug }}/#table">{{ r.from.label }}({{ r.from.sample_size }}개, {{ r.from.as_of_ko }} 확인)</a> {% endif %}{% endfor %}</p>{% endif %}
   </section>{% endif %}
 {% endmacro %}
 <article class="cmp">

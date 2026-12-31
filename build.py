@@ -647,6 +647,8 @@ def main():
                 z = dict(q["survivors"][a["i"]], who=a["who"], from_page=q)
                 if a.get("card"):
                     z["card_num"] = a["card"]
+                if a.get("good"):  # 다른 쪽에서만 맞는 말('남은 셋 중 가장 싸요' 등)을 이 쪽에 맞게 바꿔 적음
+                    z["good_list"] = a["good"]
                 if a.get("sel"):  # 결론에서 같이 권하는 다른 쪽 제품(before: 앞, after: 뒤)
                     p["joined"] = True
                     k = sum(1 for x in p["sel"] if x.get("_b")) if a["sel"] == "before" else len(p["sel"])
