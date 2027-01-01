@@ -28,6 +28,8 @@ BANNED = ["써보니", "써봤다", "써 봤", "써본", "내 기준", "우리 �
 # '나쁜 리뷰 N개 중 고장 M개'가 분명히 적힌 것만 뽑아 맨 위 한 줄로 보여 줘요(새 숫자 만들지 않음, 못 뽑으면 비움).
 _FC_P = re.compile(r'(\d+)개 중 ([^()]{0,45}?)(약 )?(\d+)개\((\d+(?:\.\d+)?)%')
 _FC_D = re.compile(r'(\d+)개 중 (약 )?(\d+)개(?![월일])')
+VS_GOOGLE_OFF = True  # 'A vs B' 쪽을 구글 검색과 사이트맵에서 뺌(1/1). 사람과 빙·AI 검색은 그대로 봄
+
 def fail_count(text):
     for sent in re.split(r'(?<=[.!])\s', text or ""):
         if not re.search(r'고장|누수|불량|물 샘|작동 안|먹통', sent):
@@ -747,7 +749,8 @@ def main():
              "text": v["tip"]}}] + [
             {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in v["faq"]]},
             ensure_ascii=False)
-        render("vs.html", OUT / v["slug"] / "index.html", v=v, root="../", title=f"{v['q']} — 낮은 별점으로 거르고 남은 두 제품 비교",
+        # google_off: 본래 비교 쪽과 글이 80% 가까이 같아 구글 검색에서만 뺌(사용자 1/1 12:06 '그러자'). 되돌리려면 False
+        render("vs.html", OUT / v["slug"] / "index.html", v=v, google_off=VS_GOOGLE_OFF, root="../", title=f"{v['q']} — 낮은 별점으로 거르고 남은 두 제품 비교",
                description=v["tip"][:150], canonical=url, jsonld=[faq], og_image=base.rstrip("/") + (v["A"].get("image_src") or v["B"].get("image_src") or "/img/og.png"))
         vss.append(v)
     # 통계 페이지 (/stats/): 비교 페이지 숫자를 자동 집계
@@ -945,7 +948,7 @@ def main():
             + [(f"{base}lab/{p['slug']}/", p["date"]) for p in posts])
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
+        + "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls if not (VS_GOOGLE_OFF and u[len(base):].startswith("vs-")))
         + "</urlset>\n", encoding="utf-8")
     # 쪽마다 글 지문을 남겨 두면, 배포 뒤 scripts/indexnow.py가 글이 정말 바뀐 쪽만 알림
     # (12/24: 하루에 다섯 번 배포하며 같은 주소 백여 개를 매번 다시 알리고 있었음). 이어 볼 글 카드와 사진은 빼고 봄
