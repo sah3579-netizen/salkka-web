@@ -717,7 +717,7 @@ def main():
         for w in p.get("power", []):  # 전기요금: 1kWh 약 260원(200~400kWh 구간, 2026년 4분기, 부가세·기금 포함)
             k = w["w"] * w["h"] * 30 / 1000
             won = round(k * 260 / 100) * 100
-            p.setdefault("upkeep", []).insert(0, f"{w['name'] if re.search(r'[0-9]W', w['name']) else w['name'] + '(' + format(w['w'], ',') + 'W)'}을 하루 {hour(w['h'])} 쓰면 한 달 약 {round(k, 1):g}kWh, 전기요금은 약 {won:,}원 더 나와요")
+            p.setdefault("upkeep", []).insert(0, f"{w['name'] if re.search(r'[0-9]W', w['name']) else w['name'] + '(' + format(w['w'], ',') + 'W)'}{'을' if '가' <= w['name'][-1] <= '힣' and re.search(r'[0-9]W', w['name']) and (ord(w['name'][-1]) - 44032) % 28 else '를'} 하루 {hour(w['h'])} 쓰면 한 달 약 {round(k, 1):g}kWh, 전기요금은 약 {won:,}원 더 나와요")
         if p.get("joined"):  # 결론에서 뺀 제품 사진이 대표 그림이 되지 않게
             p["thumb"] = next((x["image_src"] for x in p["sel"] if x.get("image_src")), p["thumb"])
         og = p["thumb"] or next((x["image_src"] for x in p["sel"] if x.get("image_src")), "") or "/img/og.png"
