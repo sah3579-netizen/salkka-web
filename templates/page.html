@@ -21,7 +21,7 @@
       <thead><tr>{% for h in p.table_head %}<th>{{ h }}</th>{% endfor %}</tr></thead>
       <tbody>{% for r in p.join_rows %}<tr class="keep"><td><b>{{ r.n }}</b><span class="sub">{{ r.p }}</span></td>{% for c in r.c %}<td>{{ c[0] }}{% if c[1] %}<span class="sub">{{ c[1] }}</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
     </table></div>
-    <p class="small">같은 기준으로 거른 다른 비교예요. {% for r in p.join_rows %}{% if loop.first or r.from.slug != p.join_rows[loop.index0 - 1].from.slug %}<a href="{{ root }}{{ r.from.slug }}/#table">{{ r.from.label }}({{ r.from.sample_size }}개, {{ r.from.as_of_ko }} 확인)</a> {% endif %}{% endfor %}</p>{% endif %}
+    <p class="small">같은 기준으로 거른 다른 비교예요. {% for r in p.join_rows %}{% if loop.first or r.from.slug != p.join_rows[loop.index0 - 1].from.slug %}<a href="{{ root }}{{ r.from.href }}{% if not r.from.merged_into %}#table{% endif %}">{{ r.from.label }}({{ r.from.sample_size }}개, {{ r.from.as_of_ko }} 확인)</a> {% endif %}{% endfor %}</p>{% endif %}
   </section>{% endif %}
 {% endmacro %}
 <article class="cmp">
@@ -45,7 +45,7 @@
     {% if p.changed_note %}<p class="small chg">{{ p.changed_note }} <a href="{{ root }}method/#changed">바뀐 까닭 보기</a></p>{% endif %}
   </section>
 
-  <nav class="toc" aria-label="바로 가기">{% if p.table or p.reasons %}<a href="#table">{{ '이유별 개수' if p.single else '비교표' }}</a>{% endif %}{% if p.sel %}<a href="#compare">{{ '제품 보기' if p.single else '하나씩 보기' }}</a>{% endif %}{% for x in p.extra or [] %}<a href="#{{ x.id }}">{{ x.toc }}</a>{% endfor %}{% if p.types %}<a href="#types">종류 차이</a>{% endif %}{% if p.check_before %}<a href="#check">사기 전 확인</a>{% endif %}{% if p.upkeep %}<a href="#upkeep">드는 돈·관리</a>{% endif %}{% if p.official_test %}<a href="#official-test">{{ p.official_test.toc or (p.test_org ~ ' 시험') }}</a>{% endif %}<a href="#faq">질문</a></nav>
+  <nav class="toc" aria-label="바로 가기">{% if p.table or p.reasons %}<a href="#table">{{ '이유별 개수' if p.single else '비교표' }}</a>{% endif %}{% if p.sel %}<a href="#compare">{{ '제품 보기' if p.single else '하나씩 보기' }}</a>{% endif %}{% for x in p.extra or [] %}<a href="#{{ x.id }}">{{ x.toc }}</a>{% endfor %}{% if p.types %}<a href="#types">종류 차이</a>{% endif %}{% if p.check_before %}<a href="#check">사기 전 확인</a>{% endif %}{% if p.upkeep %}<a href="#upkeep">드는 돈·관리</a>{% endif %}{% if p.official_test %}<a href="#official-test">{{ p.official_test.toc or (p.test_org ~ ' 시험') }}</a>{% endif %}{% for k in p.kids %}<a href="#m-{{ k.slug }}">{{ k.merge.toc }}</a>{% endfor %}<a href="#faq">질문</a></nav>
 
 {% if not p.good_first %}{{ table_block() }}{% endif %}
   {% if p.reasons %}<section id="table">
@@ -75,7 +75,7 @@
         {% if s.bad_list %}<div class="cons"><p>👎 아쉬운 점</p><ul>{% for g in s.bad_list %}<li>{{ g }}</li>{% endfor %}</ul></div>{% endif %}
         {% if s.as_note %}<p class="asn">🔧 <b>AS 이야기</b> {{ s.as_note }}</p>{% endif %}
         {{ btns(s) }}
-        {% if s.from_page %}<p class="small"><a href="{{ root }}{{ s.from_page.slug }}/">{{ s.from_page.label }} 모두 보기</a></p>{% endif %}
+        {% if s.from_page %}<p class="small"><a href="{% if s.from_page.merged_into == p.slug %}#m-{{ s.from_page.slug }}{% else %}{{ root }}{{ s.from_page.href }}{% endif %}">{% if s.from_page.merged_into == p.slug %}어떤 제품과 비교했는지 보기{% else %}{{ s.from_page.label }} 모두 보기{% endif %}</a></p>{% endif %}
       </div>
     {% endfor %}
     </div>
@@ -97,7 +97,7 @@
   {% if p.also_sel %}<section id="also">
     <h2>다른 비교에서 남은 제품도 있어요</h2>
     <p class="small">같은 기준으로 거르고 남은 제품이에요.</p>
-    <ul class="picks">{% for s in p.also_sel %}<li>{{ photo(s, 'pkimg', true) }}<div class="pkb"><span class="pkw">{{ s.who }}</span><b class="pkn">{{ s.name }}</b><span class="pkp"><b>{{ s.price_short }}</b>{% if s.long_n %}<br>{% else %}&ensp;{% endif %}<span class="nb">{{ s.num_short }}</span><br><a href="{{ root }}{{ s.from_page.slug }}/">{{ s.from_page.keyword }} 보기</a></span></div>{{ btns(s) }}</li>{% endfor %}</ul>
+    <ul class="picks">{% for s in p.also_sel %}<li>{{ photo(s, 'pkimg', true) }}<div class="pkb"><span class="pkw">{{ s.who }}</span><b class="pkn">{{ s.name }}</b><span class="pkp"><b>{{ s.price_short }}</b>{% if s.long_n %}<br>{% else %}&ensp;{% endif %}<span class="nb">{{ s.num_short }}</span><br><a href="{{ root }}{{ s.from_page.href }}">{{ s.from_page.keyword }} 보기</a></span></div>{{ btns(s) }}</li>{% endfor %}</ul>
   </section>{% endif %}
   {% if tiers and p.sources and not p.sources_fold %}{{ sources_block() }}{% endif %}
 
@@ -148,6 +148,26 @@
     {% if p.excluded|length > 3 %}</details>{% endif %}
     {% if p.refs %}<p class="small">근거 기사: {% for r in p.refs %}<a href="{{ r.url }}" rel="nofollow noopener" target="_blank">{{ r.title }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
   </section>{% endif %}
+
+  {% for k in p.kids %}<section id="m-{{ k.slug }}">
+    <h2>{{ k.merge.title }}</h2>
+    {% for t in k.merge.paras %}<p>{{ t }}</p>{% endfor %}
+    {% if k.reasons %}<div class="tablewrap"><table class="ctable rs">
+      <thead><tr><th>이유</th><th>개수</th></tr></thead>
+      <tbody>{% for r in k.reasons %}<tr><td><b>{{ r.n }}</b>{% if r.t %}<span class="sub">{{ r.t }}</span>{% endif %}</td><td>{{ r.c }}개</td></tr>{% endfor %}</tbody>
+    </table></div>
+    <p class="small">{{ k.reasons_note or (k.as_of_ko ~ ' 확인') }}</p>
+    {% elif k.table %}<div class="tablewrap"><table class="ctable{% if k.table_head|length > 3 and k.table_head[3].startswith('1,000개당') %} k4b{% elif k.table_head[2].startswith('1,000개당') %} k4{% endif %}">
+      <thead><tr>{% for h in k.table_head %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for r in k.table %}<tr class="{{ 'keep' if r.keep else 'out' }}"><td><b>{{ r.n }}</b><span class="sub">{{ r.p }}</span></td>{% for c in r.c %}<td>{{ c[0] }}{% if c[1] %}<span class="sub">{{ c[1] }}</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table></div>
+    <p class="small">{{ k.table_note }}</p>{% endif %}
+    {% if k.rest %}<h3>{% if k.up %}위에서 고른 것 말고도 통과한 {{ k.rest|length }}개{% else %}통과한 {{ k.rest|length }}개{% endif %}</h3>
+    <ul class="exlist">{% for s in k.rest %}<li><strong>{{ s.name }}</strong> <span class="nb">{{ s.price_short }}</span>{% if s.price_date %} <span class="small">{{ s.price_date }}</span>{% endif %}<br><span class="chip2">{{ s.num_short }}</span>{% if s.k1 %} <span class="chip2">{{ s.k1 }}</span>{% endif %}{% if s.good_list %}<br><span class="exr">👍 {{ s.good_list|join(". ") }}</span>{% endif %}{% if s.bad_list %}<br><span class="exr">👎 {{ s.bad_list|join(". ") }}</span>{% endif %}{% if s.caution %}<br><strong class="exr">주의: {{ s.caution }}</strong>{% endif %}{% if s.link %}{{ btns(s) }}{% endif %}</li>{% endfor %}</ul>{% endif %}
+    {% if k.excluded %}<details class="fold exfold"><summary>고르지 않은 {{ k.excluded|length }}개와 이유 보기</summary>
+    <ul class="exlist">{% for e in k.excluded %}<li><strong>{{ e.name }}</strong>{% if e.k1 %} <span class="chip2 bad">{{ e.k1 }}</span>{% elif e.why %} <span class="chip2{% if not e.soft %} bad{% endif %}">{{ e.why }}</span>{% endif %}{% if e.bad_ratio and e.bad_ratio != '-' %} <span class="chip2{% if e.b3 or (not e.k1 and not e.why) %} bad{% endif %}">나쁜 후기 {{ e.bad_ratio }}</span>{% endif %}<br><span class="exr">{{ e.reason }}</span></li>{% endfor %}</ul></details>{% endif %}
+    {% if k.refs %}<p class="small">근거 기사: {% for r in k.refs %}<a href="{{ r.url }}" rel="nofollow noopener" target="_blank">{{ r.title }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  </section>{% endfor %}
 
   {% if p.quotes %}<section id="quotes">
     <h2>실제 나쁜 후기, 이런 말이 있었어요</h2>

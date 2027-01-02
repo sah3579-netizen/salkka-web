@@ -68,6 +68,10 @@ def main():
                     print(f"{p['slug']} | {n} | 지금은 더 비쌈({pr:,}원) | {t}")
         prices = [q for _, q in now if q] + [won(r.get("p")) or 0 for r in p.get("table", [])]
         prices += [won(m["price"]) for t in p.get("tiers", []) for m in t["models"]]
+        for g in glob.glob(str(ROOT / "data/pages/*.json")):  # 이 쪽에 합친 쪽들의 값
+            k = json.load(open(g, encoding="utf-8"))
+            if k.get("merged_into") == p["slug"]:
+                prices += [won(r.get("p")) or 0 for r in k.get("table", [])] + [won(s.get("price")) or 0 for s in k["survivors"]]
         for sel in ("#answer > p", "#answer .drop ~ p", ".tip", "#faq", "h1", "meta[name=description]"):
             for el in d.select(sel):
                 t = el.get("content") or el.get_text(" ", strip=True)

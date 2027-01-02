@@ -8,9 +8,9 @@
     "온수매트 비교",
     "온수매트 브랜드"
   ],
-  "title": "온수매트 추천 — 많이 팔린 8개 중 낮은 별점으로 거르고 남은 제품",
-  "h1": "온수매트 추천: 많이 팔린 8개를 낮은 별점 리뷰로 걸렀어요",
-  "summary": "쿠팡에서 많이 팔린 온수매트 8개의 낮은 별점 리뷰를 읽고 걸렀더니 경동나비엔 New Simple EQM352 싱글(20만 원대, 나쁜 리뷰 2.6%) 하나가 남았어요. 둘이 쓰는 일월 듀얼하트 퀸은 나쁜 리뷰를 모두 읽었더니 고장·물 샘 후기가 1,000개당 2.4개로 기준(2개)을 넘어 뺐어요. 판매 1위 일월 숲속애는 읽은 나쁜 리뷰 셋 중 하나가 물 샘·에러라 보류했어요.",
+  "title": "온수매트 추천 — 혼자 쓰는 싱글, 빨아 쓰는 매트, 여름에도 쓰는 냉온수까지 3개",
+  "h1": "온수매트 추천: 혼자 쓰는 싱글부터 빨아 쓰는 매트까지 3개",
+  "summary": "혼자 쓰면 경동나비엔 New Simple 싱글, 매트를 세탁기에 빨고 싶으면 비나잇 워셔블, 여름에도 쓰려면 휴드림 냉온수매트예요. 비나잇과 휴드림은 네이버 후기를 따로 읽은 비교에서 골랐어요. 둘이 쓰는 퀸 크기는 고른 제품이 없어요. 어떤 온수매트든 받은 날 물을 채우고 하룻밤 켜서 새는지 보세요.",
   "as_of": "2026-12-01",
   "sample_size": 8,
   "survivors": [
@@ -25,14 +25,15 @@
       "link_code": "i8Pp9gQs1Y",
       "image": "https://ads-partners.coupang.com/image1/04f8LwRgo9Tmylnw0zbLnV9DcDh9W8lmzBNneW9vYGfIPm_jsfQYFKgWx0fcIEbk_PqMp6QVWRuYAz7O7RKnx8xnxIskDuejG2VwIiXv_gMrrfrzH1CATuAJpgjE1M9foQnYiHtiYpxQGDhan_RYgBOmD0SBD9FYrAC_eSn-Grv6unvoBjY6pB2DIZYeg7MlR45RMUPsFNzPMctEjAduIW0EQovjMgHZnjamE508jEBugjmAWlDhz5wt9ftLUMXakzIFzBfUygtbr3q5aqIURbbHGnwYrxTAfKsDrfVWphxcRPg_9w09ho2kR0gpDlnbIvCSGdyAVb0TBABMt4h82RQVh_A_xnIbU57u0HOB8AwOA_VEGyr8VxgO66xW5_g44qVoTylxPI9FIm_fnTGUUyJElETKT3fyAwGibsVbSipuluta-KCgn1qNzRealG7JuC3F8Oa4HQjZg3bcK6ngfJWqNmxguFGadPsH8T79dSGqE1CE_h2ofMEMF4GKbu9Sh3gASSW5ZtEc5_KWxsWcQ_fODug=",
       "photo": "water-heating-mat-1.jpg",
-      "who": "혼자 쓰고 고장 걱정을 줄이려면",
+      "who": "혼자 쓰는 싱글을 찾으면",
       "good": [
         "고장 후기가 1,000개당 1.6개로 기준(2개) 안이에요. 나쁜 후기 32개를 모두 읽고 센 값이에요",
         "보일러 회사 제품이라 AS 받을 곳이 분명해요"
-      ]
+      ],
+      "card_num": "쿠팡에서 본 8개 중 하나만 남은 제품이에요"
     }
   ],
-  "excluded_summary": "8개 중 1개가 남았어요. 4개는 나쁜 리뷰가 3%를 넘었고, MIGA(1,000개당 5.1개)와 일월 듀얼하트(2.4개)는 고장 후기가 많아 뺐어요. 일월 숲속애는 물 샘 후기가 많은데 나쁜 리뷰를 다 읽지 못해 보류했어요.",
+  "excluded_summary": "쿠팡에서 본 8개 가운데 1개가 남았어요. 4개는 나쁜 리뷰가 3%를 넘었고, MIGA(1,000개당 5.1개)와 일월 듀얼하트(2.4개)는 고장 후기가 많아 뺐어요. 일월 숲속애는 물 샘 후기가 많은데 나쁜 리뷰를 다 읽지 못해 보류했어요.",
   "excluded": [
     {
       "name": "일월 듀얼하트 612D 퀸 (좌우 따로)",
@@ -97,7 +98,7 @@
     "최고 별점에 지나치게 몰린(약 94% 이상) 제품은 보류",
     "냄새·소음 같은 불만은 탈락 계산에 넣지 않고 아쉬운 점으로만 적음"
   ],
-  "updated": "2026-12-26",
+  "updated": "2027-01-02",
   "lead_q": "온수매트 뭐 사야 해요? 고장 잘 나요?",
   "quotes": [
     {
@@ -296,13 +297,24 @@
     {
       "page": "water-heating-mat-compare",
       "i": 1,
-      "who": "빨 수 있는 매트를 더 싸게 찾으면"
+      "who": "매트를 세탁기에 빨고 싶으면",
+      "sel": "after",
+      "card": "세탁기에 빨 수 있는 워셔블형이에요"
     },
     {
       "page": "water-heating-mat-compare",
       "i": 0,
-      "who": "여름에도 냉수로 쓰려면"
+      "who": "여름에도 냉수로 쓰려면",
+      "sel": "after",
+      "card": "겨울엔 온수, 여름엔 냉수로 써요"
     }
   ],
-  "changed_note": "전에 만든 영상·글에는 일월 듀얼하트 퀸도 추천으로 나와요. 12월 25일에 고장 기준을 바꾸며 추천에서 내렸고, 12월 26일에 나쁜 리뷰를 모두 읽고 뺐어요."
+  "changed_note": "전에 만든 영상·글에는 일월 듀얼하트 퀸도 추천으로 나와요. 12월 25일에 고장 기준을 바꾸며 추천에서 내렸고, 12월 26일에 나쁜 리뷰를 모두 읽고 뺐어요.",
+  "good_first": true,
+  "mixed_name": "온수매트",
+  "table_name": "쿠팡 온수매트",
+  "as_of_more": " ~ 17일",
+  "seo_title": "온수매트 추천·후기 단점 — 물 샘 후기 적은 3개 | 살까말까",
+  "seo_desc": "혼자 쓰면 경동나비엔 New Simple 싱글, 세탁기에 빨고 싶으면 비나잇 워셔블, 여름에도 쓰려면 휴드림 냉온수매트예요. 쿠팡 8개와 네이버 5개의 나쁜 후기에서 물 샘과 고장을 세어 골랐어요.",
+  "how": "쿠팡에서 많이 팔린 8개와 네이버에서 후기가 많은 5개의 낮은 별점 후기를 읽고 골랐어요"
 }

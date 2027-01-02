@@ -599,15 +599,34 @@ def main():
     # 모음(허브) 페이지: data/hubs.json — slugs(직접 고름) 또는 categories(분류로 자동)
     hubs = json.loads((ROOT / "data" / "hubs.json").read_text(encoding="utf-8"))
     by_slug = {p["slug"]: p for p in pages}
+    # 합친 쪽(merged_into, 사용자 1/2 12:02): 자료는 그대로 두고 쪽은 따로 열지 않음. 표·남은 제품·고른 질문이 본래 쪽 아래에 들어가고 옛 주소는 본래 쪽으로 넘어감
+    kids = [p for p in pages if p.get("merged_into")]
+    pages = [p for p in pages if not p.get("merged_into")]
+    live = {p["slug"]: p for p in pages}
+    for p in kids:
+        if p["merged_into"] not in live:
+            sys.exit(f"{p['slug']}: 합칠 쪽 {p['merged_into']}이 없어요")
+    for p in pages:
+        p["href"] = f"{p['slug']}/"
+        mine = [k for k in kids if k["merged_into"] == p["slug"]]
+        p["kids"] = sorted(mine, key=lambda k: k["merge"].get("order", 9))
+        for k in mine:
+            k["href"], k["home"] = f"{p['slug']}/#m-{k['slug']}", p
+        if mine:
+            p["updated"] = max([p["updated"]] + [k["updated"] for k in mine])
+            p["updated_ko"] = ko_date(p["updated"])
     for h in hubs:
-        h["pages"] = [by_slug[s] for s in h.get("slugs", []) if s in by_slug] + \
+        h["pages"] = [live[s] for s in h.get("slugs", []) if s in live] + \
                      [p for p in pages if p.get("category") in h.get("categories", []) and p["slug"] not in h.get("slugs", [])]
         for p in h["pages"]:
             p.setdefault("hubs", []).append(h)
-    pick_related(pages, by_slug)
+    pick_related(pages, live)
+    for k in kids:
+        k["hubs"], k["related"] = k["home"].get("hubs", []), k["home"]["related"]
     vs_all = usable_vs(by_slug)
-    for p in pages:
-        p["vs_links"] = [v for v in vs_all if p["slug"] in (v["page"], v.get("a_page"), v.get("b_page"))][:4]
+    for p in kids + pages:
+        mine = {p["slug"]} | {k["slug"] for k in p.get("kids", [])}
+        p["vs_links"] = [v for v in vs_all if mine & {v["page"], v.get("a_page"), v.get("b_page")}][:4]
         seo_title_desc(p)  # name(짧은 이름)을 먼저 채움
         cmp_ = p["keyword"].endswith("비교") or p.get("title_word") == "비교"
         own = p.get("kind") == "tiers" or p.get("single") or p["keyword"].endswith("후기")
@@ -616,11 +635,14 @@ def main():
         n_, m_ = p.get("sample_size") or 0, len(p["survivors"])
         p["count_line"] = (f"실사용 후기 {p.get('review_n')}건 비교" if p.get("kind") == "tiers" else "나쁜 후기를 모두 읽음" if p.get("single")
                            else f"{n_}개를 모두 뺌" if not m_ else f"{n_}개 모두 남음" if m_ == n_ else f"{n_}개 중 <b>{m_}개</b> 남음")
+        many = 1 + sum(1 for k in p.get("kids", []) if not k.get("single"))
+        if many > 1:
+            p["count_line"] = f"비교 {many}개를 한곳에 모음"
         th = next((x["image_src"] for x in p["survivors"] if x.get("image_src")), "")
         p["thumb"] = th
-    for p in pages:  # 다른 쪽 제품을 결론에 같이 놓을 때 그 제품의 표 줄을 빌려 쓰려고 먼저 만들어 둠
+    for p in kids + pages:  # 다른 쪽 제품을 결론에 같이 놓을 때 그 제품의 표 줄을 빌려 쓰려고 먼저 만들어 둠
         table_rows(p)
-    for p in pages:
+    for p in kids + pages:  # 합친 쪽을 먼저 셈해 두고 본래 쪽을 그림
         url = f"{base}{p['slug']}/"
         t, d = seo_title_desc(p)
         d = p.get("seo_desc") or d
@@ -661,6 +683,12 @@ def main():
                     z["card_num"] = a["card"]
                 if a.get("good"):  # 다른 쪽에서만 맞는 말('남은 셋 중 가장 싸요' 등)을 이 쪽에 맞게 바꿔 적음
                     z["good_list"] = a["good"]
+                if a.get("bad"):
+                    z["bad_list"] = a["bad"]
+                if a.get("coupang"):  # 같은 모델이 쿠팡 비교에도 있으면 쿠팡 버튼을 앞에 더함 [쪽, i]
+                    c_ = by_slug[a["coupang"][0]]["survivors"][a["coupang"][1]]
+                    if c_.get("shop") == "coupang" and z.get("shop") == "naver":
+                        z.update(link2=z["link"], shop2="naver", link=c_["link"], shop="coupang")
                 if a.get("sel"):  # 결론에서 같이 권하는 다른 쪽 제품(before: 앞, after: 뒤)
                     p["joined"] = True
                     k = sum(1 for x in p["sel"] if x.get("_b")) if a["sel"] == "before" else len(p["sel"])
@@ -712,7 +740,7 @@ def main():
                 k = rule.per1k(r)
                 p["survivors"][r["i"]]["k1"] = f"{re.sub(r'^(?:그중|1,000개당) ', '', p['table_head'][2])} " + ("0개" if not k["fail"] else "1건뿐" if k["one"] else f"1,000개당 {k['text']}") if k else ""
         p["table"] = rows
-        p["join_rows"] = [{"n": s["name"], "p": s["price_short"], "c": s["cells"], "from": s["from_page"]} for s in p["sel"] if p.get("joined") and s.get("from_page") and s.get("cells")]
+        p["join_rows"] = [{"n": s["name"], "p": s["price_short"], "c": s["cells"], "from": s["from_page"]} for s in p["sel"] if p.get("joined") and s.get("from_page") and s.get("cells") and s["from_page"].get("merged_into") != p["slug"]]
         p["table_note"] = p.get("table_note") or f"{p['as_of_ko']} 확인 · 나쁜 후기는 {'쿠팡 별점 ‘나쁨’과 네이버 별점 1~2점' if '쿠팡' in (p.get('source_label') or '') else '별점 1~2점' if '네이버' in (p.get('source_label') or '') else '쿠팡 별점 ‘나쁨’'}이고, {'뺀 제품 ' if p.get('excluded') else ''}가격은 그날 값이에요. {note}" + (' ' + p['table_extra'] if p.get('table_extra') else '')
         for w in p.get("power", []):  # 전기요금: 1kWh 약 260원(200~400kWh 구간, 2026년 4분기, 부가세·기금 포함)
             k = w["w"] * w["h"] * 30 / 1000
@@ -720,6 +748,16 @@ def main():
             p.setdefault("upkeep", []).insert(0, f"{w['name'] if re.search(r'[0-9]W', w['name']) else w['name'] + '(' + format(w['w'], ',') + 'W)'}{'을' if '가' <= w['name'][-1] <= '힣' and re.search(r'[0-9]W', w['name']) and (ord(w['name'][-1]) - 44032) % 28 else '를'} 하루 {hour(w['h'])} 쓰면 한 달 약 {round(k, 1):g}kWh, 전기요금은 약 {won:,}원 더 나와요")
         if p.get("joined"):  # 결론에서 뺀 제품 사진이 대표 그림이 되지 않게
             p["thumb"] = next((x["image_src"] for x in p["sel"] if x.get("image_src")), p["thumb"])
+        if p.get("merged_into"):
+            continue
+        for k in p["kids"]:
+            shown = {(s["from_page"]["slug"], s["name"]) for s in p["sel"] if s.get("from_page")}
+            models = {s["model"] for s in p["sel"] if s.get("model")}  # 같은 모델은 위에서 이미 보여 줌
+            k["rest"] = [] if k.get("single") else [s for s in k["survivors"] if (k["slug"], s["name"]) not in shown and s.get("model") not in models]
+            k["up"] = len(k["survivors"]) - len(k["rest"])
+            p["faq"] = p["faq"] + [k["faq"][i] for i in k["merge"].get("faq", [])]
+            p["shops"] = sorted(set(p["shops"]) | {x for s in k["rest"] for x in (s.get("shop"), s.get("shop2")) if x})
+        p["naver_only"] = p["shops"] == ["naver"]
         og = p["thumb"] or next((x["image_src"] for x in p["sel"] if x.get("image_src")), "") or "/img/og.png"
         render("page.html", OUT / p["slug"] / "index.html", p=p, root="../", title=t, og_image=base.rstrip("/") + og,
                description=d, canonical=url, jsonld=jsonld_page(site, p, url))
@@ -755,7 +793,7 @@ def main():
         vss.append(v)
     # 통계 페이지 (/stats/): 비교 페이지 숫자를 자동 집계
     cats = {}
-    for pg in pages:
+    for pg in kids + pages:
         if pg.get("kind") == "tiers":
             pg["_safety"] = 0
             continue
@@ -768,7 +806,7 @@ def main():
         c["rate"] = round(c["survived"] * 100 / c["total"]) if c["total"] else 0
     tot = sum(c["total"] for c in cats.values()); sv_ = sum(c["survived"] for c in cats.values())
     seen, dup = set(), 0  # 모델 번호가 같은데 다른 페이지에도 나온 제품
-    for pg in pages:
+    for pg in kids + pages:
         if pg.get("kind") == "tiers":
             continue
         mine = set()
@@ -779,10 +817,10 @@ def main():
         dup += len(mine & seen)
         seen |= mine
     st = {"pages": len(pages), "total": tot, "dup": dup, "survived": sv_, "rate": round(sv_ * 100 / tot) if tot else 0,
-          "excluded": tot - sv_, "safety": sum(p["_safety"] for p in pages),
+          "excluded": tot - sv_, "safety": sum(p["_safety"] for p in kids + pages),
           "by_cat": sorted(cats.values(), key=lambda c: -c["total"]),
-          "top_safety": sorted([{"slug": p["slug"], "keyword": p["keyword"], "excl": len(p["excluded"]), "safety": p["_safety"]}
-                                for p in pages if p["_safety"]], key=lambda x: -x["safety"])[:8]}
+          "top_safety": sorted([{"href": p["href"], "keyword": p["keyword"], "excl": len(p["excluded"]), "safety": p["_safety"]}
+                                for p in kids + pages if p["_safety"]], key=lambda x: -x["safety"])[:8]}
     render("stats.html", OUT / "stats" / "index.html", st=st, today_ko=ko_date(dt.date.today().isoformat()), root="../",
            title=f"인기 제품 {tot}개, 낮은 별점으로 거르면 몇 개가 남을까 — 살까말까 통계",
            description=f"쿠팡에서 많이 팔리거나 네이버에서 후기가 많은 제품 {tot}개 중 {sv_}개({st['rate']}%)만 남았어요. 분야별 남은 비율과 안전 후기로 뺀 제품 수까지.", canonical=f"{base}stats/", jsonld=[])
@@ -790,7 +828,7 @@ def main():
     season = [q for q in (winter["pages"] if winter else []) if q["survivors"]][:6]
     recent = sorted([q for q in pages if q["thumb"]], key=lambda q: q.get("as_of", ""), reverse=True)[:6]  # 새로 조사한 순
     heat = [by_slug[s] for s in ("water-heating-mat", "electric-heater", "heater-vs-fan-heater", "bathroom-heater", "office-foot-heater",
-                                  "electric-seat-cushion", "carbon-mat", "water-heating-mat-compare", "heating-tent") if s in by_slug][:8]
+                                  "electric-seat-cushion", "carbon-mat", "water-heating-mat-compare", "heating-tent") if s in live][:8]
     render("tool_heating.html", OUT / "tools" / "heating-cost" / "index.html", heat=heat, checked_ko=ko_date(site.get("page_dates", {}).get("heating-cost", "2026-12-15")), root="../../",
            title="난방기구 전기요금 계산기 — 하루 몇 시간 켜면 한 달 얼마? | 살까말까",
            description="소비전력·하루 사용 시간·평소 사용량을 넣으면 한전 누진 요금으로 한 달에 더 나오는 전기요금을 계산해요.",
@@ -892,7 +930,7 @@ def main():
     if held.exists():
         (OUT / "stays" / "index.html").write_text(held.read_text(encoding="utf-8"), encoding="utf-8")
     rf = ROOT / "data" / "redirects.json"  # 없앤 쪽의 옛 주소는 이어지는 쪽으로 보냄(사이트맵에는 안 넣음)
-    for old, new in (json.loads(rf.read_text(encoding="utf-8")) if rf.exists() else {}).items():
+    for old, new in ({**(json.loads(rf.read_text(encoding="utf-8")) if rf.exists() else {}), **{k["slug"]: k["merged_into"] for k in kids}}).items():
         to = f"{base}{new}/"
         (OUT / old).mkdir(parents=True, exist_ok=True)
         (OUT / old / "index.html").write_text(
