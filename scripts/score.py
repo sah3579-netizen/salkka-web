@@ -206,7 +206,7 @@ def main():
     site = pathlib.Path(a.site)
     pages = [json.loads(f.read_text(encoding="utf-8")) for d in a.data for f in sorted(pathlib.Path(d).glob("*.json"))]
     by = {p["slug"]: p for p in pages}
-    todo = [p for p in pages if (not a.slugs or p["slug"] in a.slugs) and (site / p["slug"] / "index.html").exists()]
+    todo = [p for p in pages if not p.get("merged_into") and (not a.slugs or p["slug"] in a.slugs) and (site / p["slug"] / "index.html").exists()]
 
     class H(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *x):

@@ -16,7 +16,7 @@
   </section>
   <section>
     <h2>안전 후기가 가장 많이 나온 비교</h2>
-    <ul>{% for p in st.top_safety %}<li><a href="{{ root }}{{ p.slug }}/">{{ p.keyword }}</a> — 뺀 제품 {{ p.excl }}개 중 {{ p.safety }}개</li>{% endfor %}</ul>
+    <ul>{% for p in st.top_safety %}<li><a href="{{ root }}{{ p.href }}">{{ p.keyword }}</a> — 뺀 제품 {{ p.excl }}개 중 {{ p.safety }}개</li>{% endfor %}</ul>
   </section>
   <section>
     <h2>어떻게 셌나요</h2>

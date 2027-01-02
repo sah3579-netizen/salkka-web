@@ -2,7 +2,7 @@
 {% from "_macros.html" import btns, photo, rcard %}
 {% block main %}
 <article class="cmp">
-  <p class="crumb"><a href="{{ root }}">살까말까</a>{% if v.p.hubs %} › <a href="{{ root }}c/{{ v.p.hubs[0].slug }}/">{{ v.p.hubs[0].crumb or v.p.category }}</a>{% endif %} › <a href="{{ root }}{{ v.p.slug }}/">{{ v.p.name }}</a></p>
+  <p class="crumb"><a href="{{ root }}">살까말까</a>{% if v.p.hubs %} › <a href="{{ root }}c/{{ v.p.hubs[0].slug }}/">{{ v.p.hubs[0].crumb or v.p.category }}</a>{% endif %} › <a href="{{ root }}{{ v.p.href }}">{{ v.p.name }}</a></p>
   <h1>{{ v.q }}</h1>
   <p class="meta">{{ v.p.name }}{% if v.mixed and v.mixed.name != v.p.name %}·{{ v.mixed.name|replace(' 후기', '') }}{% endif %} 비교에서 낮은 별점 후기로 거르고 남은 두 제품이에요<br>후기 확인 <time datetime="{{ v.p.as_of }}">{{ v.p.as_of_ko }}</time> · <a href="{{ root }}method/">방법</a></p>
   {% if v.shops %}<p class="ad">[광고] {% if "coupang" in v.shops %}{{ site.disclosure }} {% endif %}{% if "naver" in v.shops %}{{ site.naver_disclosure }}{% endif %}</p>{% endif %}
@@ -48,7 +48,7 @@
   </section>{% endif %}
   <section id="more">
     <h2>전체 비교 보기</h2>
-    <p>이 두 제품은 {{ v.p.sample_size }}개를 낮은 별점 후기로 거르고 남은 거예요. {% if v.p.excluded %}고르지 않은 {{ v.p.excluded|length }}개와 이유는 <a href="{{ root }}{{ v.p.slug }}/#excluded">{{ v.p.keyword }}</a>에 있어요.{% else %}나머지 제품과 사기 전 확인할 것은 <a href="{{ root }}{{ v.p.slug }}/">{{ v.p.keyword }}</a>에 있어요.{% endif %}</p>
+    <p>이 두 제품은 {{ v.p.sample_size }}개를 낮은 별점 후기로 거르고 남은 거예요. {% if v.p.excluded %}고르지 않은 {{ v.p.excluded|length }}개와 이유는 <a href="{{ root }}{{ v.p.href }}{% if not v.p.merged_into %}#excluded{% endif %}">{{ v.p.keyword }}</a>에 있어요.{% else %}나머지 제품과 사기 전 확인할 것은 <a href="{{ root }}{{ v.p.href }}">{{ v.p.keyword }}</a>에 있어요.{% endif %}</p>
     <div class="rgrid">{{ rcard(v.p, root) }}{% for q in v.p.related[:3] %}{{ rcard(q, root) }}{% endfor %}</div>
   </section>
 </article>
