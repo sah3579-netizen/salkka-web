@@ -647,7 +647,7 @@ def main():
             for a in p.get("alts", []):
                 q = by_slug.get(a["page"])
                 if q and len(q["survivors"]) > a["i"]:
-                    p["sel"].append(dict(q["survivors"][a["i"]], who=a["who"], from_page=q))
+                    p["sel"].append(dict(q["survivors"][a["i"]], who=a["who"], from_page=q, **({"card_num": a["card"]} if a.get("card") else {})))
             p["shops"] = sorted({x for x in (y for z in p["sel"] for y in (z.get("shop"), z.get("shop2"))) if x})
             p["naver_only"] = p["shops"] == ["naver"]
         p["also_sel"] = []
