@@ -639,6 +639,10 @@ def main():
         if many > 1:
             p["count_line"] = f"비교 {many}개를 한곳에 모음"
         th = next((x["image_src"] for x in p["survivors"] if x.get("image_src")), "")
+        if p.get("card_line") and p.get("alts"):  # 모두 뺐지만 다른 쪽 제품을 먼저 권하는 쪽(식기세척기): 카드도 그 제품으로
+            a_ = p["alts"][0]
+            th = by_slug[a_["page"]]["survivors"][a_["i"]].get("image_src", "")
+            p["count_line"] = p["card_line"]
         p["thumb"] = th
     for p in kids + pages:  # 다른 쪽 제품을 결론에 같이 놓을 때 그 제품의 표 줄을 빌려 쓰려고 먼저 만들어 둠
         table_rows(p)

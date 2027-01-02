@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% from "_macros.html" import btns, photo, rcard %}
 {% macro sources_block() %}<section id="sources">
-    <h2>참고한 실사용 후기</h2>
-    <p class="small">남의 글은 옮기지 않고 요약만 했어요. 원문은 아래에서 보세요.</p>
+    <h2>{% if tiers %}참고한 실사용 후기{% else %}참고한 자료{% endif %}</h2>
+    {% if tiers %}<p class="small">남의 글은 옮기지 않고 요약만 했어요. 원문은 아래에서 보세요.</p>{% endif %}
     {% if p.sources_fold %}<details><summary>후기 {{ p.sources|length }}건 목록 펼치기</summary>{% endif %}
     <ul>{% for r in p.sources %}<li><a href="{{ r.url }}" rel="nofollow noopener" target="_blank">{{ r.title }}</a> <span class="small">{{ r.month }}</span></li>{% endfor %}</ul>
     {% if p.sources_fold %}</details>{% endif %}
